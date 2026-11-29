@@ -330,8 +330,8 @@ h1 {
 }
 
 @media (min-width: 64rem) {
-  .explorer {
-    grid-template-columns: 15rem minmax(0, 1fr);
+  .explorer:has(.team-profile) {
+    grid-template-columns: 26rem minmax(0, 1fr);
   }
 }
 

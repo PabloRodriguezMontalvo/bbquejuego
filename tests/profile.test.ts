@@ -131,7 +131,6 @@ describe('profile presentation', () => {
       .toBe('Atributos: Movimiento, Fuerza, Agilidad, Pase y Armadura')
     expect(table.attributes('aria-describedby')).toBe('roster-attributes-legend')
     expect(accordion.text()).toContain('MV = Movimiento · FU = Fuerza · AG = Agilidad · PS = Pase · AR = Armadura')
-    expect(accordion.text()).toContain('el guion se conserva literalmente como figura en la fuente')
     expect(table.find('tbody tr').text()).toContain('Línea humano')
     expect(table.find('tbody tr').text()).toContain('50.000')
     expect(table.find('tbody tr').text()).toContain('6 / 3 / 3+ / 4+ / 9+')

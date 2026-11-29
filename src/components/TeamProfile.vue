@@ -57,7 +57,6 @@ const attributes: { key: RatingAttribute; label: string }[] = [
       <p id="roster-attributes-legend">
         <strong>Atributos (MV/FU/AG/PS/AR):</strong>
         MV = Movimiento · FU = Fuerza · AG = Agilidad · PS = Pase · AR = Armadura.
-        Los valores aparecen en ese orden; el guion se conserva literalmente como figura en la fuente.
       </p>
     </details>
 

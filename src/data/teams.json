@@ -43,7 +43,7 @@
       "name": "Amazonas",
       "playStyle": "Movilidad y contacto apoyados en Esquivar.",
       "strengths": [
-        "Esquivar y defensoras FU 4."
+        "Esquivar en todo el equipo y defensoras FU 4."
       ],
       "weaknesses": [
         "Muchas posiciones tienen AR 8+."
@@ -64,7 +64,7 @@
         "Caballeros con habilidades de balón y contacto."
       ],
       "weaknesses": [
-        "Las líneas tienen AR 8+ y los especialistas son limitados."
+        "Las líneas tienen AR 8+ y los especialistas no son especialmente buenos."
       ],
       "ratings": {
         "agility": 3,
@@ -79,7 +79,7 @@
       "name": "Elegidos del Caos",
       "playStyle": "Equipo de contacto con defensores fuertes y hombres bestia.",
       "strengths": [
-        "Defensores FU 4 y líneas con Cuernos."
+        "Defensores FU 4 y líneas con Cuernos. Acceso a mutaciones,"
       ],
       "weaknesses": [
         "Pocas habilidades iniciales de balón y grandullón con riesgos."
@@ -135,7 +135,7 @@
         "Líneas con Placar y protección elevada."
       ],
       "weaknesses": [
-        "Movilidad reducida y agilidad limitada."
+        "Movilidad reducida y poca Agilidad."
       ],
       "ratings": {
         "agility": 1,
@@ -153,7 +153,7 @@
         "Defensores protegidos y centauros FU 4."
       ],
       "weaknesses": [
-        "Hobgoblins menos protegidos y varias posiciones especializadas."
+        "Hobgoblins son goblins sin Escurridizo, el escupe fuego es una pieza muy circustancial."
       ],
       "ratings": {
         "agility": 2,
@@ -189,7 +189,7 @@
         "Hasta dos trolls con Regeneración y líneas con Esquivar."
       ],
       "weaknesses": [
-        "Líneas FU 2 con Escurridizo y riesgo de expulsión de armas secretas."
+        "Líneas FU 2 y alto riesgo de expulsión de armas secretas."
       ],
       "ratings": {
         "agility": 3,
@@ -207,7 +207,7 @@
         "Esquivar en líneas y hasta dos árboles FU 6."
       ],
       "weaknesses": [
-        "Líneas FU 2 y AR 7+ con Escurridizo."
+        "Líneas FU 2 y AR 7+."
       ],
       "ratings": {
         "agility": 3,
@@ -315,7 +315,7 @@
         "Guardaespaldas con Forcejear y lanzadores PS 2+."
       ],
       "weaknesses": [
-        "Líneas AR 8+ y varios roles que coordinar."
+        "Líneas AR 8+ y posicionales complejos de gestionar bien."
       ],
       "ratings": {
         "agility": 3,
@@ -369,7 +369,7 @@
         "Defensores FU 4 con Regeneración y AR 10+."
       ],
       "weaknesses": [
-        "Líneas AG 4+ y Descomposición; pestigors limitados."
+        "Líneas AG 4+ y Descomposición."
       ],
       "ratings": {
         "agility": 1,
@@ -423,7 +423,7 @@
         "Hasta seis defensores FU 4 y AR 10+."
       ],
       "weaknesses": [
-        "Goblins FU 2 con Escurridizo y defensores lentos."
+        "Goblins FU 2 y defensores lentos."
       ],
       "ratings": {
         "agility": 2,
@@ -441,7 +441,7 @@
         "Elección de hasta tres grandullones y elfo AG 2+."
       ],
       "weaknesses": [
-        "Animosidad y gestión de varios riesgos especiales."
+        "Animosidad y gestión de varios rasgos negativos."
       ],
       "ratings": {
         "agility": 3,
@@ -459,7 +459,7 @@
         "Hasta cuatro guardianes FU 5 y AR 10+."
       ],
       "weaknesses": [
-        "AG 4+ o peor y movilidad limitada."
+        "AG 4+ o peor y poca movilidad."
       ],
       "ratings": {
         "agility": 1,
@@ -490,12 +490,12 @@
     {
       "id": "slann",
       "name": "Slann",
-      "playStyle": "Equipo de saltos con receptores ágiles.",
+      "playStyle": "Equipo de Pogo con receptores ágiles.",
       "strengths": [
-        "Receptores AG 2+ y habilidades de salto."
+        "Receptores AG 2+ y habilidades de Pogo."
       ],
       "weaknesses": [
-        "Pase limitado en los perfiles habituales y reglas de salto."
+        "Su dependencia de jugadas arriesgadas y la falta de habilidades básicas de fiabilidad los convierten en un equipo muy vulnerable a la aleatoriedad."
       ],
       "ratings": {
         "agility": 4,
@@ -513,7 +513,7 @@
         "Piezas especiales variadas y hasta dos trolls."
       ],
       "weaknesses": [
-        "Líneas FU 1 y AR 6+ con Escurridizo."
+        "Líneas FU 1 y AR 6+."
       ],
       "ratings": {
         "agility": 3,
@@ -549,7 +549,7 @@
         "Vampiros AG 2+ con Regeneración."
       ],
       "weaknesses": [
-        "Sed de Sangre y siervos menos protegidos."
+        "Sed de Sangre y necesidad de proteger a los siervos."
       ],
       "ratings": {
         "agility": 4,

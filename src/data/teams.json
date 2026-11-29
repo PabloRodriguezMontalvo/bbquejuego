@@ -18,49 +18,7 @@
         "resilience": 3,
         "ballHandling": 3,
         "easeOfUse": 2
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 89-141; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Alianza del Viejo Mundo.",
-          "rationale": "humanos AG 3+ y enanos AG 4+",
-          "uncertainty": "Las bandas son comparativas y editoriales. Confirmar el peso de la mezcla de plantillas y la dificultad real para principiantes; no hay prueba con usuarios. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 89-141; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Alianza del Viejo Mundo.",
-          "rationale": "Hasta tres líneas enanos con Placar, un matatroll con Agallas y Furia, y un grandullón con Golpe mortífero; sus cupos y elección limitan la concentración (líneas 103-141).",
-          "uncertainty": "Las bandas son comparativas y editoriales. Confirmar el peso de la mezcla de plantillas y la dificultad real para principiantes; no hay prueba con usuarios. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 89-141; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Alianza del Viejo Mundo.",
-          "rationale": "AR y protección mezcladas, un grandullón",
-          "uncertainty": "Las bandas son comparativas y editoriales. Confirmar el peso de la mezcla de plantillas y la dificultad real para principiantes; no hay prueba con usuarios. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 89-141; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Alianza del Viejo Mundo.",
-          "rationale": "lanzador y receptor humanos, ambos limitados",
-          "uncertainty": "Las bandas son comparativas y editoriales. Confirmar el peso de la mezcla de plantillas y la dificultad real para principiantes; no hay prueba con usuarios. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 89-141; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Alianza del Viejo Mundo.",
-          "rationale": "puestos de tres razas y elección de grandullón",
-          "uncertainty": "Las bandas son comparativas y editoriales. Confirmar el peso de la mezcla de plantillas y la dificultad real para principiantes; no hay prueba con usuarios. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "altos-elfos",
@@ -78,49 +36,7 @@
         "resilience": 2,
         "ballHandling": 5,
         "easeOfUse": 4
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 178-197; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Altos Elfos.",
-          "rationale": "AG 2+ general",
-          "uncertainty": "Valoración sensible a cuánto se prioricen la protección y la sencillez frente al acceso técnico al balón; no se ha contrastado con principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 178-197; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Altos Elfos.",
-          "rationale": "Hasta dos blitzers con Garras y Forcejear y dos con Placar; FU 3 y habilidades de daño limitadas a puestos concretos (líneas 179-197).",
-          "uncertainty": "Valoración sensible a cuánto se prioricen la protección y la sencillez frente al acceso técnico al balón; no se ha contrastado con principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 178-197; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Altos Elfos.",
-          "rationale": "AR 9+ general, pero reposición cara; véase comparación Líneas 65.000 frente a 50.000 en Humanos; los elfos tienen AR 9+ general y hasta dos blitzers con Placar y Equilibrio firme. Exposición no medida.",
-          "uncertainty": "Valoración sensible a cuánto se prioricen la protección y la sencillez frente al acceso técnico al balón; no se ha contrastado con principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 178-197; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Altos Elfos.",
-          "rationale": "AG 2+, lanzadores PS 2+",
-          "uncertainty": "Valoración sensible a cuánto se prioricen la protección y la sencillez frente al acceso técnico al balón; no se ha contrastado con principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 178-197; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Altos Elfos.",
-          "rationale": "roles definidos; exige proteger piezas caras",
-          "uncertainty": "Valoración sensible a cuánto se prioricen la protección y la sencillez frente al acceso técnico al balón; no se ha contrastado con principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "amazonas",
@@ -138,49 +54,7 @@
         "resilience": 4,
         "ballHandling": 3,
         "easeOfUse": 4
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 233-252; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Amazonas.",
-          "rationale": "AG 3+ y Esquivar en varios puestos",
-          "uncertainty": "Revisar el peso de las habilidades protectoras y la dificultad de combinar defensoras y posiciones de balón; la rúbrica no fija una fórmula. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 233-252; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Amazonas.",
-          "rationale": "Hasta dos defensoras FU 4 con Romper defensas y Esquivar; la línea es FU 3 y las piezas de mayor FU son limitadas (líneas 233-252).",
-          "uncertainty": "Revisar el peso de las habilidades protectoras y la dificultad de combinar defensoras y posiciones de balón; la rúbrica no fija una fórmula. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 233-252; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Amazonas.",
-          "rationale": "Esquivar y defensoras FU 4; líneas AR 8+",
-          "uncertainty": "Revisar el peso de las habilidades protectoras y la dificultad de combinar defensoras y posiciones de balón; la rúbrica no fija una fórmula. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 233-252; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Amazonas.",
-          "rationale": "lanzadoras PS 3+, líneas PS 4+",
-          "uncertainty": "Revisar el peso de las habilidades protectoras y la dificultad de combinar defensoras y posiciones de balón; la rúbrica no fija una fórmula. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 233-252; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Amazonas.",
-          "rationale": "papeles diferenciados; requiere aprovechar Esquivar",
-          "uncertainty": "Revisar el peso de las habilidades protectoras y la dificultad de combinar defensoras y posiciones de balón; la rúbrica no fija una fórmula. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "bretonianos",
@@ -198,49 +72,7 @@
         "resilience": 3,
         "ballHandling": 3,
         "easeOfUse": 3
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 291-306; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Bretonianos.",
-          "rationale": "AG 3+ general",
-          "uncertainty": "La valoración de resistencia y facilidad depende del efecto práctico de habilidades y roles; revisar comparándolos con Humanos y Nobleza Imperial. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 291-306; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Bretonianos.",
-          "rationale": "Líneas FU 3 con Forcejear y caballeros con Agallas; hasta dos blitzers con Placar, sin una base FU superior (líneas 292-306).",
-          "uncertainty": "La valoración de resistencia y facilidad depende del efecto práctico de habilidades y roles; revisar comparándolos con Humanos y Nobleza Imperial. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 291-306; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Bretonianos.",
-          "rationale": "líneas AR 8+, especialistas AR 9+/10+",
-          "uncertainty": "La valoración de resistencia y facilidad depende del efecto práctico de habilidades y roles; revisar comparándolos con Humanos y Nobleza Imperial. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 291-306; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Bretonianos.",
-          "rationale": "Pasar y Atrapar limitados a puestos",
-          "uncertainty": "La valoración de resistencia y facilidad depende del efecto práctico de habilidades y roles; revisar comparándolos con Humanos y Nobleza Imperial. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 291-306; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Bretonianos.",
-          "rationale": "roles claros y habilidades diferentes",
-          "uncertainty": "La valoración de resistencia y facilidad depende del efecto práctico de habilidades y roles; revisar comparándolos con Humanos y Nobleza Imperial. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "elegidos-del-caos",
@@ -258,50 +90,7 @@
         "resilience": 4,
         "ballHandling": 2,
         "easeOfUse": 2
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 343-373; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Elegidos del Caos.",
-          "rationale": "AG 3+ en líneas y defensores, grandullón peor",
-          "uncertainty": "Comparación de la exposición y las habilidades de los grandullones pendiente de revisión; el valor de facilidad no procede de pruebas de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 343-373; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Elegidos del Caos.",
-          "rationale": "Hasta cuatro defensores FU 4, líneas con Cuernos y un grandullón elegido con Golpe mortífero; el grandullón es limitado y tiene riesgos propios (líneas 343-373).",
-          "uncertainty": "Comparación de la exposición y las habilidades de los grandullones pendiente de revisión; el valor de facilidad no procede de pruebas de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 343-373; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Elegidos del Caos.",
-          "rationale": "AR 9+/10+ y defensores FU 4; posiciones limitadas",
-          "uncertainty": "Comparación de la exposición y las habilidades de los grandullones pendiente de revisión; el valor de facilidad no procede de pruebas de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 343-373; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Elegidos del Caos.",
-          "rationale": "líneas PS 3+ pero sin habilidades iniciales de balón",
-          "uncertainty": "Comparación de la exposición y las habilidades de los grandullones pendiente de revisión; el valor de facilidad no procede de pruebas de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 343-373; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Elegidos del Caos.",
-          "rationale": "grandullón opcional y gestión de contacto",
-          "uncertainty": "Comparación de la exposición y las habilidades de los grandullones pendiente de revisión; el valor de facilidad no procede de pruebas de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
-    },
+      }
     {
       "id": "elfos-oscuros",
       "name": "Elfos Oscuros",
@@ -318,49 +107,7 @@
         "resilience": 2,
         "ballHandling": 5,
         "easeOfUse": 3
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 409-428; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Elfos Oscuros.",
-          "rationale": "AG 2+ general",
-          "uncertainty": "La banda de facilidad puede variar según la experiencia previa con equipos ágiles; no existe evaluación de usuarios en estas fuentes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 409-428; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Elfos Oscuros.",
-          "rationale": "Hasta dos asesinos con Apuñalar, dos blitzers con Placar y dos perfiles con Furia; FU 3 y cupos limitan la concentración (líneas 410-428).",
-          "uncertainty": "La banda de facilidad puede variar según la experiencia previa con equipos ágiles; no existe evaluación de usuarios en estas fuentes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 409-428; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Elfos Oscuros.",
-          "rationale": "AR 8+/9+ y posiciones caras",
-          "uncertainty": "La banda de facilidad puede variar según la experiencia previa con equipos ágiles; no existe evaluación de usuarios en estas fuentes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 409-428; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Elfos Oscuros.",
-          "rationale": "AG 2+ general, pase menos especializado",
-          "uncertainty": "La banda de facilidad puede variar según la experiencia previa con equipos ágiles; no existe evaluación de usuarios en estas fuentes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 409-428; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Elfos Oscuros.",
-          "rationale": "preservar piezas y gestionar roles",
-          "uncertainty": "La banda de facilidad puede variar según la experiencia previa con equipos ágiles; no existe evaluación de usuarios en estas fuentes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "elfos-silvanos",
@@ -378,49 +125,7 @@
         "resilience": 2,
         "ballHandling": 5,
         "easeOfUse": 3
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 465-483; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Elfos Silvanos.",
-          "rationale": "elfos AG 2+, árbol AG 5+ limitado",
-          "uncertainty": "La resistencia depende mucho del uso del hombre árbol y de la exposición de perfiles con menor protección; contrastar el 2 con equipos élficos similares. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 465-483; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Elfos Silvanos.",
-          "rationale": "Hasta dos bailarines con Placar y un hombre árbol FU 6 con Golpe mortífero; el árbol es limitado y lento, mientras la base es FU 3 (líneas 466-483).",
-          "uncertainty": "La resistencia depende mucho del uso del hombre árbol y de la exposición de perfiles con menor protección; contrastar el 2 con equipos élficos similares. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 465-483; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Elfos Silvanos.",
-          "rationale": "elfos AR 8+, árbol AR 11+ limitado",
-          "uncertainty": "La resistencia depende mucho del uso del hombre árbol y de la exposición de perfiles con menor protección; contrastar el 2 con equipos élficos similares. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 465-483; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Elfos Silvanos.",
-          "rationale": "AG 2+, Pasar y Atrapar en puestos limitados",
-          "uncertainty": "La resistencia depende mucho del uso del hombre árbol y de la exposición de perfiles con menor protección; contrastar el 2 con equipos élficos similares. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 465-483; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Elfos Silvanos.",
-          "rationale": "movilidad y piezas expuestas",
-          "uncertainty": "La resistencia depende mucho del uso del hombre árbol y de la exposición de perfiles con menor protección; contrastar el 2 con equipos élficos similares. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "enanos",
@@ -438,49 +143,7 @@
         "resilience": 5,
         "ballHandling": 2,
         "easeOfUse": 4
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 521-545; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Enanos.",
-          "rationale": "líneas AG 4+, corredor AG 3+ limitado",
-          "uncertainty": "La nota alta de resistencia refleja perfiles y habilidades defensivas, no resultados de partidas; revisar el equilibrio entre defensa y dificultad de movilidad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 521-545; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Enanos.",
-          "rationale": "Líneas con Placar, hasta dos matatrolls con Agallas y Furia y una apisonadora con Golpe mortífero; FU 3 habitual y expulsión del arma secreta limitan la valoración (líneas 521-546 y 3721-3723).",
-          "uncertainty": "La nota alta de resistencia refleja perfiles y habilidades defensivas, no resultados de partidas; revisar el equilibrio entre defensa y dificultad de movilidad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 521-545; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Enanos.",
-          "rationale": "muchas piezas AR 10+ y Placar; corredor menos protegido",
-          "uncertainty": "La nota alta de resistencia refleja perfiles y habilidades defensivas, no resultados de partidas; revisar el equilibrio entre defensa y dificultad de movilidad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 521-545; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Enanos.",
-          "rationale": "corredor AG 3+, resto más limitado",
-          "uncertainty": "La nota alta de resistencia refleja perfiles y habilidades defensivas, no resultados de partidas; revisar el equilibrio entre defensa y dificultad de movilidad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 521-545; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Enanos.",
-          "rationale": "roles y Placar reconocibles; movilidad reducida",
-          "uncertainty": "La nota alta de resistencia refleja perfiles y habilidades defensivas, no resultados de partidas; revisar el equilibrio entre defensa y dificultad de movilidad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "enanos-del-caos",
@@ -498,49 +161,7 @@
         "resilience": 4,
         "ballHandling": 2,
         "easeOfUse": 2
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 582-608; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Enanos del Caos.",
-          "rationale": "hobgoblins AG 3+, enanos AG 4+",
-          "uncertainty": "Revisar cuánto eleva la resistencia la protección de enanos frente a la composición de apoyo; la facilidad es especialmente incierta. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 582-608; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Enanos del Caos.",
-          "rationale": "Hasta cuatro defensores con Placar, dos centauros FU 4 y un minotauro FU 5 con Golpe mortífero y Furia; los puestos son limitados (líneas 583-608).",
-          "uncertainty": "Revisar cuánto eleva la resistencia la protección de enanos frente a la composición de apoyo; la facilidad es especialmente incierta. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 582-608; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Enanos del Caos.",
-          "rationale": "defensores AR 10+; líneas hobgoblin AR 8+",
-          "uncertainty": "Revisar cuánto eleva la resistencia la protección de enanos frente a la composición de apoyo; la facilidad es especialmente incierta. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 582-608; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Enanos del Caos.",
-          "rationale": "AG 3+ en hobgoblins, pocos apoyos de balón",
-          "uncertainty": "Revisar cuánto eleva la resistencia la protección de enanos frente a la composición de apoyo; la facilidad es especialmente incierta. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 582-608; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Enanos del Caos.",
-          "rationale": "varios roles y grandullón con riesgo",
-          "uncertainty": "Revisar cuánto eleva la resistencia la protección de enanos frente a la composición de apoyo; la facilidad es especialmente incierta. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "gnomos",
@@ -558,49 +179,7 @@
         "resilience": 3,
         "ballHandling": 2,
         "easeOfUse": 2
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 648-672; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Gnomos.",
-          "rationale": "líneas AG 3+, zorros AG 2+ y árboles AG 5+",
-          "uncertainty": "Comprobar el papel práctico de las habilidades y posiciones especiales; las fuentes no incluyen datos de aprendizaje de principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 648-672; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Gnomos.",
-          "rationale": "Líneas con Forcejear, hasta dos domadores con Defensa y dos hombres árbol FU 6 con Golpe mortífero; base FU 2 y árboles lentos (líneas 650-672).",
-          "uncertainty": "Comprobar el papel práctico de las habilidades y posiciones especiales; las fuentes no incluyen datos de aprendizaje de principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 648-672; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Gnomos.",
-          "rationale": "Forcejear y árboles; líneas vulnerables, véase comparación Hasta dos domadores tienen Defensa; Halflings dispone de los mismos árboles y Esquivar. La separación es editorial y no está medida.",
-          "uncertainty": "Comprobar el papel práctico de las habilidades y posiciones especiales; las fuentes no incluyen datos de aprendizaje de principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 648-672; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Gnomos.",
-          "rationale": "AG 3+ y PS 4+ habituales, zorros no pasan",
-          "uncertainty": "Comprobar el papel práctico de las habilidades y posiciones especiales; las fuentes no incluyen datos de aprendizaje de principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 648-672; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Gnomos.",
-          "rationale": "Forcejear, zorros y árboles exigen decisiones",
-          "uncertainty": "Comprobar el papel práctico de las habilidades y posiciones especiales; las fuentes no incluyen datos de aprendizaje de principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "goblins",
@@ -618,49 +197,7 @@
         "resilience": 2,
         "ballHandling": 2,
         "easeOfUse": 1
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 710-756; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Goblins.",
-          "rationale": "AG 3+ y Escurridizo; piezas limitadas",
-          "uncertainty": "La resistencia y la facilidad dependen del peso que se dé a piezas especiales limitadas; las reglas sí muestran variedad, pero no su curva de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 710-756; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Goblins.",
-          "rationale": "Hasta dos trolls con Golpe mortífero y armas secretas como motosierra y fanático; la base es FU 2 y las armas secretas se expulsan al terminar la entrada en que participan (líneas 712-756 y 3721-3723).",
-          "uncertainty": "La resistencia y la facilidad dependen del peso que se dé a piezas especiales limitadas; las reglas sí muestran variedad, pero no su curva de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 710-756; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Goblins.",
-          "rationale": "hasta dos trolls con Regeneración; líneas vulnerables Líneas FU 2, AR 8+ y Escurridizo con Esquivar; hasta dos trolls AR 10+ con Regeneración. Las armas secretas son opcionales y se expulsan al terminar la entrada.",
-          "uncertainty": "La resistencia y la facilidad dependen del peso que se dé a piezas especiales limitadas; las reglas sí muestran variedad, pero no su curva de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 710-756; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Goblins.",
-          "rationale": "AG 3+, armas y piezas que no manejan el balón",
-          "uncertainty": "La resistencia y la facilidad dependen del peso que se dé a piezas especiales limitadas; las reglas sí muestran variedad, pero no su curva de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 710-756; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Goblins.",
-          "rationale": "armas secretas y reglas de trolls",
-          "uncertainty": "La resistencia y la facilidad dependen del peso que se dé a piezas especiales limitadas; las reglas sí muestran variedad, pero no su curva de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "halflings",
@@ -678,49 +215,7 @@
         "resilience": 1,
         "ballHandling": 2,
         "easeOfUse": 2
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 792-814; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Halflings.",
-          "rationale": "AG 3+ y Escurridizo; árboles AG 5+",
-          "uncertainty": "No hay evidencia de tasa de éxito o aprendizaje; la facilidad debe revisarse por separado de la potencia de los hombres árbol. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 792-814; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Halflings.",
-          "rationale": "Hasta dos hombres árbol FU 6 con Golpe mortífero; son lentos y limitados, frente a una base FU 2 (líneas 792-814).",
-          "uncertainty": "No hay evidencia de tasa de éxito o aprendizaje; la facilidad debe revisarse por separado de la potencia de los hombres árbol. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 792-814; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Halflings.",
-          "rationale": "líneas FU 2, Escurridizo y AR 7+; Esquivar y árboles ayudan",
-          "uncertainty": "No hay evidencia de tasa de éxito o aprendizaje; la facilidad debe revisarse por separado de la potencia de los hombres árbol. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 792-814; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Halflings.",
-          "rationale": "receptor con Atrapar, AG 3+ y pase limitado",
-          "uncertainty": "No hay evidencia de tasa de éxito o aprendizaje; la facilidad debe revisarse por separado de la potencia de los hombres árbol. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 792-814; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Halflings.",
-          "rationale": "pocas clases de pieza, pero fragilidad y árboles",
-          "uncertainty": "No hay evidencia de tasa de éxito o aprendizaje; la facilidad debe revisarse por separado de la potencia de los hombres árbol. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "habitantes-del-inframundo",
@@ -738,49 +233,7 @@
         "resilience": 2,
         "ballHandling": 3,
         "easeOfUse": 1
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 967-1014; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Habitantes del Inframundo.",
-          "rationale": "goblins AG 3+, corredor skaven ágil limitado",
-          "uncertainty": "La plantilla tiene bastante variación; revisar la banda de fuerza y resistencia frente a la disponibilidad real de cada perfil. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 967-1014; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Habitantes del Inframundo.",
-          "rationale": "Un blitzer con Placar, un corredor con Apuñalar y un grandullón elegido con Golpe mortífero; muchas plazas son FU 1 o 2 y los puestos de contacto son limitados (líneas 970-1014).",
-          "uncertainty": "La plantilla tiene bastante variación; revisar la banda de fuerza y resistencia frente a la disponibilidad real de cada perfil. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 967-1014; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Habitantes del Inframundo.",
-          "rationale": "snotlings AR 6+, goblins AR 8+; grandullón limitado",
-          "uncertainty": "La plantilla tiene bastante variación; revisar la banda de fuerza y resistencia frente a la disponibilidad real de cada perfil. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 967-1014; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Habitantes del Inframundo.",
-          "rationale": "lanzador PS 2+ y corredor, ambos limitados",
-          "uncertainty": "La plantilla tiene bastante variación; revisar la banda de fuerza y resistencia frente a la disponibilidad real de cada perfil. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 967-1014; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Habitantes del Inframundo.",
-          "rationale": "varias razas, Animosidad y grandullón",
-          "uncertainty": "La plantilla tiene bastante variación; revisar la banda de fuerza y resistencia frente a la disponibilidad real de cada perfil. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "hombres-lagarto",
@@ -798,49 +251,7 @@
         "resilience": 3,
         "ballHandling": 2,
         "easeOfUse": 3
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 853-869; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Hombres Lagarto.",
-          "rationale": "eslizones AG 3+, saurios AG 5+",
-          "uncertainty": "Confirmar si el manejo debe subir por el papel de eslizones; no atribuir a los saurios la agilidad de estos. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 853-869; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Hombres Lagarto.",
-          "rationale": "Hasta seis saurios FU 4 y un kroxigor FU 5 con Golpe mortífero; los eslizones son FU 2 y el kroxigor es limitado y Estúpido (líneas 851-869).",
-          "uncertainty": "Confirmar si el manejo debe subir por el papel de eslizones; no atribuir a los saurios la agilidad de estos. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 853-869; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Hombres Lagarto.",
-          "rationale": "saurios AR 10+ y FU 4; eslizones AR 8+ y Escurridizo",
-          "uncertainty": "Confirmar si el manejo debe subir por el papel de eslizones; no atribuir a los saurios la agilidad de estos. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 853-869; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Hombres Lagarto.",
-          "rationale": "balón en eslizones AG 3+, saurios AG 5+",
-          "uncertainty": "Confirmar si el manejo debe subir por el papel de eslizones; no atribuir a los saurios la agilidad de estos. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 853-869; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Hombres Lagarto.",
-          "rationale": "división clara entre contacto y balón",
-          "uncertainty": "Confirmar si el manejo debe subir por el papel de eslizones; no atribuir a los saurios la agilidad de estos. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "horror-nigromantico",
@@ -858,49 +269,7 @@
         "resilience": 4,
         "ballHandling": 3,
         "easeOfUse": 2
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1108-1130; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Horror Nigromántico.",
-          "rationale": "necrófagos y lobos AG 3+, zombis AG 4+",
-          "uncertainty": "Revisar cómo ponderar Regeneración y la disponibilidad de perfiles de balón; la dificultad no está medida empíricamente. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1108-1130; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Horror Nigromántico.",
-          "rationale": "Hasta dos gólems FU 4 y dos hombres lobo con Furia y Garras, más espectros con Placar; las plazas son limitadas. El fundamento original omitía incorrectamente los gólems FU 4 (líneas 1110-1130).",
-          "uncertainty": "Revisar cómo ponderar Regeneración y la disponibilidad de perfiles de balón; la dificultad no está medida empíricamente. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1108-1130; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Horror Nigromántico.",
-          "rationale": "Regeneración y gólems AR 10+; necrófagos sin ella",
-          "uncertainty": "Revisar cómo ponderar Regeneración y la disponibilidad de perfiles de balón; la dificultad no está medida empíricamente. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1108-1130; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Horror Nigromántico.",
-          "rationale": "necrófagos y lobos PS 3+, líneas PS 6+",
-          "uncertainty": "Revisar cómo ponderar Regeneración y la disponibilidad de perfiles de balón; la dificultad no está medida empíricamente. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1108-1130; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Horror Nigromántico.",
-          "rationale": "varios roles y habilidades distintas",
-          "uncertainty": "Revisar cómo ponderar Regeneración y la disponibilidad de perfiles de balón; la dificultad no está medida empíricamente. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "humanos",
@@ -918,49 +287,7 @@
         "resilience": 3,
         "ballHandling": 4,
         "easeOfUse": 5
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 903-927; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Humanos.",
-          "rationale": "AG 3+ habitual, ogro AG 4+",
-          "uncertainty": "El 5 de facilidad es una hipótesis editorial particularmente relevante para validar con principiantes; no hay estudio de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 903-927; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Humanos.",
-          "rationale": "Hasta dos blitzers con Placar y un ogro FU 5 con Golpe mortífero; base FU 3 y ogro limitado con Estúpido (líneas 903-927).",
-          "uncertainty": "El 5 de facilidad es una hipótesis editorial particularmente relevante para validar con principiantes; no hay estudio de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 903-927; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Humanos.",
-          "rationale": "líneas AR 9+ y ogro limitado; receptor AR 8+",
-          "uncertainty": "El 5 de facilidad es una hipótesis editorial particularmente relevante para validar con principiantes; no hay estudio de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 903-927; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Humanos.",
-          "rationale": "Manos seguras, Pasar y Atrapar en puestos limitados",
-          "uncertainty": "El 5 de facilidad es una hipótesis editorial particularmente relevante para validar con principiantes; no hay estudio de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 903-927; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Humanos.",
-          "rationale": "roles reconocibles; ogro opcional con riesgo",
-          "uncertainty": "El 5 de facilidad es una hipótesis editorial particularmente relevante para validar con principiantes; no hay estudio de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "khorne",
@@ -978,49 +305,7 @@
         "resilience": 3,
         "ballHandling": 2,
         "easeOfUse": 2
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1052-1069; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Khorne.",
-          "rationale": "líneas AG 3+, defensores AG 4+",
-          "uncertainty": "La banda de facilidad depende del impacto real de los rasgos de contacto; confirmar que no se está confundiendo el estilo con la dificultad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1052-1069; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Khorne.",
-          "rationale": "Líneas con Furia, hasta cuatro defensores FU 4 y un engendro con Furia, Garras y Golpe mortífero; este último es limitado y la Furia obliga a un segundo placaje en determinadas condiciones (líneas 1052-1069 y 3297-3305).",
-          "uncertainty": "La banda de facilidad depende del impacto real de los rasgos de contacto; confirmar que no se está confundiendo el estilo con la dificultad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1052-1069; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Khorne.",
-          "rationale": "líneas AR 8+, defensores AR 10+",
-          "uncertainty": "La banda de facilidad depende del impacto real de los rasgos de contacto; confirmar que no se está confundiendo el estilo con la dificultad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1052-1069; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Khorne.",
-          "rationale": "líneas AG 3+/PS 4+, sin especialista de pase",
-          "uncertainty": "La banda de facilidad depende del impacto real de los rasgos de contacto; confirmar que no se está confundiendo el estilo con la dificultad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1052-1069; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Khorne.",
-          "rationale": "Furia y riesgos del engendro",
-          "uncertainty": "La banda de facilidad depende del impacto real de los rasgos de contacto; confirmar que no se está confundiendo el estilo con la dificultad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "nobleza-imperial",
@@ -1038,49 +323,7 @@
         "resilience": 3,
         "ballHandling": 3,
         "easeOfUse": 2
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1226-1245; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Nobleza Imperial.",
-          "rationale": "posiciones humanas AG 3+, ogro AG 4+",
-          "uncertainty": "Revisar en comparación directa con Humanos y Bretonianos; no hay evidencia local de tiempo de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1226-1245; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Nobleza Imperial.",
-          "rationale": "Hasta cuatro guardaespaldas con Forcejear y Mantenerse firme, dos blitzers con Placar y un ogro con Golpe mortífero; el ogro es limitado y la base FU 3 (líneas 1227-1245).",
-          "uncertainty": "Revisar en comparación directa con Humanos y Bretonianos; no hay evidencia local de tiempo de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1226-1245; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Nobleza Imperial.",
-          "rationale": "líneas AR 8+, otros puestos AR 9+ y ogro limitado",
-          "uncertainty": "Revisar en comparación directa con Humanos y Bretonianos; no hay evidencia local de tiempo de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1226-1245; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Nobleza Imperial.",
-          "rationale": "lanzadores PS 2+ con Pasar, líneas PS 4+",
-          "uncertainty": "Revisar en comparación directa con Humanos y Bretonianos; no hay evidencia local de tiempo de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1226-1245; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Nobleza Imperial.",
-          "rationale": "Zafarse, Forcejear y varios papeles",
-          "uncertainty": "Revisar en comparación directa con Humanos y Bretonianos; no hay evidencia local de tiempo de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "no-muertos",
@@ -1098,49 +341,7 @@
         "resilience": 5,
         "ballHandling": 2,
         "easeOfUse": 3
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1169-1190; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila No Muertos.",
-          "rationale": "líneas AG 4+, necrófagos AG 3+ limitados",
-          "uncertainty": "La valoración de resistencia debe contrastarse con exposición, movilidad y límites de las piezas fuertes; no equivale a supervivencia garantizada. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1169-1190; specs/001-explorar-equipos/research.md, contraste de fuerza, fila No Muertos.",
-          "rationale": "Hasta dos momias FU 5 con Golpe mortífero y dos blitzers con Placar; líneas FU 3 y puestos de contacto limitados (líneas 1170-1190).",
-          "uncertainty": "La valoración de resistencia debe contrastarse con exposición, movilidad y límites de las piezas fuertes; no equivale a supervivencia garantizada. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1169-1190; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila No Muertos.",
-          "rationale": "Regeneración extendida y momias AR 10+; necrófagos sin ella",
-          "uncertainty": "La valoración de resistencia debe contrastarse con exposición, movilidad y límites de las piezas fuertes; no equivale a supervivencia garantizada. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1169-1190; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila No Muertos.",
-          "rationale": "necrófagos AG 3+ limitados, líneas AG 4+",
-          "uncertainty": "La valoración de resistencia debe contrastarse con exposición, movilidad y límites de las piezas fuertes; no equivale a supervivencia garantizada. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1169-1190; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila No Muertos.",
-          "rationale": "papeles claros con Regeneración y perfiles distintos",
-          "uncertainty": "La valoración de resistencia debe contrastarse con exposición, movilidad y límites de las piezas fuertes; no equivale a supervivencia garantizada. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "nordicos",
@@ -1158,49 +359,7 @@
         "resilience": 3,
         "ballHandling": 3,
         "easeOfUse": 3
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1282-1313; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Nórdicos.",
-          "rationale": "líneas AG 3+, defensores AG 4+",
-          "uncertainty": "Revisar la resistencia frente a su AR y la frecuencia de habilidades; la nota de facilidad no se ha contrastado con principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1282-1313; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Nórdicos.",
-          "rationale": "Líneas con Placar, hasta dos defensores FU 4 y un yhetee con Furia y Garras; la base tiene AR 8+ y el yhetee está limitado (líneas 1281-1313).",
-          "uncertainty": "Revisar la resistencia frente a su AR y la frecuencia de habilidades; la nota de facilidad no se ha contrastado con principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1282-1313; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Nórdicos.",
-          "rationale": "Placar habitual, líneas AR 8+",
-          "uncertainty": "Revisar la resistencia frente a su AR y la frecuencia de habilidades; la nota de facilidad no se ha contrastado con principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1282-1313; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Nórdicos.",
-          "rationale": "valquirias con Pasar y Atrapar, hasta dos",
-          "uncertainty": "Revisar la resistencia frente a su AR y la frecuencia de habilidades; la nota de facilidad no se ha contrastado con principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1282-1313; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Nórdicos.",
-          "rationale": "roles claros con Furia y piezas vulnerables",
-          "uncertainty": "Revisar la resistencia frente a su AR y la frecuencia de habilidades; la nota de facilidad no se ha contrastado con principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "nurgle",
@@ -1218,49 +377,7 @@
         "resilience": 4,
         "ballHandling": 2,
         "easeOfUse": 2
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1351-1373; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Nurgle.",
-          "rationale": "líneas y defensores AG 4+; hasta dos pestigors AG 3+ Los pestigors AG 3+ son una excepción limitada a dos.",
-          "uncertainty": "La resistencia no debe derivarse solo de AR o rasgos defensivos; la facilidad necesita revisión comparativa y pruebas de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1351-1373; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Nurgle.",
-          "rationale": "Hasta cuatro defensores FU 4, dos corredores con Cuernos y un engendro FU 5 con Golpe mortífero; este último es limitado y Realmente estúpido (líneas 1350-1373).",
-          "uncertainty": "La resistencia no debe derivarse solo de AR o rasgos defensivos; la facilidad necesita revisión comparativa y pruebas de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1351-1373; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Nurgle.",
-          "rationale": "defensores AR 10+ y Regeneración; líneas con Descomposición",
-          "uncertainty": "La resistencia no debe derivarse solo de AR o rasgos defensivos; la facilidad necesita revisión comparativa y pruebas de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1351-1373; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Nurgle.",
-          "rationale": "pestigors AG 3+/PS 4+ limitados; líneas PS 6+",
-          "uncertainty": "La resistencia no debe derivarse solo de AR o rasgos defensivos; la facilidad necesita revisión comparativa y pruebas de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1351-1373; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Nurgle.",
-          "rationale": "habilidades especiales y grandullón con riesgo",
-          "uncertainty": "La resistencia no debe derivarse solo de AR o rasgos defensivos; la facilidad necesita revisión comparativa y pruebas de aprendizaje. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "ogros",
@@ -1278,49 +395,7 @@
         "resilience": 3,
         "ballHandling": 1,
         "easeOfUse": 1
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1412-1432; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Ogros.",
-          "rationale": "gnoblars AG 3+, hasta seis ogros AG 4+",
-          "uncertainty": "El valor de resistencia es mixto y especialmente incierto por la diferencia entre gnoblars y ogros; la facilidad no se ha medido. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1412-1432; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Ogros.",
-          "rationale": "Hasta cinco defensores y un lanzador FU 5 con Golpe mortífero; la base gnoblar es FU 1 y los ogros tienen Estúpido (líneas 1411-1432).",
-          "uncertainty": "El valor de resistencia es mixto y especialmente incierto por la diferencia entre gnoblars y ogros; la facilidad no se ha medido. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1412-1432; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Ogros.",
-          "rationale": "ogros AR 10+; gnoblars FU 1 y AR 6+",
-          "uncertainty": "El valor de resistencia es mixto y especialmente incierto por la diferencia entre gnoblars y ogros; la facilidad no se ha medido. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1412-1432; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Ogros.",
-          "rationale": "gnoblars AG 3+ pero FU 1; ogros AG 4+",
-          "uncertainty": "El valor de resistencia es mixto y especialmente incierto por la diferencia entre gnoblars y ogros; la facilidad no se ha medido. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1412-1432; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Ogros.",
-          "rationale": "varios ogros con Estúpido y gnoblars frágiles",
-          "uncertainty": "El valor de resistencia es mixto y especialmente incierto por la diferencia entre gnoblars y ogros; la facilidad no se ha medido. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "orcos",
@@ -1338,49 +413,7 @@
         "resilience": 4,
         "ballHandling": 3,
         "easeOfUse": 4
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1468-1491; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Orcos.",
-          "rationale": "líneas AG 3+, defensores AG 4+",
-          "uncertainty": "Validar si la amplitud de roles hace el equipo sencillo para principiantes; no asumir que resistencia equivale a invulnerabilidad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1468-1491; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Orcos.",
-          "rationale": "Hasta dos defensores FU 4 con Golpe mortífero, dos blitzers con Placar y un troll con Golpe mortífero; estos puestos son limitados y hay goblins FU 2 (líneas 1469-1491).",
-          "uncertainty": "Validar si la amplitud de roles hace el equipo sencillo para principiantes; no asumir que resistencia equivale a invulnerabilidad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1468-1491; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Orcos.",
-          "rationale": "múltiples puestos AR 10+; goblins opcionales AR 8+",
-          "uncertainty": "Validar si la amplitud de roles hace el equipo sencillo para principiantes; no asumir que resistencia equivale a invulnerabilidad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1468-1491; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Orcos.",
-          "rationale": "lanzadores con Manos seguras y Pasar, AG 3+",
-          "uncertainty": "Validar si la amplitud de roles hace el equipo sencillo para principiantes; no asumir que resistencia equivale a invulnerabilidad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1468-1491; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Orcos.",
-          "rationale": "roles directos; troll opcional con riesgo",
-          "uncertainty": "Validar si la amplitud de roles hace el equipo sencillo para principiantes; no asumir que resistencia equivale a invulnerabilidad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "orcos-negros",
@@ -1398,49 +431,7 @@
         "resilience": 5,
         "ballHandling": 2,
         "easeOfUse": 3
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1531-1544; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Orcos Negros.",
-          "rationale": "goblins AG 3+, defensores AG 4+",
-          "uncertainty": "La comparación de resistencia con Orcos depende de cómo se ponderen perfiles lentos y protección; facilidad pendiente de validación humana. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1531-1544; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Orcos Negros.",
-          "rationale": "Hasta seis defensores FU 4 con Luchador y un troll con Golpe mortífero; la base goblin es FU 2 y el troll está limitado (líneas 1531-1544).",
-          "uncertainty": "La comparación de resistencia con Orcos depende de cómo se ponderen perfiles lentos y protección; facilidad pendiente de validación humana. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1531-1544; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Orcos Negros.",
-          "rationale": "hasta seis FU 4/AR 10+ y troll; goblins FU 2/AR 8+ Comparado con Hombres Lagarto, los goblins tienen Cabeza dura y menor coste; las líneas débiles siguen expuestas.",
-          "uncertainty": "La comparación de resistencia con Orcos depende de cómo se ponderen perfiles lentos y protección; facilidad pendiente de validación humana. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1531-1544; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Orcos Negros.",
-          "rationale": "balón en goblins AG 3+, defensores AG 4+",
-          "uncertainty": "La comparación de resistencia con Orcos depende de cómo se ponderen perfiles lentos y protección; facilidad pendiente de validación humana. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1531-1544; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Orcos Negros.",
-          "rationale": "dos roles principales; equipo lento y troll con riesgo",
-          "uncertainty": "La comparación de resistencia con Orcos depende de cómo se ponderen perfiles lentos y protección; facilidad pendiente de validación humana. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "renegados-del-caos",
@@ -1458,49 +449,7 @@
         "resilience": 3,
         "ballHandling": 2,
         "easeOfUse": 1
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1582-1641; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Renegados del Caos.",
-          "rationale": "elfo AG 2+ limitado, líneas AG 3+",
-          "uncertainty": "La resistencia y facilidad dependen de la composición elegida; puntuar el mejor perfil como representativo inflaría las bandas. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1582-1641; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Renegados del Caos.",
-          "rationale": "Varios grandullones FU 5 con Golpe mortífero y opciones con Furia; su selección está limitada y las reglas de esos puestos condicionan su uso (líneas 1611-1641 y roster §25).",
-          "uncertainty": "La resistencia y facilidad dependen de la composición elegida; puntuar el mejor perfil como representativo inflaría las bandas. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1582-1641; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Renegados del Caos.",
-          "rationale": "protección variada, hasta tres grandullones elegidos",
-          "uncertainty": "La resistencia y facilidad dependen de la composición elegida; puntuar el mejor perfil como representativo inflaría las bandas. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1582-1641; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Renegados del Caos.",
-          "rationale": "lanzador y elfo limitados, Animosidad",
-          "uncertainty": "La resistencia y facilidad dependen de la composición elegida; puntuar el mejor perfil como representativo inflaría las bandas. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1582-1641; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Renegados del Caos.",
-          "rationale": "razas, Animosidad y varios grandullones",
-          "uncertainty": "La resistencia y facilidad dependen de la composición elegida; puntuar el mejor perfil como representativo inflaría las bandas. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "reyes-funerarios-de-khemri",
@@ -1518,49 +467,7 @@
         "resilience": 4,
         "ballHandling": 2,
         "easeOfUse": 2
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1678-1701; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Reyes Funerarios de Khemri.",
-          "rationale": "AG 4+/5+ en toda la tabla",
-          "uncertainty": "Revisar el juicio de resistencia: la fuerza de los guardianes no sustituye evidencia sobre protección, habilidades y exposición. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1678-1701; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Reyes Funerarios de Khemri.",
-          "rationale": "Hasta cuatro guardianes FU 5 y dos blitzers con Placar; los guardianes son lentos y el resto de la base es FU 3 (líneas 1677-1701).",
-          "uncertainty": "Revisar el juicio de resistencia: la fuerza de los guardianes no sustituye evidencia sobre protección, habilidades y exposición. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1678-1701; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Reyes Funerarios de Khemri.",
-          "rationale": "cuatro guardianes FU 5/AR 10+, líneas AR 8+",
-          "uncertainty": "Revisar el juicio de resistencia: la fuerza de los guardianes no sustituye evidencia sobre protección, habilidades y exposición. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1678-1701; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Reyes Funerarios de Khemri.",
-          "rationale": "lanzadores PS 3+ con Manos seguras, pero AG 4+",
-          "uncertainty": "Revisar el juicio de resistencia: la fuerza de los guardianes no sustituye evidencia sobre protección, habilidades y exposición. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1678-1701; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Reyes Funerarios de Khemri.",
-          "rationale": "movilidad y manejo exigentes, Regeneración",
-          "uncertainty": "Revisar el juicio de resistencia: la fuerza de los guardianes no sustituye evidencia sobre protección, habilidades y exposición. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "skaven",
@@ -1578,49 +485,7 @@
         "resilience": 2,
         "ballHandling": 4,
         "easeOfUse": 3
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1740-1759; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Skaven.",
-          "rationale": "hasta dos corredores AG 2+, líneas AG 3+",
-          "uncertainty": "La protección baja y la agilidad alta pueden producir una experiencia variable; confirmar las bandas frente a elfos y humanos. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1740-1759; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Skaven.",
-          "rationale": "Líneas y blitzers FU 3, hasta dos blitzers con Placar y un ogro rata FU 5 con Furia y Golpe mortífero; corredores FU 2 y ogro limitado (líneas 1738-1759).",
-          "uncertainty": "La protección baja y la agilidad alta pueden producir una experiencia variable; confirmar las bandas frente a elfos y humanos. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1740-1759; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Skaven.",
-          "rationale": "líneas y corredores AR 8+, ogro limitado",
-          "uncertainty": "La protección baja y la agilidad alta pueden producir una experiencia variable; confirmar las bandas frente a elfos y humanos. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1740-1759; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Skaven.",
-          "rationale": "corredor AG 2+, lanzador PS 2+ y Manos seguras",
-          "uncertainty": "La protección baja y la agilidad alta pueden producir una experiencia variable; confirmar las bandas frente a elfos y humanos. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1740-1759; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Skaven.",
-          "rationale": "roles claros, piezas vulnerables",
-          "uncertainty": "La protección baja y la agilidad alta pueden producir una experiencia variable; confirmar las bandas frente a elfos y humanos. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "slann",
@@ -1638,49 +503,7 @@
         "resilience": 3,
         "ballHandling": 4,
         "easeOfUse": 2
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1796-1815; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Slann.",
-          "rationale": "receptores AG 2+, líneas AG 3+",
-          "uncertainty": "Confirmar el peso real de las habilidades de salto y del kroxigor; su presencia en la rúbrica no equivale a medir dificultad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md; https://bloodbowl.ca/slann-bb2025/; https://nufflearena.fr/teams/slann",
-          "locator": "Tabla del equipo, líneas 1796-1815; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Slann.",
-          "rationale": "Base FU 3, hasta dos receptores FU 2 y un kroxigor FU 5 con Golpe mortífero, limitado y Estúpido; FU 5 procede de los listados comunitarios elegidos (líneas 1796-1815 y fuentes de precedencia). La tabla local de Slann indica FU 4 y PS —; para el kroxigor se ha elegido el perfil comunitario FU 5 y PS 6+, sin oficialidad verificada.",
-          "uncertainty": "Confirmar el peso real de las habilidades de salto y del kroxigor; su presencia en la rúbrica no equivale a medir dificultad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1796-1815; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Slann.",
-          "rationale": "líneas AR 9+, receptores AR 8+, kroxigor limitado",
-          "uncertainty": "Confirmar el peso real de las habilidades de salto y del kroxigor; su presencia en la rúbrica no equivale a medir dificultad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1796-1815; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Slann.",
-          "rationale": "recogida y recepción favorables; pase limitado, véase contraste Véase también la comparación con Skaven, Humanos y Altos Elfos en research.md; Recepción heroica no mejora la recogida.",
-          "uncertainty": "Confirmar el peso real de las habilidades de salto y del kroxigor; su presencia en la rúbrica no equivale a medir dificultad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1796-1815; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Slann.",
-          "rationale": "saltos y coordinación de posiciones",
-          "uncertainty": "Confirmar el peso real de las habilidades de salto y del kroxigor; su presencia en la rúbrica no equivale a medir dificultad. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "snotlings",
@@ -1698,49 +521,7 @@
         "resilience": 1,
         "ballHandling": 2,
         "easeOfUse": 1
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1854-1890; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Snotlings.",
-          "rationale": "línea AG 3+ y Escurridizo, grandullones AG 5+",
-          "uncertainty": "Las piezas de FU alta tienen cupos limitados; revisar la resistencia y facilidad con el conjunto de la plantilla, no con el mejor perfil. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1854-1890; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Snotlings.",
-          "rationale": "Hasta dos carromatos y dos trolls FU 5 con Golpe mortífero; la base es FU 1 y los puestos fuertes tienen cupos y Realmente estúpido (líneas 1853-1890). Frente a Goblins 1, los dos carromatos añaden plazas con daño, sin convertir la comparación en una medición.",
-          "uncertainty": "Las piezas de FU alta tienen cupos limitados; revisar la resistencia y facilidad con el conjunto de la plantilla, no con el mejor perfil. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1854-1890; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Snotlings.",
-          "rationale": "líneas FU 1/AR 6+; trolls y carromatos limitados",
-          "uncertainty": "Las piezas de FU alta tienen cupos limitados; revisar la resistencia y facilidad con el conjunto de la plantilla, no con el mejor perfil. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1854-1890; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Snotlings.",
-          "rationale": "línea AG 3+/PS 4+; piezas especiales y grandullones limitan opciones",
-          "uncertainty": "Las piezas de FU alta tienen cupos limitados; revisar la resistencia y facilidad con el conjunto de la plantilla, no con el mejor perfil. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1854-1890; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Snotlings.",
-          "rationale": "snotlings, trolls, carromatos y armas especiales",
-          "uncertainty": "Las piezas de FU alta tienen cupos limitados; revisar la resistencia y facilidad con el conjunto de la plantilla, no con el mejor perfil. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "union-elfica",
@@ -1758,49 +539,7 @@
         "resilience": 2,
         "ballHandling": 5,
         "easeOfUse": 3
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1934-1948; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Unión Élfica.",
-          "rationale": "AG 2+ general",
-          "uncertainty": "Confirmar facilidad frente a otros equipos élficos; las fuentes describen perfiles, no el rendimiento de personas principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1934-1948; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Unión Élfica.",
-          "rationale": "Hasta dos blitzers con Placar; la base es FU 3 y la capacidad de contacto especializada está limitada (líneas 1933-1948).",
-          "uncertainty": "Confirmar facilidad frente a otros equipos élficos; las fuentes describen perfiles, no el rendimiento de personas principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1934-1948; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Unión Élfica.",
-          "rationale": "líneas y especialistas AR 8+, blitzers AR 9+",
-          "uncertainty": "Confirmar facilidad frente a otros equipos élficos; las fuentes describen perfiles, no el rendimiento de personas principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1934-1948; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Unión Élfica.",
-          "rationale": "AG 2+, Pasar, Atrapar y Nervios de acero",
-          "uncertainty": "Confirmar facilidad frente a otros equipos élficos; las fuentes describen perfiles, no el rendimiento de personas principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1934-1948; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Unión Élfica.",
-          "rationale": "funciones claras; exposición de piezas frágiles",
-          "uncertainty": "Confirmar facilidad frente a otros equipos élficos; las fuentes describen perfiles, no el rendimiento de personas principiantes. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     },
     {
       "id": "vampiros",
@@ -1818,49 +557,7 @@
         "resilience": 3,
         "ballHandling": 4,
         "easeOfUse": 1
-      },
-      "evidence": [
-        {
-          "attribute": "agility",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1981-2005; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Vampiros.",
-          "rationale": "vampiros AG 2+, siervos AG 3+",
-          "uncertainty": "Revisar cuánto penaliza Sed de Sangre el manejo y facilidad; los umbrales de atributos no describen por sí solos la experiencia de juego. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "strength",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1981-2005; specs/001-explorar-equipos/research.md, contraste de fuerza, fila Vampiros.",
-          "rationale": "Hasta dos lanzadores y dos blitzers FU 4 y un vargheist FU 5 con Furia y Garras; los siervos son FU 3 y los vampiros tienen Sed de Sangre (líneas 1981-2005).",
-          "uncertainty": "Revisar cuánto penaliza Sed de Sangre el manejo y facilidad; los umbrales de atributos no describen por sí solos la experiencia de juego. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "resilience",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1981-2005; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Vampiros.",
-          "rationale": "Regeneración en vampiros, siervos AR 8+ y Sed de Sangre",
-          "uncertainty": "Revisar cuánto penaliza Sed de Sangre el manejo y facilidad; los umbrales de atributos no describen por sí solos la experiencia de juego. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "ballHandling",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1981-2005; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Vampiros.",
-          "rationale": "vampiros AG 2+ y lanzadores PS 2+; Sed de Sangre",
-          "uncertainty": "Revisar cuánto penaliza Sed de Sangre el manejo y facilidad; los umbrales de atributos no describen por sí solos la experiencia de juego. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        },
-        {
-          "attribute": "easeOfUse",
-          "source": "doc/reglamento.md; doc/rosters_blood_bowl_2025.md",
-          "locator": "Tabla del equipo, líneas 1981-2005; specs/001-explorar-equipos/research.md, contraste de los otros cuatro atributos, fila Vampiros.",
-          "rationale": "Sed de Sangre y gestión de siervos",
-          "uncertainty": "Revisar cuánto penaliza Sed de Sangre el manejo y facilidad; los umbrales de atributos no describen por sí solos la experiencia de juego. Las bandas son juicios editoriales, no resultados medidos ni valores oficiales.",
-          "review": "El usuario declaró que revisó las valoraciones y corrigió algunas; contraste de fuentes y coherencia realizado por el asistente el 2026-11-28."
-        }
-      ]
+      }
     }
   ]
 }

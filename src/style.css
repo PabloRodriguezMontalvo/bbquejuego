@@ -1,0 +1,335 @@
+@font-face {
+  font-family: "Rodchenko Condensed";
+  src: url("./fonts/RodchenkoCond-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  font-family: "Courier New", monospace;
+  color: #fff9e6;
+  background: #101528;
+  font-synthesis: none;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+}
+
+main {
+  width: min(100% - 2rem, 72rem);
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+h1, h2, h3, p, li, dt, dd {
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, .roster summary {
+  font-family: "Rodchenko Condensed", "Arial Narrow", sans-serif;
+  font-weight: 700;
+}
+
+.branding {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .75rem;
+}
+
+.branding h1 {
+  min-width: 0;
+  margin: 0;
+}
+
+.corporate-logo {
+  width: min(35%, 12rem);
+  height: auto;
+}
+
+header > p {
+  margin: .4rem 0;
+}
+
+h1 {
+  margin: 0 0 .4rem;
+  color: #ffe083;
+  font-size: clamp(2rem, 8vw, 4rem);
+  letter-spacing: -.05em;
+  text-shadow: 3px 3px 0 #9c3d58;
+}
+
+.section-title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.25rem, 4vw, 1.7rem);
+}
+
+.explorer {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.explorer > * {
+  min-width: 0;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  gap: .4rem;
+  max-height: min(50vh, 30rem);
+  overflow-y: auto;
+  padding: .5rem .5rem .6rem;
+  overscroll-behavior: contain;
+  scrollbar-color: #ffe083 #202b45;
+}
+
+.team-button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: .25rem;
+  border: 3px solid #71829f;
+  border-radius: 0;
+  background: #202b45;
+  color: #fff;
+  font: inherit;
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #080b16;
+  scroll-margin: .5rem;
+  transition: background-color 120ms, border-color 120ms;
+}
+
+.team-button:hover {
+  border-color: #ffe083;
+  background: #303e5e;
+}
+
+.team-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.team-button[aria-pressed="true"] {
+  border-color: #ffe083;
+  background: #73404b;
+  box-shadow: inset 0 0 0 2px #fff3bd, 4px 4px 0 #080b16;
+}
+
+.team-button[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0 .2rem;
+  background: #73404b;
+}
+
+.selection-status {
+  margin: 1.5rem 0;
+  padding: .8rem 1rem;
+  border-left: 4px solid #ffe083;
+  background: #202b45;
+  line-height: 1.5;
+}
+
+.team-profile {
+  min-width: 0;
+  padding: 1rem;
+  border: 3px solid #71829f;
+  background: #182038;
+  box-shadow: 5px 5px 0 #080b16;
+}
+
+.profile-header {
+  padding-bottom: .75rem;
+  border-bottom: 2px solid #71829f;
+}
+
+.eyebrow {
+  margin: 0 0 .25rem;
+  color: #ffe083;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.profile-header h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.2;
+  text-shadow: 2px 2px 0 #9c3d58;
+}
+
+.roster {
+  margin-top: 1rem;
+  min-width: 0;
+  border: 2px solid #71829f;
+  background: #202b45;
+}
+
+.roster summary {
+  padding: .7rem;
+  color: #ffe083;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.roster summary:focus-visible,
+.roster-table-scroll:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+
+.roster p {
+  margin: .75rem;
+}
+
+.roster-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.roster table {
+  width: max-content;
+  min-width: 56rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.roster caption {
+  padding: .5rem;
+  font-weight: 700;
+}
+
+.roster th,
+.roster td {
+  padding: .5rem;
+  border: 1px solid #71829f;
+}
+
+.roster thead th {
+  color: #ffe083;
+}
+
+.profile-content h3 {
+  margin: 1.2rem 0 .35rem;
+  color: #ffe083;
+  font-size: 1.1rem;
+}
+
+.profile-description p,
+.profile-description ul {
+  margin: .35rem 0;
+}
+
+.profile-description ul {
+  padding-left: 1.4rem;
+}
+
+.rating-chart {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.chart-grid,
+.chart-axis {
+  fill: none;
+  stroke: #8ea4c3;
+  stroke-width: 1.5;
+}
+
+.chart-boundary {
+  stroke-width: 2.5;
+}
+
+.chart-value {
+  fill: #ffe083;
+  fill-opacity: .42;
+  stroke: #ffe083;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.chart-label {
+  fill: #fff9e6;
+  font-family: "Courier New", monospace;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.rating-list {
+  margin: .5rem 0 1rem;
+  border-top: 2px solid #71829f;
+}
+
+.rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding: .45rem 0;
+  border-bottom: 1px solid #71829f;
+}
+
+.rating-row dt {
+  font-weight: 700;
+}
+
+.rating-row dd {
+  margin: 0;
+  color: #ffe083;
+  font-weight: 700;
+}
+
+.rating-explanation,
+.rating-notice {
+  margin: .75rem 0 0;
+}
+
+.rating-notice {
+  padding: .7rem;
+  border-left: 3px solid #ffe083;
+  background: #202b45;
+}
+
+@media (min-width: 42rem) {
+  .team-grid {
+    max-height: 34rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .explorer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .team-grid {
+    max-height: 42rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-button {
+    transition: none;
+  }
+}

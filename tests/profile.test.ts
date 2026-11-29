@@ -1,0 +1,231 @@
+import { mount } from '@vue/test-utils'
+import { describe, expect, it } from 'vitest'
+import App from '../src/App.vue'
+import RatingPentagon from '../src/components/RatingPentagon.vue'
+import TeamProfile from '../src/components/TeamProfile.vue'
+import source from '../src/data/teams.json'
+import { isCatalog } from '../src/types/catalog'
+import type { RatingAttribute } from '../src/types/catalog'
+
+const attributes: { key: RatingAttribute; label: string }[] = [
+  { key: 'agility', label: 'Agilidad' },
+  { key: 'strength', label: 'Fuerza' },
+  { key: 'resilience', label: 'Resistencia' },
+  { key: 'ballHandling', label: 'Manejo de balón' },
+  { key: 'easeOfUse', label: 'Facilidad de uso' },
+]
+
+function record(value: unknown): Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? Object.fromEntries(Object.entries(value))
+    : {}
+}
+
+function text(value: unknown): boolean {
+  return typeof value === 'string' && value.trim().length > 0
+}
+
+function points(value: string | undefined): number[][] {
+  return (value ?? '').trim().split(/\s+/).map((pair) => pair.split(',').map(Number))
+}
+
+describe('editorially complete catalog', () => {
+  it('contains 31 complete team profiles', () => {
+    const complete = source.teams.filter((entry) => {
+      const team = record(entry)
+      return text(team.playStyle)
+        && Array.isArray(team.strengths) && team.strengths.length > 0 && team.strengths.every(text)
+        && Array.isArray(team.weaknesses) && team.weaknesses.length > 0 && team.weaknesses.every(text)
+    })
+
+    expect(complete).toHaveLength(31)
+  })
+
+  it('has exactly five integer ratings between 1 and 5 for every team', () => {
+    const expectedKeys = attributes.map(({ key }) => key).sort()
+    const valid = source.teams.filter((entry) => {
+      const ratings = record(record(entry).ratings)
+      return JSON.stringify(Object.keys(ratings).sort()) === JSON.stringify(expectedKeys)
+        && Object.values(ratings).every((value) =>
+          typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 5)
+    })
+    expect(valid).toHaveLength(31)
+    expect(valid.length * expectedKeys.length).toBe(155)
+  })
+
+  it('provides localizable evidence and editorial review for all 155 ratings', () => {
+    const documented = source.teams.flatMap((entry) => {
+      const evidence = record(entry).evidence
+      if (!Array.isArray(evidence)) return []
+      return attributes.filter(({ key }) => evidence.some((candidate: unknown) => {
+        const item = record(candidate)
+        return item.attribute === key && text(item.source) && text(item.locator)
+          && text(item.rationale) && text(item.uncertainty) && text(item.review)
+      }))
+    })
+    expect(documented).toHaveLength(155)
+  })
+})
+
+describe('pentagon geometry', () => {
+  it('uses five distinct regular axes and represents both endpoints on each axis', async () => {
+    const ratings = { agility: 1, strength: 1, resilience: 1, ballHandling: 1, easeOfUse: 1 } as const
+    const wrapper = mount(RatingPentagon, { props: { ratings } })
+    const boundary = points(wrapper.get('[data-testid="rating-scale"]').attributes('points'))
+    const minimum = points(wrapper.get('[data-testid="rating-polygon"]').attributes('points'))
+    expect(boundary).toHaveLength(5)
+    expect(new Set(boundary.map((pair) => pair.join(','))).size).toBe(5)
+    boundary.forEach(([x, y], index) => {
+      expect(Math.hypot(x! - 200, y! - 200)).toBeCloseTo(105, 5)
+      expect(minimum[index]![0]).toBeCloseTo(200 + (x! - 200) / 5, 5)
+      expect(minimum[index]![1]).toBeCloseTo(200 + (y! - 200) / 5, 5)
+    })
+    await wrapper.setProps({
+      ratings: { agility: 5, strength: 5, resilience: 5, ballHandling: 5, easeOfUse: 5 },
+    })
+    expect(points(wrapper.get('[data-testid="rating-polygon"]').attributes('points'))).toEqual(boundary)
+  })
+})
+
+describe('standalone profile', () => {
+  it('presents the team and equivalent text without exposing the decorative SVG twice', () => {
+    const data: unknown = source
+    expect(isCatalog(data)).toBe(true)
+    if (!isCatalog(data)) return
+    const team = data.teams[0]!
+    const profile = mount(TeamProfile, { props: { team } })
+    expect(profile.get('h2').text()).toBe(team.name)
+    expect(profile.get('svg').attributes('aria-hidden')).toBe('true')
+    for (const { key, label } of attributes) {
+      expect(profile.get(`[data-testid="rating-${key}"]`).text()).toContain(label)
+      expect(profile.get(`[data-testid="rating-${key}"]`).text()).toContain(String(team.ratings[key]))
+    }
+    expect(profile.text()).toContain(team.playStyle)
+    expect(profile.text()).toMatch(/1[\s\S]*5/)
+    expect(profile.text()).toMatch(/no (indica|mide|significa)[\s\S]*potencia/i)
+    expect(profile.text()).toMatch(/orientativ/i)
+    expect(profile.text()).toMatch(/no (son |es )?(cifras |valores )?oficial/i)
+  })
+})
+
+describe('profile presentation', () => {
+  it('starts with a closed source-backed roster and updates all position fields when switching teams', async () => {
+    const wrapper = mount(App)
+    const buttons = wrapper.findAll('button')
+    await buttons[0]!.trigger('click')
+    const profile = wrapper.get('[data-testid="team-profile"]')
+    const accordion = profile.get('details')
+    expect((accordion.element as HTMLDetailsElement).open).toBe(false)
+    expect(accordion.get('summary').text()).toMatch(/plantilla/i)
+    expect(profile.html().indexOf('<details')).toBeLessThan(profile.html().indexOf('Estilo de juego'))
+    const table = accordion.get('table')
+    expect(table.text()).toContain('Línea humano')
+    expect(accordion.text()).toContain('máximo 1 grandullón')
+    expect(accordion.text()).not.toContain('El máximo general de la plantilla es de 16 jugadores')
+    expect(accordion.text()).toContain('Leyenda: A = Agilidad · D = Triquiñuelas · G = General · M = Mutaciones · P = Pase · S = Fuerza')
+    expect(accordion.get('[role="region"]').attributes('tabindex')).toBe('0')
+    for (const heading of ['Posición', 'Máx.', 'Coste (mo)', 'Habilidades iniciales', 'Primaria', 'Secundaria']) {
+      expect(table.text()).toContain(heading)
+    }
+    expect(table.find('tbody tr').text()).toContain('Línea humano')
+    expect(table.find('tbody tr').text()).toContain('50.000')
+    expect(table.find('tbody tr').text()).toContain('Ninguna')
+
+    const scrollRegion = accordion.get('.roster-table-scroll')
+    expect(scrollRegion.attributes('role')).toBe('region')
+    expect(scrollRegion.attributes('tabindex')).toBe('0')
+    await accordion.get('summary').trigger('click')
+    expect((accordion.element as HTMLDetailsElement).open).toBe(true)
+    const gnomesButton = buttons.find((button) => button.text().trim() === 'Gnomos')
+    expect(gnomesButton).toBeDefined()
+    await gnomesButton!.trigger('click')
+    expect(profile.get('h2').text()).toBe('Gnomos')
+    expect(profile.get('table').text()).toContain('Zorro del bosque')
+    expect(profile.get('table').text()).toContain('No resuelto')
+    expect(profile.get('table').text()).not.toContain('Línea humano')
+    expect(profile.text()).toContain(source.teams.find((team) => team.name === 'Gnomos')!.playStyle)
+  })
+
+  it('shows a selected team profile with descriptions, labels, scale and notice', async () => {
+    const wrapper = mount(App)
+    expect(wrapper.find('[data-testid="team-profile"]').exists()).toBe(false)
+    expect(wrapper.get('[role="status"]').attributes('aria-live')).toBe('polite')
+    await wrapper.findAll('button')[0]!.trigger('click')
+    const profile = wrapper.find('[data-testid="team-profile"]')
+
+    expect(profile.exists()).toBe(true)
+    expect(profile.get('h2').text()).toContain(source.teams[0]!.name)
+    expect(profile.attributes('aria-labelledby')).toBe(profile.get('h2').attributes('id'))
+    expect(profile.get('svg').attributes('aria-hidden')).toBe('true')
+    const content = profile.text()
+    for (const { label } of attributes) expect(content).toContain(label)
+    expect(content).toMatch(/fortalezas/i)
+    expect(content).toMatch(/debilidades/i)
+    expect(content).toMatch(/1[\s\S]*5/)
+    expect(content).toMatch(/orientativ/i)
+    expect(content).toMatch(/no (son |es )?(cifras |valores )?oficial/i)
+    expect(content).toMatch(/facilidad de uso/i)
+    expect(content).toMatch(/no (indica|mide|significa)[\s\S]*potencia/i)
+  })
+
+  it('renders all text ratings and SVG vertices from the same team values', async () => {
+    const data: unknown = source
+    expect(isCatalog(data)).toBe(true)
+    if (!isCatalog(data)) return
+
+    const wrapper = mount(App)
+    const covered = new Map(attributes.map(({ key }) => [key, new Set<number>()]))
+    for (const team of data.teams) {
+      const button = wrapper.findAll('button').find((item) => item.text().trim() === team.name)
+      expect(button, team.name).toBeDefined()
+      if (!button) return
+      await button.trigger('click')
+      const profile = wrapper.find('[data-testid="team-profile"]')
+      expect(profile.exists(), team.name).toBe(true)
+      if (!profile.exists()) return
+      expect(profile.text()).toContain(team.name)
+      expect(profile.text()).toContain(team.playStyle)
+      team.strengths.forEach((value) => expect(profile.text()).toContain(value))
+      team.weaknesses.forEach((value) => expect(profile.text()).toContain(value))
+      const svg = profile.find('svg')
+      expect(svg.exists(), team.name).toBe(true)
+      if (!svg.exists()) return
+
+      // The scale polygon establishes the 5-point boundary independently of pixel size.
+      const scale = svg.find('[data-testid="rating-scale"]')
+      const polygon = svg.find('[data-testid="rating-polygon"]')
+      expect(scale.exists(), `${team.name}: scale`).toBe(true)
+      expect(polygon.exists(), `${team.name}: polygon`).toBe(true)
+      if (!scale.exists() || !polygon.exists()) return
+      const boundary = points(scale.attributes('points'))
+      const rendered = points(polygon.attributes('points'))
+      const viewBox = (svg.attributes('viewBox') ?? '').trim().split(/\s+/).map(Number)
+      expect(viewBox).toHaveLength(4)
+      expect(boundary).toHaveLength(5)
+      expect(rendered).toHaveLength(5)
+      const centerX = viewBox[0]! + viewBox[2]! / 2
+      const centerY = viewBox[1]! + viewBox[3]! / 2
+      const radii = boundary.map(([x, y]) => Math.hypot(x! - centerX, y! - centerY))
+      expect(new Set(boundary.map((point) => point.join(','))).size).toBe(5)
+      expect(Math.min(...radii)).toBeGreaterThan(0)
+      radii.forEach((radius) => expect(radius).toBeCloseTo(radii[0]!, 1))
+      attributes.forEach(({ key, label }, index) => {
+        const rating = team.ratings[key]
+        covered.get(key)!.add(rating)
+        expect(svg.text()).toContain(label)
+        const textual = profile.find(`[data-testid="rating-${key}"]`)
+        expect(textual.exists(), `${team.name}: ${label}`).toBe(true)
+        expect(textual.text()).toContain(label)
+        expect(textual.text()).toMatch(new RegExp(`\\b${rating}\\b`))
+        expect(rendered[index]).toHaveLength(2)
+        expect(boundary[index]).toHaveLength(2)
+        expect(rendered[index]![0]).toBeCloseTo(centerX + (boundary[index]![0]! - centerX) * rating / 5, 1)
+        expect(rendered[index]![1]).toBeCloseTo(centerY + (boundary[index]![1]! - centerY) * rating / 5, 1)
+      })
+    }
+    attributes.forEach(({ key }) => {
+      expect(covered.get(key)!.has(1), `${key}: minimum`).toBe(true)
+      expect(covered.get(key)!.has(5), `${key}: maximum`).toBe(true)
+    })
+  })
+})

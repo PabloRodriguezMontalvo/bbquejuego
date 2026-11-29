@@ -10,14 +10,6 @@ export interface Ratings {
 
 export type RatingAttribute = keyof Ratings
 
-export interface Evidence {
-  attribute: RatingAttribute
-  source: string
-  locator: string
-  rationale: string
-  uncertainty: string
-  review: string
-}
 
 export interface TeamSummary {
   id: string
@@ -29,7 +21,6 @@ export interface Team extends TeamSummary {
   strengths: [string, ...string[]]
   weaknesses: [string, ...string[]]
   ratings: Ratings
-  evidence: [Evidence, ...Evidence[]]
 }
 
 export interface CatalogSummary {
@@ -73,11 +64,6 @@ function isAttribute(value: unknown): value is RatingAttribute {
   return ratingAttributes.some((attribute) => attribute === value)
 }
 
-function isEvidence(value: unknown): value is Evidence {
-  return isRecord(value) && isAttribute(value.attribute) && isText(value.source)
-    && isText(value.locator) && isText(value.rationale) && isText(value.uncertainty)
-    && isText(value.review)
-}
 
 function isNonEmptyTexts(value: unknown): value is [string, ...string[]] {
   return Array.isArray(value) && value.length > 0 && value.every(isText)
@@ -86,11 +72,8 @@ function isNonEmptyTexts(value: unknown): value is [string, ...string[]] {
 function isTeam(value: unknown): value is Team {
   if (!isRecord(value) || !isTeamSummary(value) || !isText(value.playStyle)
     || !isNonEmptyTexts(value.strengths) || !isNonEmptyTexts(value.weaknesses)
-    || !isRatings(value.ratings) || !Array.isArray(value.evidence)
-    || value.evidence.length === 0 || !value.evidence.every(isEvidence)) return false
-
-  const evidence: Evidence[] = value.evidence
-  return ratingAttributes.every((attribute) => evidence.some((item) => item.attribute === attribute))
+    || !isRatings(value.ratings)) return false
+return true;
 }
 
 function hasUniqueTeams(teams: TeamSummary[]): boolean {

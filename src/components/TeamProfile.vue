@@ -26,13 +26,14 @@ const attributes: { key: RatingAttribute; label: string }[] = [
     <details class="roster">
       <summary>Plantilla del equipo</summary>
       <div class="roster-table-scroll" tabindex="0" role="region" aria-label="Tabla de la plantilla; desplázate horizontalmente si es necesario">
-        <table>
+        <table aria-describedby="roster-attributes-legend">
           <caption>Plantilla de {{ team.name }}</caption>
           <thead>
             <tr>
               <th scope="col">Posición</th>
               <th scope="col">Máx.</th>
               <th scope="col">Coste (mo)</th>
+              <th scope="col" aria-label="Atributos: Movimiento, Fuerza, Agilidad, Pase y Armadura">Atributos (MV/FU/AG/PS/AR)</th>
               <th scope="col">Habilidades iniciales</th>
               <th scope="col">Primaria</th>
               <th scope="col">Secundaria</th>
@@ -43,6 +44,7 @@ const attributes: { key: RatingAttribute; label: string }[] = [
               <th scope="row">{{ player.position }}</th>
               <td>{{ player.maximum }}</td>
               <td>{{ player.cost }}</td>
+              <td>{{ player.attributes }}</td>
               <td>{{ player.initialSkills }}</td>
               <td>{{ player.primary }}</td>
               <td>{{ player.secondary }}</td>
@@ -52,6 +54,11 @@ const attributes: { key: RatingAttribute; label: string }[] = [
       </div>
       <p v-for="restriction in roster.restrictions" :key="restriction"><strong>Restricción:</strong> {{ restriction }}</p>
       <p><strong>Leyenda:</strong> {{ rosterData.legend }}</p>
+      <p id="roster-attributes-legend">
+        <strong>Atributos (MV/FU/AG/PS/AR):</strong>
+        MV = Movimiento · FU = Fuerza · AG = Agilidad · PS = Pase · AR = Armadura.
+        Los valores aparecen en ese orden; el guion se conserva literalmente como figura en la fuente.
+      </p>
     </details>
 
     <div class="profile-content">

@@ -14,9 +14,16 @@ describe('roster source', () => {
       const sourceRows = section[2]!.split(/\r?\n/)
         .filter((line) => line.startsWith('| ') && !line.startsWith('|---'))
         .filter((line) => !line.startsWith('| Posición |'))
+      sourceRows.forEach((line) => {
+        const cells = line.split('|').slice(1, -1).map((cell) => cell.trim())
+        expect(cells, line).toHaveLength(7)
+        const attributeValues = cells[3]!.split(/\s*\/\s*/)
+        expect(attributeValues, line).toHaveLength(5)
+        expect(attributeValues.every((value) => /^(?:\d+\+?|-)$/.test(value)), line).toBe(true)
+      })
       if (sourceName === 'Garrapatos') {
         expect(sourceRows).toHaveLength(6)
-        expect(sourceRows.some((line) => line.split('|')[5]?.trim() === 'Ninguna')).toBe(true)
+        expect(sourceRows.some((line) => line.split('|')[6]?.trim() === 'Ninguna')).toBe(true)
         expect(rosterData.rosters).not.toHaveProperty('Garrapatos')
         rows += sourceRows.length
         continue
@@ -29,14 +36,15 @@ describe('roster source', () => {
       expect(roster.players).toHaveLength(sourceRows.length)
       sourceRows.forEach((line, index) => {
         const cells = line.split('|').slice(1, -1).map((cell) => cell.trim())
-        expect(cells, line).toHaveLength(6)
+        expect(cells, line).toHaveLength(7)
         expect(roster.players[index]).toEqual({
           position: cells[0],
           maximum: cells[1],
           cost: cells[2],
-          initialSkills: cells[3],
-          primary: cells[4],
-          secondary: cells[5],
+          attributes: cells[3],
+          initialSkills: cells[4],
+          primary: cells[5],
+          secondary: cells[6],
         })
       })
       rows += sourceRows.length
@@ -51,6 +59,7 @@ describe('roster source', () => {
       'máximo 3 grandullones entre troll, ogro, minotauro y ogro rata.',
     ])
     expect(getRoster('Gnomos').players.find((player) => player.position === 'Zorro del bosque')).toMatchObject({
+      attributes: '7 / 2 / 2+ / - / 6+',
       primary: 'No resuelto',
       secondary: 'No resuelto',
     })
@@ -58,6 +67,10 @@ describe('roster source', () => {
       primary: 'No resuelto',
       secondary: 'No resuelto',
     })
+    expect(getRoster('Enanos').players.find((player) => player.position === 'Apisonadora de la muerte')?.attributes)
+      .toBe('5 / 7 / 5+ / - / 11+')
+    expect(Object.values(rosterData.rosters).flatMap((roster) => roster.players).some((player) => player.attributes.includes(' - ')))
+      .toBe(true)
     expect(getRoster('Vampiros').players.find((player) => player.position === 'Blitzer vampiro')).toMatchObject({
       primary: 'No resuelto',
       secondary: 'No resuelto',
@@ -70,6 +83,8 @@ describe('roster source', () => {
   it('fails clearly for malformed rows, sections and missing or unexpected teams', () => {
     const names = catalog.teams.map((team) => team.name)
     expect(() => parseRosters(metadataSource, positionSource.replace('| Línea humana | 16 |', '| Línea humana | xx |'), names)).toThrow(/roster/i)
+    expect(() => parseRosters(metadataSource, positionSource.replace('6 / 3 / 3+ / 4+ / 9+', '6 / 3 / 3+ / 4+'), names)).toThrow(/roster/i)
+    expect(() => parseRosters(metadataSource, positionSource.replace('50.000 | 6 / 3 / 3+ / 4+ / 9+', '50.000 |  | 9+'), names)).toThrow(/roster/i)
     expect(() => parseRosters(metadataSource, positionSource.replace('### Altos Elfos', '### Equipo desconocido'), names)).toThrow(/roster/i)
     expect(() => parseRosters(metadataSource, positionSource.replace('### Altos Elfos', '### Alianza del Viejo Mundo'), names)).toThrow(/roster/i)
     expect(() => parseRosters(metadataSource, positionSource.replace(/### Vampiros[\s\S]*?(?=^### Garrapatos)/m, ''), names)).toThrow(/missing teams.*Vampiros/i)

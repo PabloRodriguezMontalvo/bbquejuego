@@ -124,11 +124,17 @@ describe('profile presentation', () => {
     expect(accordion.text()).not.toContain('El máximo general de la plantilla es de 16 jugadores')
     expect(accordion.text()).toContain('Leyenda: A = Agilidad · D = Triquiñuelas · G = General · M = Mutaciones · P = Pase · S = Fuerza')
     expect(accordion.get('[role="region"]').attributes('tabindex')).toBe('0')
-    for (const heading of ['Posición', 'Máx.', 'Coste (mo)', 'Habilidades iniciales', 'Primaria', 'Secundaria']) {
+    for (const heading of ['Posición', 'Máx.', 'Coste (mo)', 'Atributos (MV/FU/AG/PS/AR)', 'Habilidades iniciales', 'Primaria', 'Secundaria']) {
       expect(table.text()).toContain(heading)
     }
+    expect(table.get('th[scope="col"]:nth-child(4)').attributes('aria-label'))
+      .toBe('Atributos: Movimiento, Fuerza, Agilidad, Pase y Armadura')
+    expect(table.attributes('aria-describedby')).toBe('roster-attributes-legend')
+    expect(accordion.text()).toContain('MV = Movimiento · FU = Fuerza · AG = Agilidad · PS = Pase · AR = Armadura')
+    expect(accordion.text()).toContain('el guion se conserva literalmente como figura en la fuente')
     expect(table.find('tbody tr').text()).toContain('Línea humano')
     expect(table.find('tbody tr').text()).toContain('50.000')
+    expect(table.find('tbody tr').text()).toContain('6 / 3 / 3+ / 4+ / 9+')
     expect(table.find('tbody tr').text()).toContain('Ninguna')
 
     const scrollRegion = accordion.get('.roster-table-scroll')
@@ -141,6 +147,8 @@ describe('profile presentation', () => {
     await gnomesButton!.trigger('click')
     expect(profile.get('h2').text()).toBe('Gnomos')
     expect(profile.get('table').text()).toContain('Zorro del bosque')
+    const foxRow = profile.get('table').findAll('tbody tr').find((row) => row.get('th').text() === 'Zorro del bosque')
+    expect(foxRow?.text()).toContain('7 / 2 / 2+ / - / 6+')
     expect(profile.get('table').text()).toContain('No resuelto')
     expect(profile.get('table').text()).not.toContain('Línea humano')
     expect(profile.text()).toContain(source.teams.find((team) => team.name === 'Gnomos')!.playStyle)

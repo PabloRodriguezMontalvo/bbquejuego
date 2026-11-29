@@ -24,7 +24,7 @@ body {
 }
 
 main {
-  width: min(100% - 2rem, 72rem);
+  width: min(100% - 2rem, 90rem);
   margin: 0 auto;
   padding: 2rem 0 3rem;
 }
@@ -208,8 +208,8 @@ h1 {
 }
 
 .roster table {
-  width: max-content;
-  min-width: 56rem;
+  width: 100%;
+  min-width: 62rem;
   border-collapse: collapse;
   text-align: left;
 }
@@ -221,12 +221,21 @@ h1 {
 
 .roster th,
 .roster td {
-  padding: .5rem;
+  padding: .4rem .5rem;
   border: 1px solid #71829f;
 }
 
 .roster thead th {
   color: #ffe083;
+}
+
+.roster th:nth-child(4),
+.roster td:nth-child(4) {
+  white-space: nowrap;
+}
+
+.profile-content {
+  min-width: 0;
 }
 
 .profile-content h3 {
@@ -322,7 +331,16 @@ h1 {
 
 @media (min-width: 64rem) {
   .explorer {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 80rem) {
+  .profile-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(19rem, .9fr);
+    gap: 1.5rem;
+    align-items: start;
   }
 }
 

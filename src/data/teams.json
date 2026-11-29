@@ -305,7 +305,7 @@
     {
       "id": "elfos-oscuros",
       "name": "Elfos Oscuros",
-      "playStyle": "Juego ágil con especialistas de contacto.",
+      "playStyle": "Juego ágil más resistente que otros elfos y con especialistas para el contacto físico.",
       "strengths": [
         "AG 2+ general y blitzers con Placar."
       ],
@@ -370,7 +370,7 @@
         "AG 2+ y puestos con Pasar o Atrapar."
       ],
       "weaknesses": [
-        "Elfos AR 8+ y árbol robusto limitado."
+        "Elfos AR 8+ y el peor árbol del juego."
       ],
       "ratings": {
         "agility": 5,
@@ -727,7 +727,7 @@
       "name": "Habitantes del Inframundo",
       "playStyle": "Mezcla goblins, snotlings y posiciones skaven.",
       "strengths": [
-        "Corredor y lanzador skaven especializados."
+        "Skaven con acceso a mutaciones."
       ],
       "weaknesses": [
         "Piezas frágiles y reglas de Animosidad."
@@ -790,7 +790,7 @@
         "Hasta seis saurios FU 4 y eslizones rápidos."
       ],
       "weaknesses": [
-        "Las piezas de contacto tienen AG 5+ y los eslizones son vulnerables."
+        "Los saurios esquivan mal y los eslizones son vulnerables."
       ],
       "ratings": {
         "agility": 3,
@@ -850,7 +850,7 @@
         "Lobos con Garras y varias posiciones con Regeneración."
       ],
       "weaknesses": [
-        "Roles distintos y necrófagos sin Regeneración."
+        "Mutltitud de roles distintos, no hacen nada mal pero tampoco hacen nada excelente."
       ],
       "ratings": {
         "agility": 3,
@@ -910,7 +910,7 @@
         "Lanzadores y receptores con habilidades de balón."
       ],
       "weaknesses": [
-        "El ogro es limitado y algunos puestos tienen menor protección."
+        "La estupidez del ogro te puede arruinar el turno."
       ],
       "ratings": {
         "agility": 3,
@@ -1090,7 +1090,7 @@
         "Dos momias FU 5 y Regeneración en varias posiciones."
       ],
       "weaknesses": [
-        "Agilidad limitada en líneas y necrófagos sin Regeneración."
+        "Agilidad muy limitada, fácil de perder de vista a tus necrófagos."
       ],
       "ratings": {
         "agility": 2,
@@ -1150,7 +1150,7 @@
         "Placar en líneas y valquirias con habilidades de balón."
       ],
       "weaknesses": [
-        "Muchas posiciones tienen AR 8+ y algunas usan Furia."
+        "Muchas posiciones tienen AR 8+ y hay que tener cuidado con el uso de Furia ."
       ],
       "ratings": {
         "agility": 3,

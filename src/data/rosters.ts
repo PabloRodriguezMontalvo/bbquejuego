@@ -6,6 +6,7 @@ export interface RosterPlayer {
   position: string
   maximum: string
   cost: string
+  attributes: string
   initialSkills: string
   primary: string
   secondary: string
@@ -87,6 +88,7 @@ function parsePositionCatalog(source: string, teamNames: readonly string[]): Map
   const sections: { sourceName: string; players: RosterPlayer[] }[] = []
   let current: { sourceName: string; players: RosterPlayer[] } | undefined
   const category = /^(?:Ninguna|No resuelto|[ADGMPS](?:, [ADGMPS])*)$/
+  const attributes = /^(?:\d+\+?|-)(?:\s*\/\s*(?:\d+\+?|-)){4}$/
 
   for (const line of source.replace(/\r\n/g, '\n').split('\n')) {
     if (line.startsWith('### ')) {
@@ -97,15 +99,16 @@ function parsePositionCatalog(source: string, teamNames: readonly string[]): Map
     if (!current || !line.startsWith('| ')) continue
     const cells = line.slice(1, -1).split('|').map((cell) => cell.trim())
     if (cells[0] === 'Posición' || cells.every((cell) => /^:?-{3,}:?$/.test(cell))) continue
-    if (cells.length !== 6) invalid(`expected six columns in ${current.sourceName}: ${line}`)
-    const [position, maximum, cost, initialSkills, primary, secondary] = cells as [string, string, string, string, string, string]
-    if (!position || !/^\d+$/.test(maximum) || !/^\d{1,3}(?:\.\d{3})*$/.test(cost) || !initialSkills) {
+    if (cells.length !== 7) invalid(`expected seven columns in ${current.sourceName}: ${line}`)
+    const [position, maximum, cost, attributeValues, initialSkills, primary, secondary] =
+      cells as [string, string, string, string, string, string, string]
+    if (!position || !/^\d+$/.test(maximum) || !/^\d{1,3}(?:\.\d{3})*$/.test(cost) || !attributes.test(attributeValues) || !initialSkills) {
       invalid(`malformed position row in ${current.sourceName}: ${line}`)
     }
     if (!category.test(primary) || !category.test(secondary)) {
       invalid(`invalid skill access in ${current.sourceName}: ${line}`)
     }
-    current.players.push({ position, maximum, cost, initialSkills, primary, secondary })
+    current.players.push({ position, maximum, cost, attributes: attributeValues, initialSkills, primary, secondary })
   }
 
   const rosters = new Map<string, { sourceName: string; players: RosterPlayer[] }>()

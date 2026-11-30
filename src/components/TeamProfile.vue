@@ -73,7 +73,7 @@ const attributes: { key: RatingAttribute; label: string }[] = [
 <section class="profile-ratings" aria-labelledby="ratings-title">
         <h3 id="ratings-title">Valoraciones</h3>
         <RatingPentagon :ratings="team.ratings" />
-        <dl class="rating-list">
+        <!-- <dl class="rating-list">
           <div
             v-for="attribute in attributes"
             :key="attribute.key"
@@ -88,7 +88,7 @@ const attributes: { key: RatingAttribute; label: string }[] = [
           En todos los atributos, 1 es la valoración menos favorable y 5 la más favorable.
           En facilidad de uso, 1 indica que el equipo es muy exigente para principiantes y 5
           que es más sencillo de aprender y utilizar; no indica la potencia competitiva del equipo.
-        </p>
+        </p> -->
         <p class="rating-notice">
           Las valoraciones son orientativas y no son cifras oficiales del reglamento.
         </p>

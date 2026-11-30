@@ -59,22 +59,7 @@ const attributes: { key: RatingAttribute; label: string }[] = [
         MV = Movimiento · FU = Fuerza · AG = Agilidad · PS = Pase · AR = Armadura.
       </p>
     </details>
-
-    <div class="profile-content">
-      <div class="profile-description">
-        <h3>Estilo de juego</h3>
-        <p>{{ team.playStyle }}</p>
-        <h3>Fortalezas</h3>
-        <ul>
-          <li v-for="strength in team.strengths" :key="strength">{{ strength }}</li>
-        </ul>
-        <h3>Debilidades</h3>
-        <ul>
-          <li v-for="weakness in team.weaknesses" :key="weakness">{{ weakness }}</li>
-        </ul>
-      </div>
-
-      <section class="profile-ratings" aria-labelledby="ratings-title">
+<section class="profile-ratings" aria-labelledby="ratings-title">
         <h3 id="ratings-title">Valoraciones</h3>
         <RatingPentagon :ratings="team.ratings" />
         <dl class="rating-list">
@@ -97,6 +82,21 @@ const attributes: { key: RatingAttribute; label: string }[] = [
           Las valoraciones son orientativas y no son cifras oficiales del reglamento.
         </p>
       </section>
+    <div class="profile-content">
+      <div class="profile-description">
+        <h3>Estilo de juego</h3>
+        <p>{{ team.playStyle }}</p>
+        <h3>Fortalezas</h3>
+        <ul>
+          <li v-for="strength in team.strengths" :key="strength">{{ strength }}</li>
+        </ul>
+        <h3>Debilidades</h3>
+        <ul>
+          <li v-for="weakness in team.weaknesses" :key="weakness">{{ weakness }}</li>
+        </ul>
+      </div>
+
+      
     </div>
   </article>
 </template>

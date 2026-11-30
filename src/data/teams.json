@@ -103,10 +103,10 @@
         "Posiciones caras y protección desigual."
       ],
       "ratings": {
-        "agility": 5,
+        "agility": 4,
         "strength": 2,
-        "resilience": 2,
-        "ballHandling": 5,
+        "resilience": 3,
+        "ballHandling": 4,
         "easeOfUse": 3
       }
     },

@@ -109,9 +109,27 @@ describe('standalone profile', () => {
 })
 
 describe('profile presentation', () => {
+  it('shows the corresponding animation alongside the chart when selecting each team', async () => {
+    const wrapper = mount(App)
+    expect(wrapper.find('[data-testid="team-animation"]').exists()).toBe(false)
+
+    for (const button of wrapper.findAll('.team-button')) {
+      const image = button.get('img').attributes('src')
+      await button.trigger('click')
+
+      const profile = wrapper.get('[data-testid="team-profile"]')
+      const animation = profile.get('[data-testid="team-animation"]')
+      expect(animation.attributes('src')).toBe(image.replace('/img/', '/img/animations/').replace(/\.png(?:\?.*)?$/, '.gif'))
+      expect(animation.attributes('alt')).toBe('')
+      const visuals = profile.get('.rating-visuals')
+      expect(visuals.get('.rating-chart').exists()).toBe(true)
+      expect(visuals.get('[data-testid="team-animation"]').element).toBe(animation.element)
+    }
+  })
+
   it('starts with a closed source-backed roster and updates all position fields when switching teams', async () => {
     const wrapper = mount(App)
-    const buttons = wrapper.findAll('button')
+    const buttons = wrapper.findAll('.team-button')
     await buttons[0]!.trigger('click')
     const profile = wrapper.get('[data-testid="team-profile"]')
     const accordion = profile.get('details')
@@ -124,16 +142,22 @@ describe('profile presentation', () => {
     expect(accordion.text()).not.toContain('El máximo general de la plantilla es de 16 jugadores')
     expect(accordion.text()).toContain('Leyenda: A = Agilidad · D = Triquiñuelas · G = General · M = Mutaciones · P = Pase · S = Fuerza')
     expect(accordion.get('[role="region"]').attributes('tabindex')).toBe('0')
-    for (const heading of ['Posición', 'Máx.', 'Coste (mo)', 'Atributos (MV/FU/AG/PS/AR)', 'Habilidades iniciales', 'Primaria', 'Secundaria']) {
+    for (const heading of ['Posición', 'Máx.', 'Coste (mo)', 'Atributos', 'Habilidades iniciales', 'Primaria', 'Secundaria']) {
       expect(table.text()).toContain(heading)
     }
-    expect(table.get('th[scope="col"]:nth-child(4)').attributes('aria-label'))
-      .toBe('Atributos: Movimiento, Fuerza, Agilidad, Pase y Armadura')
+    const attributeGroup = table.get('th[scope="colgroup"]')
+    expect(attributeGroup.text()).toBe('Atributos')
+    expect(attributeGroup.attributes('colspan')).toBe('5')
+    expect(table.findAll('thead tr:nth-child(2) th').map((header) => header.text()))
+      .toEqual(['MV', 'FU', 'AG', 'PS', 'AR'])
+    expect(table.findAll('thead tr:nth-child(2) th').map((header) => header.attributes('aria-label')))
+      .toEqual(['Movimiento', 'Fuerza', 'Agilidad', 'Pase', 'Armadura'])
     expect(table.attributes('aria-describedby')).toBe('roster-attributes-legend')
     expect(accordion.text()).toContain('MV = Movimiento · FU = Fuerza · AG = Agilidad · PS = Pase · AR = Armadura')
     expect(table.find('tbody tr').text()).toContain('Línea humano')
     expect(table.find('tbody tr').text()).toContain('50.000')
-    expect(table.find('tbody tr').text()).toContain('6 / 3 / 3+ / 4+ / 9+')
+    expect(table.find('tbody tr').findAll('td').slice(2, 7).map((cell) => cell.text()))
+      .toEqual(['6', '3', '3+', '4+', '9+'])
     expect(table.find('tbody tr').text()).toContain('Ninguna')
 
     const scrollRegion = accordion.get('.roster-table-scroll')
@@ -147,7 +171,8 @@ describe('profile presentation', () => {
     expect(profile.get('h2').text()).toBe('Gnomos')
     expect(profile.get('table').text()).toContain('Zorro del bosque')
     const foxRow = profile.get('table').findAll('tbody tr').find((row) => row.get('th').text() === 'Zorro del bosque')
-    expect(foxRow?.text()).toContain('7 / 2 / 2+ / - / 6+')
+    expect(foxRow?.findAll('td').slice(2, 7).map((cell) => cell.text()))
+      .toEqual(['7', '2', '2+', '-', '6+'])
     expect(profile.get('table').text()).toContain('No resuelto')
     expect(profile.get('table').text()).not.toContain('Línea humano')
     expect(profile.text()).toContain(source.teams.find((team) => team.name === 'Gnomos')!.playStyle)
@@ -157,7 +182,7 @@ describe('profile presentation', () => {
     const wrapper = mount(App)
     expect(wrapper.find('[data-testid="team-profile"]').exists()).toBe(false)
     expect(wrapper.get('[role="status"]').attributes('aria-live')).toBe('polite')
-    await wrapper.findAll('button')[0]!.trigger('click')
+    await wrapper.findAll('.team-button')[0]!.trigger('click')
     const profile = wrapper.find('[data-testid="team-profile"]')
 
     expect(profile.exists()).toBe(true)
@@ -183,7 +208,7 @@ describe('profile presentation', () => {
     const wrapper = mount(App)
     const covered = new Map(attributes.map(({ key }) => [key, new Set<number>()]))
     for (const team of data.teams) {
-      const button = wrapper.findAll('button').find((item) => item.text().trim() === team.name)
+      const button = wrapper.findAll('.team-button').find((item) => item.text().trim() === team.name)
       expect(button, team.name).toBeDefined()
       if (!button) return
       await button.trigger('click')

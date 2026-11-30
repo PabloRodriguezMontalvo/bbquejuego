@@ -57,7 +57,7 @@ function activateWithKeyboard(button: HTMLButtonElement, key: 'Enter' | ' ') {
 describe('successive keyboard selections', () => {
   it('keeps focus predictable and updates the complete profile on two selections', async () => {
     const wrapper = mount(App, { attachTo: document.body })
-    const buttons = wrapper.findAll('button')
+    const buttons = wrapper.findAll('.team-button')
     expect(buttons.length).toBeGreaterThanOrEqual(2)
     const first = buttons[0]!.element
     const second = buttons[1]!.element

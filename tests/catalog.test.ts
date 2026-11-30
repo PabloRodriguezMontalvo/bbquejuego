@@ -12,8 +12,8 @@ import { isCatalog, isCatalogSummary } from '../src/types/catalog'
 const referenceNames = [
   'Alianza del Viejo Mundo', 'Altos Elfos', 'Amazonas', 'Bretonianos',
   'Elegidos del Caos', 'Elfos Oscuros', 'Elfos Silvanos', 'Enanos',
-  'Enanos del Caos', 'Gnomos', 'Goblins', 'Halflings',
-  'Habitantes del Inframundo', 'Hombres Lagarto', 'Horrores Nigrománticos',
+  'Enanos del Caos', 'Garrapatos', 'Gnomos', 'Goblins', 'Halflings',
+  'Habitantes del Inframundo', 'Hombres Lagarto', 'Horror Nigromántico',
   'Humanos', 'Khorne', 'Nobleza Imperial', 'No Muertos', 'Nórdicos', 'Nurgle',
   'Ogros', 'Orcos', 'Orcos Negros', 'Renegados del Caos',
   'Reyes Funerarios de Khemri', 'Skaven', 'Slann', 'Snotlings',
@@ -38,6 +38,7 @@ describe('team discovery', () => {
   it('rejects duplicate identities and missing catalog metadata', () => {
     expect(isCatalogSummary(catalog)).toBe(true)
     expect(isCatalogSummary({ ...catalog, sourceSet: ' ' })).toBe(false)
+    expect(isCatalogSummary({ ...catalog, teams: catalog.teams.slice(0, -1) })).toBe(false)
     expect(isCatalogSummary({ ...catalog, teams: [...catalog.teams.slice(0, -1), catalog.teams[0]] })).toBe(false)
   })
 
@@ -62,7 +63,7 @@ describe('team discovery', () => {
       expect(expected.find((team) => team.name === 'Goblins')?.ratings.resilience).toBe(2)
       expect(isCatalog(catalog)).toBe(true)
       if (!isCatalog(catalog)) return
-      expect(catalog.teams.map(({ name, ratings }) => ({ name, ratings }))).toEqual(expected)
+      expect(catalog.teams.filter(({ name }) => name !== 'Garrapatos').map(({ name, ratings }) => ({ name, ratings }))).toEqual(expected)
     })
 
     it('rejects missing evidence and ratings outside the scale', () => {
@@ -111,12 +112,12 @@ describe('team discovery', () => {
     }
   })
 
-  it('shows exactly the 31 distinct teams from the local roster', () => {
+  it('shows exactly the 32 distinct teams from the local roster', () => {
     const wrapper = mount(App)
     const names = wrapper.findAll('.team-button').map((button) => button.text().trim())
 
-    expect(names).toHaveLength(31)
-    expect(new Set(names).size).toBe(31)
+    expect(names).toHaveLength(32)
+    expect(new Set(names).size).toBe(32)
     expect([...names].sort()).toEqual([...referenceNames].sort())
   })
 
@@ -124,7 +125,7 @@ describe('team discovery', () => {
     const wrapper = mount(App)
     const buttons = wrapper.findAll('.team-button')
 
-    expect(buttons).toHaveLength(31)
+    expect(buttons).toHaveLength(32)
     expect(buttons.every((button) => button.attributes('aria-pressed') === 'false')).toBe(true)
     expect(wrapper.get('[role="status"]').text()).toMatch(/elige un equipo/i)
   })
@@ -133,7 +134,7 @@ describe('team discovery', () => {
     const wrapper = mount(App)
     const buttons = wrapper.findAll('.team-button')
 
-    expect(buttons).toHaveLength(31)
+    expect(buttons).toHaveLength(32)
     for (const button of buttons) {
       await button.trigger('click')
       expect(button.attributes('aria-pressed')).toBe('true')

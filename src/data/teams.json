@@ -165,6 +165,26 @@
       }
     },
     {
+      "id": "garrapatos",
+      "name": "Garrapatos",
+      "playStyle": "Combina goblins nocturnos con garrapatos y un troll para presionar y avanzar.",
+      "strengths": [
+        "Los garrapatos cavernícolas FU 4 y el troll aportan presencia en el contacto.",
+        "Los goblins y jinetes tienen Esquivar."
+      ],
+      "weaknesses": [
+        "Los líneas son FU 2.",
+        "Varias posiciones no pueden llevar el balón y otras requieren gestionar la furia garrapata."
+      ],
+      "ratings": {
+        "agility": 3,
+        "strength": 2,
+        "resilience": 2,
+        "ballHandling": 2,
+        "easeOfUse": 1
+      }
+    },
+    {
       "id": "gnomos",
       "name": "Gnomos",
       "playStyle": "Combina gnomos con Forcejear, zorros y hombres árbol.",

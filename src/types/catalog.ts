@@ -77,8 +77,8 @@ return true;
 }
 
 function hasUniqueTeams(teams: TeamSummary[]): boolean {
-  return teams.length === 31 && new Set(teams.map((team) => team.id)).size === 31
-    && new Set(teams.map((team) => team.name)).size === 31
+  return teams.length === 32 && new Set(teams.map((team) => team.id)).size === 32
+    && new Set(teams.map((team) => team.name)).size === 32
 }
 
 export function isCatalogSummary(value: unknown): value is CatalogSummary {

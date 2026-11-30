@@ -30,7 +30,7 @@ function points(value: string | undefined): number[][] {
 }
 
 describe('editorially complete catalog', () => {
-  it('contains 31 complete team profiles', () => {
+  it('contains 32 complete team profiles', () => {
     const complete = source.teams.filter((entry) => {
       const team = record(entry)
       return text(team.playStyle)
@@ -38,7 +38,7 @@ describe('editorially complete catalog', () => {
         && Array.isArray(team.weaknesses) && team.weaknesses.length > 0 && team.weaknesses.every(text)
     })
 
-    expect(complete).toHaveLength(31)
+    expect(complete).toHaveLength(32)
   })
 
   it('has exactly five integer ratings between 1 and 5 for every team', () => {
@@ -49,8 +49,8 @@ describe('editorially complete catalog', () => {
         && Object.values(ratings).every((value) =>
           typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= 5)
     })
-    expect(valid).toHaveLength(31)
-    expect(valid.length * expectedKeys.length).toBe(155)
+    expect(valid).toHaveLength(32)
+    expect(valid.length * expectedKeys.length).toBe(160)
   })
 
   it('provides localizable evidence and editorial review for all 155 ratings', () => {
@@ -109,6 +109,37 @@ describe('standalone profile', () => {
 })
 
 describe('profile presentation', () => {
+  it('selects Garrapatos with both images and its six source-backed positions', async () => {
+    const wrapper = mount(App)
+    const button = wrapper.findAll('.team-button').find((item) => item.text().trim() === 'Garrapatos')
+    expect(button).toBeDefined()
+    expect(button!.get('img').attributes('src')).toContain('/garrapatos.png')
+    await button!.trigger('click')
+    expect(button!.attributes('aria-pressed')).toBe('true')
+    const profile = wrapper.get('[data-testid="team-profile"]')
+    expect(profile.get('h2').text()).toBe('Garrapatos')
+    expect(profile.get('[data-testid="team-animation"]').attributes('src')).toContain('/animations/garrapatos.gif')
+    const team = source.teams.find((item) => item.id === 'garrapatos')!
+    expect(profile.text()).toContain(team.playStyle)
+    team.strengths.forEach((value) => expect(profile.text()).toContain(value))
+    team.weaknesses.forEach((value) => expect(profile.text()).toContain(value))
+    expect(profile.get('table').findAll('tbody tr').map((row) => row.get('th').text())).toEqual([
+      'Línea goblin nocturno', 'Pastor de garrapatos', 'Jinete de garrapato',
+      'Domador de garrapatos', 'Garrapato cavernícola', 'Troll entrenado',
+    ])
+    const cavernicola = profile.get('table').findAll('tbody tr')[4]!
+    expect(cavernicola.findAll('td').slice(2, 7).map((cell) => cell.text())).toEqual(['6', '4', '3+', '-', '9+'])
+    expect(cavernicola.text()).toContain('Ninguna')
+    expect(profile.text()).not.toContain('Restricción:')
+    const gnomes = wrapper.findAll('.team-button').find((item) => item.text().trim() === 'Gnomos')!
+    await gnomes.trigger('click')
+    expect(button!.attributes('aria-pressed')).toBe('false')
+    expect(profile.get('h2').text()).toBe('Gnomos')
+    await button!.trigger('click')
+    expect(profile.get('h2').text()).toBe('Garrapatos')
+    expect(profile.get('table').findAll('tbody tr')).toHaveLength(6)
+  })
+
   it('shows the corresponding animation alongside the chart when selecting each team', async () => {
     const wrapper = mount(App)
     expect(wrapper.find('[data-testid="team-animation"]').exists()).toBe(false)

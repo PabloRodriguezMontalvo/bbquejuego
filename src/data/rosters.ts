@@ -112,23 +112,17 @@ function parsePositionCatalog(source: string, teamNames: readonly string[]): Map
   }
 
   const rosters = new Map<string, { sourceName: string; players: RosterPlayer[] }>()
-  let garrapatos: { sourceName: string; players: RosterPlayer[] } | undefined
   for (const section of sections) {
     if (section.players.length === 0) invalid(`empty team: ${section.sourceName}`)
     const teamName = sourceAliases[section.sourceName] ?? section.sourceName
-    if (teamName === 'Garrapatos') {
-      if (garrapatos) invalid(`duplicate team: ${section.sourceName}`)
-      garrapatos = section
-    } else if (!expected.has(teamName) || rosters.has(teamName)) {
+    if (!expected.has(teamName) || rosters.has(teamName)) {
       invalid(`unexpected or duplicate team: ${section.sourceName}`)
-    } else {
-      rosters.set(teamName, section)
     }
+    rosters.set(teamName, section)
   }
   const missing = teamNames.filter((name) => !rosters.has(name))
   if (missing.length) invalid(`missing teams: ${missing.join(', ')}`)
-  if (!garrapatos || garrapatos.players.length !== 6) invalid('expected six excluded Garrapatos positions')
-  if (sections.length !== teamNames.length + 1) invalid(`expected ${teamNames.length + 1} position sections`)
+  if (sections.length !== teamNames.length) invalid(`expected ${teamNames.length} position sections`)
   return rosters
 }
 

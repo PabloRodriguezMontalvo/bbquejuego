@@ -5,7 +5,7 @@ import catalog from '../src/data/teams.json'
 import { getRoster, parseRosters, rosterData } from '../src/data/rosters'
 
 describe('roster source', () => {
-  it('maps all 31 catalog teams to exact rows from the 32-team position catalog', () => {
+  it('maps all 32 catalog teams to exact rows from the position catalog', () => {
     const sections = [...positionSource.matchAll(/^### (.+)\r?\n([\s\S]*?)(?=^### |(?![\s\S]))/gm)]
     expect(sections).toHaveLength(32)
     let rows = 0
@@ -24,9 +24,6 @@ describe('roster source', () => {
       if (sourceName === 'Garrapatos') {
         expect(sourceRows).toHaveLength(6)
         expect(sourceRows.some((line) => line.split('|')[6]?.trim() === 'Ninguna')).toBe(true)
-        expect(rosterData.rosters).not.toHaveProperty('Garrapatos')
-        rows += sourceRows.length
-        continue
       }
 
       const teamName = sourceName === 'Horrores Nigrománticos' ? 'Horror Nigromántico' : sourceName
@@ -50,8 +47,13 @@ describe('roster source', () => {
       rows += sourceRows.length
     }
     expect(rows).toBe(169)
-    expect(Object.keys(rosterData.rosters)).toHaveLength(31)
-    expect(Object.values(rosterData.rosters).reduce((count, roster) => count + roster.players.length, 0)).toBe(163)
+    expect(Object.keys(rosterData.rosters)).toHaveLength(32)
+    expect(Object.values(rosterData.rosters).reduce((count, roster) => count + roster.players.length, 0)).toBe(169)
+    expect(getRoster('Garrapatos').players.map((player) => player.position)).toEqual([
+      'Línea goblin nocturno', 'Pastor de garrapatos', 'Jinete de garrapato',
+      'Domador de garrapatos', 'Garrapato cavernícola', 'Troll entrenado',
+    ])
+    expect(getRoster('Garrapatos').restrictions).toEqual([])
     expect(Object.values(rosterData.rosters).flatMap((roster) => roster.restrictions)).toEqual([
       'máximo 1 grandullón entre ogro y hombre árbol.',
       'máximo 1 grandullón entre troll, ogro y minotauro.',
@@ -88,6 +90,9 @@ describe('roster source', () => {
     expect(() => parseRosters(metadataSource, positionSource.replace('### Altos Elfos', '### Equipo desconocido'), names)).toThrow(/roster/i)
     expect(() => parseRosters(metadataSource, positionSource.replace('### Altos Elfos', '### Alianza del Viejo Mundo'), names)).toThrow(/roster/i)
     expect(() => parseRosters(metadataSource, positionSource.replace(/### Vampiros[\s\S]*?(?=^### Garrapatos)/m, ''), names)).toThrow(/missing teams.*Vampiros/i)
+    expect(() => parseRosters(metadataSource, positionSource.replace(/### Garrapatos[\s\S]*$/, ''), names)).toThrow(/missing teams.*Garrapatos/i)
+    expect(() => parseRosters(metadataSource.replace(/## 32\. Garrapatos[\s\S]*?(?=^---)/m, ''), positionSource, names)).toThrow(/missing teams.*Garrapatos/i)
+    expect(() => parseRosters(metadataSource, positionSource.replace('### Vampiros', '### Garrapatos'), names)).toThrow(/duplicate team.*Garrapatos/i)
     expect(() => parseRosters(metadataSource, positionSource, names.slice(1))).toThrow(/roster/i)
     expect(() => getRoster('Equipo desconocido')).toThrow(/roster/i)
   })

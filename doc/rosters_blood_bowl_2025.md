@@ -1,6 +1,6 @@
 # Rosters de Blood Bowl 2025 — Tercera Temporada
 
-Plantillas de los **31 equipos** de Blood Bowl 2025 (Tercera Temporada), sin jugadores estrella ni mercenarios. Incluye los accesos a categorías de habilidades **primarias** y **secundarias** específicos de cada posición.
+Plantillas de los **32 equipos** del catálogo general de la aplicación, incluido Garrapatos, sin jugadores estrella ni mercenarios. Incluye los accesos a categorías de habilidades **primarias** y **secundarias** específicos de cada posición.
 
 **Formato:** cantidad permitida — tipo de jugador — coste en monedas de oro (MO) — categorías primarias — categorías secundarias. El máximo general de la plantilla es de 16 jugadores. Los límites por posición no se suman para superar ese máximo.
 
@@ -270,9 +270,20 @@ Plantillas de los **31 equipos** de Blood Bowl 2025 (Tercera Temporada), sin jug
 - 0-2 Blitzers vampiros — 110.000 MO — **Primarias:** A, G, S — **Secundarias:** —
 - 0-1 Vargheist — 150.000 MO — **Primarias:** S — **Secundarias:** A, G
 
+## 32. Garrapatos
+
+- 0-16 Línea goblin nocturno — 45.000 MO — **Primarias:** A, D — **Secundarias:** G, P, S
+- 0-2 Pastor de garrapatos — 55.000 MO — **Primarias:** A, D — **Secundarias:** G, P, S
+- 0-2 Jinete de garrapato — 80.000 MO — **Primarias:** A, D — **Secundarias:** G, P, S
+- 0-2 Domador de garrapatos — 70.000 MO — **Primarias:** D, S — **Secundarias:** A, G
+- 0-2 Garrapato cavernícola — 85.000 MO — **Primarias:** — — **Secundarias:** A, D, G, S
+- 0-1 Troll entrenado — 115.000 MO — **Primarias:** S — **Secundarias:** A, G, P
+
 ---
 
 **Alcance:** perfiles base de equipo de Blood Bowl: Tercera Temporada (2025), incluyendo el equipo Slann admitido por la NAF. No incluye jugadores estrella, mercenarios, incentivos ni personal de banda.
+
+**Valoraciones orientativas de Garrapatos:** con el criterio editorial de la aplicación, la agilidad 3 refleja AG 3+ y Esquivar en goblins y jinetes; la fuerza 2 combina líneas FU 2 con piezas fuertes limitadas; la resistencia 2 considera Escurridizo y AR 8+ junto al troll con Regeneración; el manejo de balón 2 refleja las posiciones sin acceso al balón y la ausencia de especialistas de pase; la facilidad de uso 1 refleja la fragilidad y los rasgos especiales. Son juicios aproximados, no valores oficiales ni una conversión matemática de atributos. Las posiciones y sus habilidades se detallan en [el catálogo de posiciones](roster_positions_catalog.md#garrapatos).
 
 **Correcciones aplicadas:** erratas oficiales de noviembre de 2025 y mayo de 2026, especialmente la incorporación de Agilidad secundaria al corredor enano. El zorro del bosque (Gnomos) y el jabalí cervecero (Nórdicos) no tienen primarias y solo disponen de Agilidad secundaria.
 

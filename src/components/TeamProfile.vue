@@ -39,15 +39,25 @@ const attributes: { key: RatingAttribute; label: string }[] = [
       <div class="roster-table-scroll" tabindex="0" role="region" aria-label="Tabla de la plantilla; desplázate horizontalmente si es necesario">
         <table aria-describedby="roster-attributes-legend">
           <caption>Plantilla de {{ team.name }}</caption>
+          <colgroup span="3"></colgroup>
+          <colgroup span="5"></colgroup>
+          <colgroup span="3"></colgroup>
           <thead>
             <tr>
-              <th scope="col">Posición</th>
-              <th scope="col">Máx.</th>
-              <th scope="col">Coste (mo)</th>
-              <th scope="col" aria-label="Atributos: Movimiento, Fuerza, Agilidad, Pase y Armadura">Atributos (MV/FU/AG/PS/AR)</th>
-              <th scope="col">Habilidades iniciales</th>
-              <th scope="col">Primaria</th>
-              <th scope="col">Secundaria</th>
+              <th class="position-header" scope="col" rowspan="2">Posición</th>
+              <th scope="col" rowspan="2">Máx.</th>
+              <th scope="col" rowspan="2">Coste (mo)</th>
+              <th scope="colgroup" colspan="5">Atributos</th>
+              <th scope="col" rowspan="2">Habilidades iniciales</th>
+              <th scope="col" rowspan="2">Primaria</th>
+              <th scope="col" rowspan="2">Secundaria</th>
+            </tr>
+            <tr>
+              <th scope="col" aria-label="Movimiento">MV</th>
+              <th scope="col" aria-label="Fuerza">FU</th>
+              <th scope="col" aria-label="Agilidad">AG</th>
+              <th scope="col" aria-label="Pase">PS</th>
+              <th scope="col" aria-label="Armadura">AR</th>
             </tr>
           </thead>
           <tbody>
@@ -55,7 +65,7 @@ const attributes: { key: RatingAttribute; label: string }[] = [
               <th scope="row">{{ player.position }}</th>
               <td>{{ player.maximum }}</td>
               <td>{{ player.cost }}</td>
-              <td>{{ player.attributes }}</td>
+              <td v-for="(value, index) in player.attributes.split(/\s*\/\s*/)" :key="index">{{ value }}</td>
               <td>{{ player.initialSkills }}</td>
               <td>{{ player.primary }}</td>
               <td>{{ player.secondary }}</td>

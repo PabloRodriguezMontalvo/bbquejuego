@@ -234,6 +234,7 @@ h1 {
   width: 100%;
   min-width: 62rem;
   border-collapse: collapse;
+  font-size: .8rem;
   text-align: left;
 }
 
@@ -252,9 +253,10 @@ h1 {
   color: #ffe083;
 }
 
-.roster th:nth-child(4),
-.roster td:nth-child(4) {
-  white-space: nowrap;
+.roster .position-header,
+.roster th[scope="row"] {
+  width: 7rem;
+  max-width: 7rem;
 }
 
 .profile-content {

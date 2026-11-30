@@ -337,7 +337,7 @@ El catálogo general incluye Garrapatos, disponible únicamente en el reglamento
 | Siervo humano (línea) | 16 | 40.000 | 6 / 3 / 3+ / 4+ / 8+ | Ninguna | G | A, S |
 | Corredor vampiro | 2 | 100.000 | 8 / 3 / 2+ / 3+ / 8+ | Mirada hipnótica, Regeneración, Sed de Sangre (2+) | A, G | P, S |
 | Lanzador vampiro | 2 | 110.000 | 6 / 4 / 2+ / 2+ / 9+ | Mirada hipnótica, Regeneración, Pasar, Sed de Sangre (2+) | A, G, P | S |
-| Blitzer vampiro | 2 | 110.000 | 6 / 4 / 2+ / 4+ / 9+ | Mirada hipnótica, Regeneración, Imparable, Sed de Sangre (3+) | A, G, S | - |
+| Blitzer vampiro | 2 | 110.000 | 6 / 4 / 2+ / 4+ / 9+ | Mirada hipnótica, Regeneración, Imparable, Sed de Sangre (3+) | A, G, S | Ninguna  |
 | Vargheist | 1 | 150.000 | 5 / 5 / 4+ / 6+ / 10+ | Furia, Garras, Regeneración, Sed de Sangre (3+), Solitario (4+) | S | A, G |
 
 ### Garrapatos

@@ -109,7 +109,7 @@ describe('standalone profile', () => {
 })
 
 describe('profile presentation', () => {
-  it('shows the corresponding animation below the weaknesses when selecting each team', async () => {
+  it('shows the corresponding animation alongside the chart when selecting each team', async () => {
     const wrapper = mount(App)
     expect(wrapper.find('[data-testid="team-animation"]').exists()).toBe(false)
 
@@ -121,8 +121,9 @@ describe('profile presentation', () => {
       const animation = profile.get('[data-testid="team-animation"]')
       expect(animation.attributes('src')).toBe(image.replace('/img/', '/img/animations/').replace(/\.png(?:\?.*)?$/, '.gif'))
       expect(animation.attributes('alt')).toBe('')
-      expect(profile.get('.profile-description').html().indexOf('Debilidades'))
-        .toBeLessThan(profile.get('.profile-description').html().indexOf('data-testid="team-animation"'))
+      const visuals = profile.get('.rating-visuals')
+      expect(visuals.get('.rating-chart').exists()).toBe(true)
+      expect(visuals.get('[data-testid="team-animation"]').element).toBe(animation.element)
     }
   })
 

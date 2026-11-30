@@ -72,7 +72,10 @@ const attributes: { key: RatingAttribute; label: string }[] = [
     </details>
 <section class="profile-ratings" aria-labelledby="ratings-title">
         <h3 id="ratings-title">Valoraciones</h3>
-        <RatingPentagon :ratings="team.ratings" />
+        <div class="rating-visuals">
+          <RatingPentagon :ratings="team.ratings" />
+          <img class="team-animation" :src="animation" alt="" data-testid="team-animation">
+        </div>
         <!-- <dl class="rating-list">
           <div
             v-for="attribute in attributes"
@@ -105,7 +108,6 @@ const attributes: { key: RatingAttribute; label: string }[] = [
         <ul>
           <li v-for="weakness in team.weaknesses" :key="weakness">{{ weakness }}</li>
         </ul>
-        <img class="team-animation" :src="animation" alt="" data-testid="team-animation">
       </div>
     </div>
   </article>

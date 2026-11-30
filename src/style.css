@@ -51,7 +51,7 @@ h1, h2, h3, .roster summary {
 }
 
 .corporate-logo {
-  width: min(35%, 12rem);
+  width: min(100%, 12rem);
   height: auto;
 }
 

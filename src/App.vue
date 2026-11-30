@@ -21,7 +21,7 @@ const selectedTeam = computed(() => catalog.teams.find((team) => team.id === sel
     <header>
       <div class="branding">
         <h1>BBQueJuego</h1>
-        <img class="corporate-logo" :src="corporateLogo" alt="Placa Esquiva">
+        <a href="http://www.placaesquiva.es" target="_blank"><img class="corporate-logo" :src="corporateLogo" alt="Placa Esquiva"></a>
       </div>
       <p>Descubre los equipos de Blood Bowl.</p>
       <p>Consulta sus fichas y compara sus estilos de juego.</p>

@@ -2,10 +2,21 @@
 import { computed } from 'vue'
 import RatingPentagon from './RatingPentagon.vue'
 import { getRoster, rosterData } from '../data/rosters'
+import { teamImageName } from '../data/teamImages'
 import type { RatingAttribute, Team } from '../types/catalog'
 
 const props = defineProps<{ team: Team }>()
 const roster = computed(() => getRoster(props.team.name))
+const animations = import.meta.glob<string>('../img/animations/*.gif', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+const animation = computed(() => {
+  const image = animations[`../img/animations/${teamImageName(props.team.id)}.gif`]
+  if (!image) throw new Error(`Missing animation for team: ${props.team.id}`)
+  return image
+})
 
 const attributes: { key: RatingAttribute; label: string }[] = [
   { key: 'agility', label: 'Agilidad' },
@@ -94,9 +105,8 @@ const attributes: { key: RatingAttribute; label: string }[] = [
         <ul>
           <li v-for="weakness in team.weaknesses" :key="weakness">{{ weakness }}</li>
         </ul>
+        <img class="team-animation" :src="animation" alt="" data-testid="team-animation">
       </div>
-
-      
     </div>
   </article>
 </template>

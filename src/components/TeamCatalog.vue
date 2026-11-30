@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { TeamSummary } from '../types/catalog'
+import { teamImageName } from '../data/teamImages'
 
 const images = import.meta.glob<string>('../img/*.png', {
   eager: true,
@@ -7,18 +8,8 @@ const images = import.meta.glob<string>('../img/*.png', {
   import: 'default',
 })
 
-const imageNames: Record<string, string> = {
-  'alianza-del-viejo-mundo': 'alianza-viejo-mundo',
-  'elegidos-del-caos': 'elegidos-caos',
-  'enanos-del-caos': 'enanos-caos',
-  'habitantes-del-inframundo': 'habitantes-inframundo',
-  'no-muertos': 'no-muertos-errantes',
-  'renegados-del-caos': 'renegados-caos',
-  'reyes-funerarios-de-khemri': 'reyes-funerarios-khemri',
-}
-
 function teamImage(id: string): string {
-  const image = images[`../img/${imageNames[id] ?? id}.png`]
+  const image = images[`../img/${teamImageName(id)}.png`]
   if (!image) throw new Error(`Missing image for team: ${id}`)
   return image
 }

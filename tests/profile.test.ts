@@ -109,9 +109,26 @@ describe('standalone profile', () => {
 })
 
 describe('profile presentation', () => {
+  it('shows the corresponding animation below the weaknesses when selecting each team', async () => {
+    const wrapper = mount(App)
+    expect(wrapper.find('[data-testid="team-animation"]').exists()).toBe(false)
+
+    for (const button of wrapper.findAll('.team-button')) {
+      const image = button.get('img').attributes('src')
+      await button.trigger('click')
+
+      const profile = wrapper.get('[data-testid="team-profile"]')
+      const animation = profile.get('[data-testid="team-animation"]')
+      expect(animation.attributes('src')).toBe(image.replace('/img/', '/img/animations/').replace(/\.png(?:\?.*)?$/, '.gif'))
+      expect(animation.attributes('alt')).toBe('')
+      expect(profile.get('.profile-description').html().indexOf('Debilidades'))
+        .toBeLessThan(profile.get('.profile-description').html().indexOf('data-testid="team-animation"'))
+    }
+  })
+
   it('starts with a closed source-backed roster and updates all position fields when switching teams', async () => {
     const wrapper = mount(App)
-    const buttons = wrapper.findAll('button')
+    const buttons = wrapper.findAll('.team-button')
     await buttons[0]!.trigger('click')
     const profile = wrapper.get('[data-testid="team-profile"]')
     const accordion = profile.get('details')
@@ -157,7 +174,7 @@ describe('profile presentation', () => {
     const wrapper = mount(App)
     expect(wrapper.find('[data-testid="team-profile"]').exists()).toBe(false)
     expect(wrapper.get('[role="status"]').attributes('aria-live')).toBe('polite')
-    await wrapper.findAll('button')[0]!.trigger('click')
+    await wrapper.findAll('.team-button')[0]!.trigger('click')
     const profile = wrapper.find('[data-testid="team-profile"]')
 
     expect(profile.exists()).toBe(true)
@@ -183,7 +200,7 @@ describe('profile presentation', () => {
     const wrapper = mount(App)
     const covered = new Map(attributes.map(({ key }) => [key, new Set<number>()]))
     for (const team of data.teams) {
-      const button = wrapper.findAll('button').find((item) => item.text().trim() === team.name)
+      const button = wrapper.findAll('.team-button').find((item) => item.text().trim() === team.name)
       expect(button, team.name).toBeDefined()
       if (!button) return
       await button.trigger('click')

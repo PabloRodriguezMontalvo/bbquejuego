@@ -113,7 +113,7 @@ describe('team discovery', () => {
 
   it('shows exactly the 31 distinct teams from the local roster', () => {
     const wrapper = mount(App)
-    const names = wrapper.findAll('button').map((button) => button.text().trim())
+    const names = wrapper.findAll('.team-button').map((button) => button.text().trim())
 
     expect(names).toHaveLength(31)
     expect(new Set(names).size).toBe(31)
@@ -122,7 +122,7 @@ describe('team discovery', () => {
 
   it('starts without a selection and invites the visitor to choose', () => {
     const wrapper = mount(App)
-    const buttons = wrapper.findAll('button')
+    const buttons = wrapper.findAll('.team-button')
 
     expect(buttons).toHaveLength(31)
     expect(buttons.every((button) => button.attributes('aria-pressed') === 'false')).toBe(true)
@@ -131,13 +131,13 @@ describe('team discovery', () => {
 
   it('identifies each selected team and clears the previous selection', async () => {
     const wrapper = mount(App)
-    const buttons = wrapper.findAll('button')
+    const buttons = wrapper.findAll('.team-button')
 
     expect(buttons).toHaveLength(31)
     for (const button of buttons) {
       await button.trigger('click')
       expect(button.attributes('aria-pressed')).toBe('true')
-      expect(wrapper.findAll('button[aria-pressed="true"]')).toHaveLength(1)
+      expect(wrapper.findAll('.team-button[aria-pressed="true"]')).toHaveLength(1)
       expect(wrapper.get('[role="status"]').text()).toContain(button.text().trim())
     }
   })

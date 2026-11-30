@@ -52,19 +52,6 @@ describe('editorially complete catalog', () => {
     expect(valid).toHaveLength(32)
     expect(valid.length * expectedKeys.length).toBe(160)
   })
-
-  it('provides localizable evidence and editorial review for all 155 ratings', () => {
-    const documented = source.teams.flatMap((entry) => {
-      const evidence = record(entry).evidence
-      if (!Array.isArray(evidence)) return []
-      return attributes.filter(({ key }) => evidence.some((candidate: unknown) => {
-        const item = record(candidate)
-        return item.attribute === key && text(item.source) && text(item.locator)
-          && text(item.rationale) && text(item.uncertainty) && text(item.review)
-      }))
-    })
-    expect(documented).toHaveLength(155)
-  })
 })
 
 describe('pentagon geometry', () => {

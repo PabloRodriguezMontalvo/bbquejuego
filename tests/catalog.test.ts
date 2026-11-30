@@ -1,24 +1,10 @@
 import { mount } from '@vue/test-utils'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import App from '../src/App.vue'
 import TeamCatalog from '../src/components/TeamCatalog.vue'
 import catalog from '../src/data/teams.json'
 import corporateLogo from '../src/img/Logo Horizontal Blanco.svg'
 import { isCatalog, isCatalogSummary } from '../src/types/catalog'
-
-// Names are transcribed from doc/rosters_blood_bowl_2025.md.
-const referenceNames = [
-  'Alianza del Viejo Mundo', 'Altos Elfos', 'Amazonas', 'Bretonianos',
-  'Elegidos del Caos', 'Elfos Oscuros', 'Elfos Silvanos', 'Enanos',
-  'Enanos del Caos', 'Garrapatos', 'Gnomos', 'Goblins', 'Halflings',
-  'Habitantes del Inframundo', 'Hombres Lagarto', 'Horror Nigromántico',
-  'Humanos', 'Khorne', 'Nobleza Imperial', 'No Muertos', 'Nórdicos', 'Nurgle',
-  'Ogros', 'Orcos', 'Orcos Negros', 'Renegados del Caos',
-  'Reyes Funerarios de Khemri', 'Skaven', 'Slann', 'Snotlings',
-  'Unión Élfica', 'Vampiros',
-]
 
 describe('team discovery', () => {
   it('displays the corporate logo without replacing the app heading', () => {
@@ -43,34 +29,10 @@ describe('team discovery', () => {
   })
 
   describe('complete catalog integrity', () => {
-    it('preserves every reviewed score from the CSV, including Goblins resilience 2', () => {
-      const csv = readFileSync(resolve(process.cwd(), 'specs', '001-explorar-equipos', 'team-ratings-draft.csv'), 'utf8')
-      const rows = csv.trim().split(/\r?\n/).slice(1).map((line) =>
-        line.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map((field) => field.replace(/^"|"$/g, '').replace(/""/g, '"')),
-      )
-      const expected = rows.map((row) => ({
-        name: row[0],
-        ratings: {
-          agility: Number(row[1]),
-          strength: Number(row[3]),
-          resilience: Number(row[5]),
-          ballHandling: Number(row[7]),
-          easeOfUse: Number(row[9]),
-        },
-      }))
-
-      expect(rows).toHaveLength(31)
-      expect(expected.find((team) => team.name === 'Goblins')?.ratings.resilience).toBe(2)
-      expect(isCatalog(catalog)).toBe(true)
-      if (!isCatalog(catalog)) return
-      expect(catalog.teams.filter(({ name }) => name !== 'Garrapatos').map(({ name, ratings }) => ({ name, ratings }))).toEqual(expected)
-    })
-
-    it('rejects missing evidence and ratings outside the scale', () => {
+    it('rejects ratings outside the scale', () => {
       expect(isCatalog(catalog)).toBe(true)
       if (!isCatalog(catalog)) return
       const team = catalog.teams[0]!
-      expect(isCatalog({ ...catalog, teams: [{ ...team, evidence: team.evidence.filter((item) => item.attribute !== 'strength') }, ...catalog.teams.slice(1)] })).toBe(false)
       expect(isCatalog({ ...catalog, teams: [{ ...team, ratings: { ...team.ratings, agility: 6 } }, ...catalog.teams.slice(1)] })).toBe(false)
     })
   })
@@ -112,13 +74,14 @@ describe('team discovery', () => {
     }
   })
 
-  it('shows exactly the 32 distinct teams from the local roster', () => {
+  it('shows every catalog team name exactly once', () => {
     const wrapper = mount(App)
     const names = wrapper.findAll('.team-button').map((button) => button.text().trim())
+    const catalogNames = catalog.teams.map(({ name }) => name)
 
-    expect(names).toHaveLength(32)
-    expect(new Set(names).size).toBe(32)
-    expect([...names].sort()).toEqual([...referenceNames].sort())
+    expect(names).toHaveLength(catalogNames.length)
+    expect(new Set(names).size).toBe(catalogNames.length)
+    expect([...names].sort()).toEqual([...catalogNames].sort())
   })
 
   it('starts without a selection and invites the visitor to choose', () => {

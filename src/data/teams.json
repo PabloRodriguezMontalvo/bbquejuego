@@ -178,9 +178,9 @@
       ],
       "ratings": {
         "agility": 3,
-        "strength": 2,
+        "strength": 4,
         "resilience": 2,
-        "ballHandling": 2,
+        "ballHandling": 3,
         "easeOfUse": 1
       }
     },

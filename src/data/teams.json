@@ -32,9 +32,9 @@
       ],
       "ratings": {
         "agility": 5,
-        "strength": 2,
-        "resilience": 2,
-        "ballHandling": 5,
+        "strength": 3,
+        "resilience": 3,
+        "ballHandling": 3,
         "easeOfUse": 4
       }
     },
@@ -439,10 +439,10 @@
       "name": "Renegados del Caos",
       "playStyle": "Plantilla de razas mixtas con varios grandullones opcionales.",
       "strengths": [
-        "Elección de hasta tres grandullones y elfo AG 2+."
+        "Elección de hasta tres grandullones y goblin con acceso a mutaciones"
       ],
       "weaknesses": [
-        "Animosidad y gestión de varios rasgos negativos."
+        "Falta de movilidad del balón y de fiabilidad de sus grandullones, que pueden generar superioridad numérica o consumir demasiadas segundas oportunidades."
       ],
       "ratings": {
         "agility": 3,

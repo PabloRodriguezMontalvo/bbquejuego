@@ -16,7 +16,7 @@
         "agility": 3,
         "strength": 3,
         "resilience": 3,
-        "ballHandling": 3,
+        "ballHandling": 4,
         "easeOfUse": 2
       }
     },
@@ -52,7 +52,7 @@
         "agility": 4,
         "strength": 3,
         "resilience": 4,
-        "ballHandling": 3,
+        "ballHandling": 4,
         "easeOfUse": 4
       }
     },
@@ -70,7 +70,7 @@
         "agility": 3,
         "strength": 3,
         "resilience": 3,
-        "ballHandling": 3,
+        "ballHandling": 2,
         "easeOfUse": 3
       }
     },
@@ -87,9 +87,9 @@
       "ratings": {
         "agility": 2,
         "strength": 4,
-        "resilience": 4,
+        "resilience": 5,
         "ballHandling": 2,
-        "easeOfUse": 2
+        "easeOfUse": 3
       }
     },
     {
@@ -125,7 +125,7 @@
         "strength": 2,
         "resilience": 2,
         "ballHandling": 5,
-        "easeOfUse": 3
+        "easeOfUse": 4
       }
     },
     {
@@ -271,7 +271,7 @@
         "strength": 4,
         "resilience": 3,
         "ballHandling": 2,
-        "easeOfUse": 3
+        "easeOfUse": 4
       }
     },
     {
@@ -289,7 +289,7 @@
         "strength": 3,
         "resilience": 4,
         "ballHandling": 3,
-        "easeOfUse": 2
+        "easeOfUse": 3
       }
     },
     {
@@ -361,7 +361,7 @@
         "strength": 4,
         "resilience": 5,
         "ballHandling": 2,
-        "easeOfUse": 3
+        "easeOfUse": 4
       }
     },
     {
@@ -411,7 +411,7 @@
         "Gnoblars FU 1 y ogros con Estúpido."
       ],
       "ratings": {
-        "agility": 2,
+        "agility": 1,
         "strength": 5,
         "resilience": 3,
         "ballHandling": 1,
@@ -429,9 +429,9 @@
         "Defensores AG 4+ y troll opcional con riesgo."
       ],
       "ratings": {
-        "agility": 2,
+        "agility": 3,
         "strength": 4,
-        "resilience": 4,
+        "resilience": 5,
         "ballHandling": 3,
         "easeOfUse": 4
       }
@@ -485,9 +485,9 @@
       "ratings": {
         "agility": 1,
         "strength": 4,
-        "resilience": 4,
-        "ballHandling": 2,
-        "easeOfUse": 2
+        "resilience": 5,
+        "ballHandling": 1,
+        "easeOfUse": 3
       }
     },
     {
@@ -501,7 +501,7 @@
         "Líneas y corredores AR 8+; corredores FU 2."
       ],
       "ratings": {
-        "agility": 4,
+        "agility": 5,
         "strength": 3,
         "resilience": 2,
         "ballHandling": 4,
@@ -519,7 +519,7 @@
         "Su dependencia de jugadas arriesgadas y la falta de habilidades básicas de fiabilidad los convierten en un equipo muy vulnerable a la aleatoriedad."
       ],
       "ratings": {
-        "agility": 4,
+        "agility": 5,
         "strength": 3,
         "resilience": 3,
         "ballHandling": 4,
@@ -555,11 +555,11 @@
         "La mayoría de posiciones tiene AR 8+."
       ],
       "ratings": {
-        "agility": 5,
+        "agility": 4,
         "strength": 2,
         "resilience": 2,
         "ballHandling": 5,
-        "easeOfUse": 3
+        "easeOfUse": 4
       }
     },
     {

@@ -61,9 +61,9 @@ El catálogo general incluye Garrapatos, disponible únicamente en el reglamento
 | Posición | Máx. | Coste (mo) | Atributos (MV/FU/AG/PS/AR) | Habilidades iniciales | Primaria | Secundaria |
 |---|---:|---:|---|---|---|---|
 | Escudero bretoniano (línea) | 16 | 50.000 | 6 / 3 / 3+ / 4+ / 8+ | Forcejear | G | A, S |
-| Caballero receptor | 2 | 85.000 | 7 / 3 / 3+ / 4+ / 9+ | Agallas, Atrapar, Nervios de acero | A, G | S |
-| Caballero lanzador | 2 | 80.000 | 6 / 3 / 3+ / 3+ / 9+ | Agallas, Nervios de acero, Pasar | G, P | A, S |
-| Caballero del Grial (blitzer) | 2 | 95.000 | 7 / 3 / 3+ / 4+ / 10+ | Agallas, Equilibrio firme, Placar | G, S | A |
+| Caballero receptor | 2 | 90.000 | 7 / 3 / 3+ / 4+ / 9+ | Agallas, Atacar y huir, Atrapar, Nervios de acero | A, G | S |
+| Caballero lanzador | 2 | 80.000 | 6 / 4 / 3+ / 3+ / 9+ | Agallas, Nervios de acero, Pasar | G, P | A, S |
+| Caballero del Grial (blitzer) | 2 | 100.000 | 7 / 3 / 3+ / 4+ / 10+ | Agallas, Equilibrio firme, Placar | G, S | A |
 
 ### Elegidos del Caos
 
@@ -103,7 +103,7 @@ El catálogo general incluye Garrapatos, disponible únicamente en el reglamento
 | Corredor enano | 2 | 80.000 | 6 / 3 / 4+ / 5+ / 9+ | Cabeza dura, Esprintar, Manos seguras | G, P | A, S |
 | Blitzer enano | 2 | 100.000 | 5 / 3 / 4+ / 4+ / 10+ | Cabeza dura, Placaje defensivo, Placaje heroico, Placar | G, S | P |
 | Matatroll | 2 | 95.000 | 5 / 3 / 4+ / 5+ / 9+ | Agallas, Cabeza dura, Furia, Odio (Troll), Placar | G, S | D |
-| Apisonadora de la muerte | 1 | 170.000 | 5 / 7 / 5+ / - / 11+ | Abrirse paso, Arma secreta, El balón ni verlo, Imparable, Golpe mortífero, Jugar sucio, Mantenerse firme, Solitario (4+) | D, S | G |
+| Apisonadora de la muerte | 1 | 120.000 | 5 / 7 / 5+ / - / 11+ | Abrirse paso, Arma secreta, El balón ni verlo, Imparable, Golpe mortífero, Jugar sucio, Mantenerse firme, Solitario (4+) | D, S | G |
 
 ### Enanos del Caos
 
@@ -256,7 +256,7 @@ El catálogo general incluye Garrapatos, disponible únicamente en el reglamento
 | Línea goblin | 4 | 40.000 | 6 / 2 / 3+ / 4+ / 8+ | Escurridizo, Esquivar, Humanoide bala | A, D | G, P, S |
 | Lanzador orco | 2 | 75.000 | 6 / 3 / 3+ / 3+ / 9+ | Manos seguras, Pasar | G, P | A, D, S |
 | Blitzer orco | 2 | 85.000 | 6 / 3 / 3+ / 4+ / 10+ | Abrirse paso, Placar | G, S | A, D |
-| Orco grandote (defensor) | 2 | 95.000 | 5 / 4 / 4+ / 6+ / 10+ | Cabeza dura, Golpe mortífero, Provocar, Tembloroso | G, S | A, D |
+| Orco grandote (defensor) | 2 | 95.000 | 5 / 4 / 4+ / 6+ / 10+ | Cabeza dura, Golpe mortífero, Provocar, Tembloroso | S | A, D |
 | Troll | 1 | 115.000 | 4 / 5 / 5+ / 5+ / 10+ | Golpe mortífero, Regeneración, Lanzar compañero, Solitario (4+), Proyectil de vómito, Realmente estúpido, Siempre hambriento | S | A, G, P |
 
 ### Orcos Negros

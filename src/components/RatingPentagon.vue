@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { RatingAttribute, Ratings } from '../types/catalog'
 
 const props = defineProps<{ ratings: Ratings }>()
@@ -27,6 +27,32 @@ function polygon(values: number[]) {
 
 const scalePoints = polygon(axes.map(() => 5))
 const ratingPoints = computed(() => polygon(axes.map(({ key }) => props.ratings[key])))
+const ratingPolygon = ref<SVGPolygonElement | null>(null)
+const ratingAnimation = ref<SVGAnimateElement | null>(null)
+
+watch(ratingPoints, (nextPoints) => {
+  const shape = ratingPolygon.value
+  const animation = ratingAnimation.value
+  if (!shape || !animation) return
+
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    animation.endElement?.()
+    return
+  }
+
+  const displayed = shape.animatedPoints
+  const from = displayed && displayed.numberOfItems
+    ? Array.from({ length: displayed.numberOfItems }, (_, index) => {
+        const point = displayed.getItem(index)
+        return `${point.x},${point.y}`
+      }).join(' ')
+    : shape.getAttribute('points')
+
+  if (!from || typeof animation.beginElement !== 'function') return
+  animation.setAttribute('from', from)
+  animation.setAttribute('to', nextPoints)
+  animation.beginElement()
+})
 </script>
 
 <template>
@@ -47,7 +73,9 @@ const ratingPoints = computed(() => polygon(axes.map(({ key }) => props.ratings[
       :x2="point(index, 5)[0]"
       :y2="point(index, 5)[1]"
     />
-    <polygon class="chart-value" data-testid="rating-polygon" :points="ratingPoints" />
+    <polygon ref="ratingPolygon" class="chart-value" data-testid="rating-polygon" :points="ratingPoints">
+      <animate ref="ratingAnimation" attributeName="points" begin="indefinite" dur="600ms" />
+    </polygon>
     <text
       v-for="axis in axes"
       :key="axis.label"

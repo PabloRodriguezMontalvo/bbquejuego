@@ -378,6 +378,74 @@ h1 {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .team-button {
+    view-transition-name: var(--team-transition);
+    transition: background-color 120ms, border-color 120ms, box-shadow 120ms, transform 120ms;
+  }
+
+  .selection-status {
+    view-transition-name: selection-status;
+  }
+
+  .team-profile {
+    view-transition-name: team-profile;
+  }
+
+  .rating-chart {
+    view-transition-name: rating-chart;
+  }
+
+  ::view-transition-old(rating-chart) {
+    animation: none;
+    opacity: 0;
+  }
+
+  ::view-transition-new(rating-chart) {
+    animation: none;
+    opacity: 1;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 340ms;
+    animation-timing-function: cubic-bezier(.22, .7, .23, 1);
+  }
+
+  ::view-transition-old(team-profile):only-child,
+  ::view-transition-new(team-profile):only-child {
+    animation-duration: 150ms;
+  }
+
+  .soundtrack-button,
+  .roster summary,
+  .corporate-logo {
+    transition: background-color 160ms, border-color 160ms, box-shadow 160ms, transform 160ms;
+  }
+
+  .soundtrack-button:active,
+  .team-button:active,
+  .roster summary:active,
+  .branding a:active .corporate-logo {
+    transform: translate(2px, 2px);
+  }
+
+  .roster {
+    interpolate-size: allow-keywords;
+  }
+
+  .roster::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height 260ms ease, opacity 260ms ease, content-visibility 260ms allow-discrete;
+  }
+
+  .roster[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .team-button {
     transition: none;

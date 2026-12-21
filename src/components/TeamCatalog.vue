@@ -29,10 +29,11 @@ const emit = defineEmits<{
     <h2 id="catalog-title" class="section-title">Elige tu equipo</h2>
     <div class="team-grid">
       <button
-        v-for="team in teams"
+        v-for="(team, index) in teams"
         :key="team.id"
         class="team-button"
         type="button"
+        :style="{ '--team-transition': `team-card-${index}` }"
         :aria-pressed="team.id === selectedId"
         @click="emit('select', team.id)"
       >

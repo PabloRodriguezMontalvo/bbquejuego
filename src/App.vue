@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import TeamCatalog from './components/TeamCatalog.vue'
 import TeamProfile from './components/TeamProfile.vue'
 import source from './data/teams.json'
@@ -19,6 +19,22 @@ const audio = ref<HTMLAudioElement | null>(null)
 const muted = ref(false)
 const playbackState = ref<'starting' | 'playing' | 'blocked' | 'error'>('starting')
 let playRequest = 0
+let selectionRequest = 0
+
+function selectTeam(id: string) {
+  const request = ++selectionRequest
+  const update = () => {
+    if (request === selectionRequest) selectedId.value = id
+    return nextTick()
+  }
+
+  if (!document.startViewTransition || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    void update()
+    return
+  }
+
+  document.startViewTransition(update)
+}
 
 async function startSoundtrack() {
   const player = audio.value
@@ -93,7 +109,7 @@ onBeforeUnmount(() => {
       <TeamCatalog
         :teams="catalog.teams"
         :selected-id="selectedId"
-        @select="selectedId = $event"
+        @select="selectTeam"
       />
       <TeamProfile v-if="selectedTeam" :team="selectedTeam" />
     </div>

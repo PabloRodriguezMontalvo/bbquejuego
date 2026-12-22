@@ -5,7 +5,7 @@
     {
       "id": "alianza-del-viejo-mundo",
       "name": "Alianza del Viejo Mundo",
-      "playStyle": "Combina humanos, enanos y halflings con papeles distintos.",
+      "playStyle": "Una respuesta para cada rival: combina especialistas de balón y de contacto para cambiar de plan durante el partido. Ideal si disfrutas adaptándote en lugar de depender de una sola táctica.",
       "strengths": [
         "Diversidad de posiciones de balón y contacto."
       ],
@@ -23,7 +23,7 @@
     {
       "id": "altos-elfos",
       "name": "Altos Elfos",
-      "playStyle": "Juego ágil con posiciones especializadas en balón.",
+      "playStyle": "Balón bajo control y defensa abierta: aprovecha su agilidad y sus especialistas para elegir entre avanzar o buscar el pase. Para quien disfruta un juego técnico y preciso.",
       "strengths": [
         "AG 2+ general y lanzadores con PS 2+."
       ],
@@ -41,7 +41,7 @@
     {
       "id": "amazonas",
       "name": "Amazonas",
-      "playStyle": "Movilidad y contacto apoyados en Esquivar.",
+      "playStyle": "Esquiva la marca, encuentra huecos y disputa el contacto con tus defensoras fuertes. Si te gusta salir de situaciones apretadas sin renunciar a golpear, este equipo es para ti.",
       "strengths": [
         "Esquivar en todo el equipo y defensoras FU 4."
       ],
@@ -59,7 +59,7 @@
     {
       "id": "bretonianos",
       "name": "Bretonianos",
-      "playStyle": "Combina caballeros especialistas con líneas de apoyo.",
+      "playStyle": "Presiona con los caballeros y usa sus habilidades de balón para mantener opciones de ataque; la línea les da apoyo. Te gustará si disfrutas coordinando especialistas distintos.",
       "strengths": [
         "Caballeros con habilidades de balón y contacto."
       ],
@@ -77,7 +77,7 @@
     {
       "id": "elegidos-del-caos",
       "name": "Elegidos del Caos",
-      "playStyle": "Equipo de contacto con defensores fuertes y hombres bestia.",
+      "playStyle": "Gana terreno desde el contacto: los defensores fuertes fijan la línea y los hombres bestia abren huecos. Para quien prefiere construir el avance antes que vivir del pase.",
       "strengths": [
         "Defensores FU 4 y líneas con Cuernos. Acceso a mutaciones,"
       ],
@@ -95,7 +95,7 @@
     {
       "id": "elfos-oscuros",
       "name": "Elfos Oscuros",
-      "playStyle": "Juego ágil más resistente que otros elfos y con especialistas para el contacto físico.",
+      "playStyle": "Un juego élfico que no rehúye el choque: conserva la agilidad para esquivar y usa a tus especialistas para presionar de cerca. Ideal si buscas movilidad con más presencia física.",
       "strengths": [
         "AG 2+ general y blitzers con Placar."
       ],
@@ -113,7 +113,7 @@
     {
       "id": "elfos-silvanos",
       "name": "Elfos Silvanos",
-      "playStyle": "Juego de velocidad y balón con elfos ágiles.",
+      "playStyle": "Ataca los espacios y busca anotaciones rápidas: su velocidad y manejo del balón permiten cambiar de lado y escapar de la presión. Si juegas con audacia, protege bien a tus piezas frágiles.",
       "strengths": [
         "AG 2+ y puestos con Pasar o Atrapar."
       ],
@@ -131,7 +131,7 @@
     {
       "id": "enanos",
       "name": "Enanos",
-      "playStyle": "Equipo compacto de contacto con movilidad limitada.",
+      "playStyle": "Cierra espacios, aguanta los choques y avanza paso a paso. Es un equipo para quien disfruta un partido metódico y seguro, aunque el rival corra más.",
       "strengths": [
         "Líneas con Placar y protección elevada."
       ],
@@ -149,7 +149,7 @@
     {
       "id": "enanos-del-caos",
       "name": "Enanos del Caos",
-      "playStyle": "Combina hobgoblins y piezas de contacto enanas.",
+      "playStyle": "Fija la línea con defensores resistentes y rompe el frente con los centauros; los hobgoblins completan el avance. Para quien disfruta combinar fuerza y apoyos bien colocados.",
       "strengths": [
         "Defensores protegidos y centauros FU 4."
       ],
@@ -167,7 +167,7 @@
     {
       "id": "garrapatos",
       "name": "Garrapatos",
-      "playStyle": "Combina goblins nocturnos con garrapatos y un troll para presionar y avanzar.",
+      "playStyle": "Presiona con garrapatos y troll mientras los goblins buscan huecos. La Furia y la fragilidad de varias piezas hacen que cada turno sea una apuesta: ideal si te gusta controlar el caos.",
       "strengths": [
         "Los garrapatos cavernícolas FU 4 y el troll aportan presencia en el contacto.",
         "Los goblins y jinetes tienen Esquivar."
@@ -187,7 +187,7 @@
     {
       "id": "gnomos",
       "name": "Gnomos",
-      "playStyle": "Combina gnomos con Forcejear, zorros y hombres árbol.",
+      "playStyle": "Derriba rivales con Forcejear y usa los hombres árbol para sujetar el centro mientras los zorros y gnomos buscan rutas libres. Para quien disfruta ganar con trucos y colocación.",
       "strengths": [
         "Forcejear en líneas y hasta dos árboles FU 6."
       ],
@@ -205,7 +205,7 @@
     {
       "id": "goblins",
       "name": "Goblins",
-      "playStyle": "Equipo de goblins con trolls y armas secretas opcionales.",
+      "playStyle": "Convierte el partido en una sucesión de jugadas inesperadas con trolls y armas secretas. Si te divierte improvisar y aceptar que el riesgo también puede salir mal, el caos goblin es lo tuyo.",
       "strengths": [
         "Hasta dos trolls con Regeneración y líneas con Esquivar."
       ],
@@ -223,7 +223,7 @@
     {
       "id": "halflings",
       "name": "Halflings",
-      "playStyle": "Equipo de halflings apoyados por hombres árbol.",
+      "playStyle": "Abre caminos con los hombres árbol y manda a los halflings a colarse por donde el rival no los espera. Un estilo de ingenio y sorpresa para quien no necesita ganar por fuerza.",
       "strengths": [
         "Esquivar en líneas y hasta dos árboles FU 6."
       ],
@@ -241,7 +241,7 @@
     {
       "id": "habitantes-del-inframundo",
       "name": "Habitantes del Inframundo",
-      "playStyle": "Mezcla goblins, snotlings y posiciones skaven.",
+      "playStyle": "Mezcla la velocidad skaven con goblins y snotlings para infiltrarte y desordenar la defensa. Te gustará si prefieres jugadas poco convencionales y sabes convivir con un equipo frágil.",
       "strengths": [
         "Skaven con acceso a mutaciones."
       ],
@@ -259,7 +259,7 @@
     {
       "id": "hombres-lagarto",
       "name": "Hombres Lagarto",
-      "playStyle": "Combina saurios de contacto y eslizones móviles.",
+      "playStyle": "Alterna dos ritmos: gana el contacto con los saurios y recoge el balón para correr con los eslizones. La clave es proteger a los rápidos y colocar bien a los fuertes.",
       "strengths": [
         "Hasta seis saurios FU 4 y eslizones rápidos."
       ],
@@ -277,7 +277,7 @@
     {
       "id": "horror-nigromantico",
       "name": "Horror Nigromántico",
-      "playStyle": "Equipo de no muertos con lobos, necrófagos y gólems.",
+      "playStyle": "Combina un avance resistente con gólems, necrófagos que mueven el balón y lobos que amenazan los espacios. Para quien quiere mezclar fuerza y velocidad sin especializarse en una sola.",
       "strengths": [
         "Lobos con Garras y varias posiciones con Regeneración."
       ],
@@ -295,7 +295,7 @@
     {
       "id": "humanos",
       "name": "Humanos",
-      "playStyle": "Equipo versátil con posiciones especializadas reconocibles.",
+      "playStyle": "Pasa, corre o disputa el contacto según lo pida el partido: sus especialistas permiten cambiar de plan con facilidad. Ideal si quieres adaptarte al rival y probar distintas tácticas.",
       "strengths": [
         "Lanzadores y receptores con habilidades de balón."
       ],
@@ -313,7 +313,7 @@
     {
       "id": "khorne",
       "name": "Khorne",
-      "playStyle": "Equipo de contacto con Furia y defensores fuertes.",
+      "playStyle": "Busca el contacto y encadena placajes para abrir huecos; tus defensores fuertes marcan el ritmo. Si te gusta jugar al ataque, tendrás que calcular bien la Furia para no regalar posiciones.",
       "strengths": [
         "Hasta cuatro defensores FU 4 y un engendro con Garras."
       ],
@@ -331,7 +331,7 @@
     {
       "id": "nobleza-imperial",
       "name": "Nobleza Imperial",
-      "playStyle": "Equipo posicional y de control, con buenos jugadores que mueven el balón.",
+      "playStyle": "Controla las zonas: los guardaespaldas traban rivales y los lanzadores mueven el balón con precisión. Para quien disfruta ordenar el campo y decidir cuándo acelerar.",
       "strengths": [
         "Guardaespaldas con Forcejear y lanzadores PS 2+."
       ],
@@ -349,7 +349,7 @@
     {
       "id": "no-muertos",
       "name": "No Muertos",
-      "playStyle": "Equipo de no muertos apoyado en momias y necrófagos.",
+      "playStyle": "Avanza por el centro con las momias, desgasta al rival y apóyate en la regeneración para sostener el plan. Un juego paciente y físico, no de carreras.",
       "strengths": [
         "Dos momias FU 5 y Regeneración en varias posiciones."
       ],
@@ -367,7 +367,7 @@
     {
       "id": "nordicos",
       "name": "Nórdicos",
-      "playStyle": "Equipo de contacto con Placar y valquirias.",
+      "playStyle": "Presiona desde el inicio con Placar en la línea y usa las valquirias para mover el balón. Ideal si te gusta jugar con intensidad, siempre midiendo cuándo arriesgar con Furia.",
       "strengths": [
         "Placar en líneas y valquirias con habilidades de balón."
       ],
@@ -385,7 +385,7 @@
     {
       "id": "nurgle",
       "name": "Nurgle",
-      "playStyle": "Equipo de contacto y control con habilidades especiales.",
+      "playStyle": "Cierra espacios, ralentiza al rival y avanza en bloque con jugadores resistentes. Si disfrutas controlar el ritmo y ganar terreno poco a poco, Nurgle juega a tu manera.",
       "strengths": [
         "Defensores FU 4 con Regeneración y AR 10+."
       ],
@@ -403,7 +403,7 @@
     {
       "id": "ogros",
       "name": "Ogros",
-      "playStyle": "Equipo de grandullones apoyados por gnoblars.",
+      "playStyle": "Domina el contacto con ogros de fuerza brutal y aprovecha a los gnoblars para recoger el balón y colarse por huecos. Para quien disfruta el caos y sabe gestionar la Estupidez.",
       "strengths": [
         "Hasta seis ogros FU 5 con Golpe mortífero."
       ],
@@ -421,7 +421,7 @@
     {
       "id": "orcos",
       "name": "Orcos",
-      "playStyle": "Equipo de contacto protegido con lanzadores disponibles.",
+      "playStyle": "Protege el balón y avanza detrás de una línea resistente; los lanzadores aportan seguridad cuando toca moverlo. Tú decides cuándo convertir el partido en una pelea.",
       "strengths": [
         "Varias posiciones AR 10+ y lanzadores con Manos seguras."
       ],
@@ -439,7 +439,7 @@
     {
       "id": "orcos-negros",
       "name": "Orcos Negros",
-      "playStyle": "Defensores fuertes apoyados por goblins y un troll opcional.",
+      "playStyle": "Levanta una muralla de defensores fuertes, inmoviliza al rival y crea huecos para que los goblins avancen el balón. Un estilo de presión constante y ritmo lento.",
       "strengths": [
         "Hasta seis defensores FU 4 y AR 10+."
       ],
@@ -457,7 +457,7 @@
     {
       "id": "renegados-del-caos",
       "name": "Renegados del Caos",
-      "playStyle": "Plantilla de razas mixtas con varios grandullones opcionales.",
+      "playStyle": "Busca superioridad en los choques con varios grandullones y crea jugadas inesperadas con una plantilla mezclada. Para quien disfruta el riesgo más que la fiabilidad con el balón.",
       "strengths": [
         "Elección de hasta tres grandullones y goblin con acceso a mutaciones"
       ],
@@ -475,7 +475,7 @@
     {
       "id": "reyes-funerarios-de-khemri",
       "name": "Reyes Funerarios de Khemri",
-      "playStyle": "Equipo de contacto que se apoya en guardianes fuertes y jugadores resistentes y con regeneración.",
+      "playStyle": "Gana el centro del campo con guardianes enormes y progresa poco a poco. Si te gusta el desgaste y la colocación, Khemri te encaja; mover y proteger el balón será el desafío.",
       "strengths": [
         "Hasta cuatro guardianes FU 5 y AR 10+."
       ],
@@ -493,7 +493,7 @@
     {
       "id": "skaven",
       "name": "Skaven",
-      "playStyle": "Equipo veloz con corredores y lanzadores especializados.",
+      "playStyle": "Juega al espacio: roba el balón, acelera por los huecos y anota antes de que el rival reaccione. Perfecto si te atraen los partidos rápidos y aceptas la fragilidad.",
       "strengths": [
         "Corredores AG 2+ y lanzadores PS 2+."
       ],
@@ -511,7 +511,7 @@
     {
       "id": "slann",
       "name": "Slann",
-      "playStyle": "Equipo de Pogo con receptores ágiles.",
+      "playStyle": "Usa los saltos para abrir rutas imposibles y sorprender a la defensa con jugadas explosivas. Ideal si disfrutas improvisar y asumir riesgos en lugar de repetir un plan seguro.",
       "strengths": [
         "Receptores AG 2+ y habilidades de Pogo."
       ],
@@ -529,7 +529,7 @@
     {
       "id": "snotlings",
       "name": "Snotlings",
-      "playStyle": "Equipo stunty, con piezas rápidas y frágiles.",
+      "playStyle": "Desordena el partido con piezas especiales, superioridad numérica y hasta dos trolls. Si te divierte improvisar y no te asusta que tus jugadores sean frágiles, este reto es para ti.",
       "strengths": [
         "Piezas especiales variadas y hasta dos trolls."
       ],
@@ -547,7 +547,7 @@
     {
       "id": "union-elfica",
       "name": "Unión Élfica",
-      "playStyle": "Equipo ágil orientado al manejo y recepción del balón.",
+      "playStyle": "Mueve el balón con pases y recepciones precisos, evita los choques y castiga cualquier hueco. Para quien disfruta construir ataques ágiles y técnicos.",
       "strengths": [
         "AG 2+ general y especialistas de pase y recepción."
       ],
@@ -565,7 +565,7 @@
     {
       "id": "vampiros",
       "name": "Vampiros",
-      "playStyle": "Equipo de vampiros fuertes y veloces pero dependientes de que sus siervos no caigan con la sed de sangre.",
+      "playStyle": "Combina la fuerza y agilidad de los vampiros con siervos que sostienen el plan; busca jugadas explosivas sin dejar de controlar la sed de sangre. Un estilo potente que exige gestionar riesgos.",
       "strengths": [
         "Vampiros AG 2+ con Regeneración."
       ],

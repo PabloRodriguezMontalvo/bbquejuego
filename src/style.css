@@ -42,6 +42,13 @@
   }
 }
 
+/* Short screens (rotated phones): raise the scene so the grass starts below the HUD. */
+@media (max-height: 559px) {
+  :root {
+    --scene-top: calc(8rem - var(--scene-h) * .49);
+  }
+}
+
 * {
   box-sizing: border-box;
 }

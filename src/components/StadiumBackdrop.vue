@@ -137,6 +137,7 @@ onBeforeUnmount(() => window.removeEventListener('pointermove', trackPointer))
         }"
       ></span>
     </div>
+    <div class="pitch-extension"></div>
   </div>
 </template>
 
@@ -146,14 +147,29 @@ onBeforeUnmount(() => window.removeEventListener('pointermove', trackPointer))
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  /* Night sky above the image; worn pitch with yard lines below it, for tall screens. */
-  background:
-    linear-gradient(#021437 0 var(--grass-y), transparent var(--grass-y)),
-    repeating-linear-gradient(180deg, transparent 0 4.4rem, rgb(225 222 196 / .4) 4.4rem 4.55rem, transparent 4.55rem 4.6rem),
-    radial-gradient(closest-side, rgb(74 50 24 / .55), transparent) 20% 30% / 7rem 3rem,
-    radial-gradient(closest-side, rgb(74 50 24 / .45), transparent) 70% 80% / 11rem 4rem,
-    repeating-linear-gradient(0deg, rgb(0 0 0 / .08) 0 2px, transparent 2px 5px),
-    repeating-linear-gradient(90deg, #3b431e 0 4.5rem, #495a22 4.5rem 9rem);
+  /* Night sky and grass colours while the artwork loads or parallax shifts it. */
+  background: linear-gradient(#021437 0 var(--grass-y), #3b4a1e 0);
+}
+
+.pitch-extension {
+  display: none;
+}
+
+/* On small or portrait screens the scene ends mid-window, so the grass half of the
+   artwork is enlarged to run from the barrier down to the bottom edge. */
+@media (max-width: 899px), (max-height: 559px), (orientation: portrait) {
+  .pitch-extension {
+    display: block;
+    position: absolute;
+    top: var(--grass-y);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    /* The grass is the lower 51% of the 3:2 image: 1.5 / 0.51 = 2.942. */
+    background: url('../img/stadium.webp') center bottom no-repeat;
+    background-size: max(100%, calc((100dvh - var(--grass-y)) * 2.942)) auto;
+    image-rendering: pixelated;
+  }
 }
 
 .scene {

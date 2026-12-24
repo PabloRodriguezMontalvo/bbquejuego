@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch 
 import StadiumBackdrop from './components/StadiumBackdrop.vue'
 import TeamCatalog from './components/TeamCatalog.vue'
 import TeamProfile from './components/TeamProfile.vue'
+import type { ProfileTab } from './components/profileTabs'
 import { teamColors } from './data/teamColors'
 import source from './data/teams.json'
 import corporateLogo from './img/Logo Horizontal Blanco.svg'
@@ -38,7 +39,17 @@ function readViewport() {
 }
 
 const viewport = shallowRef(readViewport())
-const panelWidth = computed(() => Math.round(Math.max(384, Math.min(544, viewport.value.width * .42))))
+const tab = ref<ProfileTab>('ficha')
+const profile = ref<InstanceType<typeof TeamProfile> | null>(null)
+// The roster tab is wider so the table stays usable.
+const panelWidth = computed(() => {
+  const { width } = viewport.value
+  return Math.round(tab.value === 'plantilla'
+    ? Math.min(1056, width - 288)
+    : Math.max(384, Math.min(544, width * .42)))
+})
+// On small screens the profile covers everything else, so it behaves as a modal sheet.
+const modal = computed(() => viewport.value.compact && selectedId.value !== null)
 const camera = ref('translate(0px, 0px) scale(1)')
 
 // Short windows cannot stack four rows of big players, so pick whichever layout yields larger
@@ -73,23 +84,49 @@ function aimCamera() {
 
 watch([selectedId, panelWidth, viewport], aimCamera, { flush: 'post' })
 
+watch(selectedId, (id, previous) => {
+  if (id && !previous && viewport.value.compact) profile.value?.focusClose()
+}, { flush: 'post' })
+
 function resize() {
   viewport.value = readViewport()
 }
 
-function selectTeam(id: string) {
-  const request = ++selectionRequest
-  const update = () => {
-    if (request === selectionRequest) selectedId.value = id
-    return nextTick()
-  }
-
+function withTransition(update: () => Promise<void>) {
   if (!document.startViewTransition || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
     void update()
     return
   }
 
   document.startViewTransition(update)
+}
+
+function selectTeam(id: string) {
+  const request = ++selectionRequest
+  withTransition(() => {
+    if (request === selectionRequest) selectedId.value = id
+    return nextTick()
+  })
+}
+
+// Closing deselects the team, so the field, tint and status go back to their initial state.
+function closeProfile() {
+  const id = selectedId.value
+  if (!id) return
+  const request = ++selectionRequest
+  withTransition(async () => {
+    if (request !== selectionRequest) return
+    selectedId.value = null
+    tab.value = 'ficha'
+    await nextTick()
+    field.value?.focusTeam(id)
+  })
+}
+
+function handleKeydown(event: KeyboardEvent) {
+  if (event.key !== 'Escape' || !selectedId.value) return
+  event.preventDefault()
+  closeProfile()
 }
 
 async function startSoundtrack() {
@@ -124,10 +161,12 @@ function handleAudioError() {
 
 onMounted(() => {
   window.addEventListener('resize', resize)
+  window.addEventListener('keydown', handleKeydown)
   void startSoundtrack()
 })
 onBeforeUnmount(() => {
   window.removeEventListener('resize', resize)
+  window.removeEventListener('keydown', handleKeydown)
   playRequest++
   audio.value?.pause()
 })
@@ -137,9 +176,13 @@ onBeforeUnmount(() => {
   <main
     class="stadium-app"
     :class="{ 'has-panel': selectedTeam }"
-    :style="{ '--panel-width': `${panelWidth}px` }"
+    :style="{
+      '--panel-width': `${panelWidth}px`,
+      '--team-primary': selectedColors?.[0],
+      '--team-secondary': selectedColors?.[1],
+    }"
   >
-    <div class="camera" :style="{ transform: camera }">
+    <div class="camera" :style="{ transform: camera }" :inert="modal">
       <StadiumBackdrop :colors="selectedColors" />
       <TeamCatalog
         ref="field"
@@ -150,7 +193,7 @@ onBeforeUnmount(() => {
       />
     </div>
 
-    <header class="hud">
+    <header class="hud" :inert="modal">
       <div class="branding">
         <h1>BBQueJuego</h1>
         <a href="http://www.placaesquiva.es" target="_blank"><img class="corporate-logo" :src="corporateLogo" alt="Placa Esquiva"></a>
@@ -178,6 +221,13 @@ onBeforeUnmount(() => {
       </p>
     </header>
 
-    <TeamProfile v-if="selectedTeam" :team="selectedTeam" />
+    <TeamProfile
+      v-if="selectedTeam"
+      ref="profile"
+      v-model:tab="tab"
+      :team="selectedTeam"
+      :modal="modal"
+      @close="closeProfile"
+    />
   </main>
 </template>

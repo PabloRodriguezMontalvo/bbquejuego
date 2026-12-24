@@ -91,7 +91,9 @@ function playerCenter(id: string): { x: number; y: number } | null {
 }
 
 function focusTeam(id: string) {
-  findButton(id)?.focus()
+  // The camera may still be zoomed, so only the scrolling mobile field should move to the player.
+  const scrollable = grid.value?.parentElement
+  findButton(id)?.focus({ preventScroll: !scrollable || scrollable.scrollHeight <= scrollable.clientHeight })
 }
 
 defineExpose({ focusTeam, playerCenter })

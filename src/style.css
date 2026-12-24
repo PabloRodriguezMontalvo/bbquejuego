@@ -43,7 +43,8 @@ body {
   position: relative;
   width: 100%;
   height: 100dvh;
-  overflow: hidden;
+  /* clip, not hidden: focusing a zoomed player must never scroll the scene. */
+  overflow: clip;
 }
 
 .camera {
@@ -66,7 +67,7 @@ h1, h2, h3, p, li, dt, dd {
   overflow-wrap: anywhere;
 }
 
-h1, h2, h3, .roster summary {
+h1, h2, h3 {
   font-family: "Rodchenko Condensed", "Arial Narrow", sans-serif;
   font-weight: 700;
 }
@@ -167,17 +168,74 @@ h1, h2, h3, .roster summary {
   top: 0;
   right: 0;
   bottom: 0;
+  display: flex;
+  flex-direction: column;
   width: var(--panel-width);
-  overflow: auto;
   min-width: 0;
-  padding: 1rem;
   border: 3px solid #71829f;
-  background: rgb(24 32 56 / .95);
+  border-top: 8px solid var(--team-primary, #71829f);
+  background: rgb(24 32 56 / .96);
+  box-shadow: -.5rem 0 2rem rgb(0 0 0 / .55);
 }
 
 .profile-header {
-  padding-bottom: .75rem;
-  border-bottom: 2px solid #71829f;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  border-bottom: 3px solid var(--team-secondary, #71829f);
+}
+
+.close-button,
+.profile-tabs [role="tab"] {
+  padding: .4rem .8rem;
+  border: 3px solid #71829f;
+  border-radius: 0;
+  background: #202b45;
+  color: #ffe083;
+  font: inherit;
+  font-family: "Rodchenko Condensed", "Arial Narrow", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.close-button {
+  flex: none;
+}
+
+.profile-tabs {
+  display: flex;
+  gap: .25rem;
+  padding: .5rem 1rem 0;
+}
+
+.profile-tabs [role="tab"] {
+  flex: 1;
+  border-bottom: 0;
+}
+
+.close-button:hover,
+.profile-tabs [role="tab"]:hover,
+.profile-tabs [role="tab"][aria-selected="true"] {
+  border-color: #ffe083;
+  background: #73404b;
+}
+
+.close-button:focus-visible,
+.profile-tabs [role="tab"]:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.profile-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .25rem 1rem 1.5rem;
+  border-top: 2px solid #71829f;
 }
 
 .eyebrow {
@@ -191,26 +249,16 @@ h1, h2, h3, .roster summary {
 
 .profile-header h2 {
   margin: 0;
-  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
   line-height: 1.2;
   text-shadow: 2px 2px 0 #9c3d58;
 }
 
 .roster {
-  margin-top: 1rem;
   min-width: 0;
-  border: 2px solid #71829f;
-  background: #202b45;
 }
 
-.roster summary {
-  padding: .7rem;
-  color: #ffe083;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.roster summary:focus-visible,
+[role="tabpanel"]:focus-visible,
 .roster-table-scroll:focus-visible {
   outline: 3px solid #fff;
   outline-offset: -3px;
@@ -258,32 +306,32 @@ h1, h2, h3, .roster summary {
   min-width: 0;
 }
 
-.profile-content h3 {
+.profile-body h3 {
   margin: 1.2rem 0 .35rem;
   color: #ffe083;
-  font-size: 1.1rem;
+  font-size: 1.4rem;
 }
 
-.profile-description p,
-.profile-description ul {
+.profile-content p,
+.profile-content ul {
   margin: .35rem 0;
 }
 
-.profile-description ul {
+.profile-content ul {
   padding-left: 1.4rem;
 }
 
 .rating-visuals {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
+  gap: .5rem;
 }
 
 .team-animation {
   display: block;
-  width: 20rem;
-  max-width: 100%;
+  width: 100%;
+  max-width: 18rem;
   height: auto;
   margin: 0 auto;
   image-rendering: pixelated;
@@ -382,6 +430,7 @@ h1, h2, h3, .roster summary {
 
   .team-profile {
     view-transition-name: team-profile;
+    transition: width 400ms cubic-bezier(.22, .7, .23, 1);
   }
 
   .rating-chart {
@@ -403,38 +452,37 @@ h1, h2, h3, .roster summary {
     animation-timing-function: cubic-bezier(.22, .7, .23, 1);
   }
 
-  ::view-transition-old(team-profile):only-child,
   ::view-transition-new(team-profile):only-child {
-    animation-duration: 150ms;
+    animation: panel-in 340ms cubic-bezier(.22, .7, .23, 1);
+  }
+
+  ::view-transition-old(team-profile):only-child {
+    animation: panel-in 220ms ease-in reverse forwards;
   }
 
   .soundtrack-button,
-  .roster summary,
+  .close-button,
+  .profile-tabs [role="tab"],
   .corporate-logo {
     transition: background-color 160ms, border-color 160ms, box-shadow 160ms, transform 160ms;
   }
 
   .soundtrack-button:active,
-  .roster summary:active,
+  .close-button:active,
   .branding a:active .corporate-logo {
     transform: translate(2px, 2px);
   }
 
-  .roster {
-    interpolate-size: allow-keywords;
+  /* Browsers without view transitions slide the panel in themselves. */
+  @supports not (view-transition-name: none) {
+    .team-profile {
+      animation: panel-in 340ms cubic-bezier(.22, .7, .23, 1);
+    }
   }
+}
 
-  .roster::details-content {
-    height: 0;
-    overflow: clip;
-    opacity: 0;
-    transition: height 260ms ease, opacity 260ms ease, content-visibility 260ms allow-discrete;
-  }
-
-  .roster[open]::details-content {
-    height: auto;
-    opacity: 1;
-  }
+@keyframes panel-in {
+  from { translate: 100% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -455,6 +503,20 @@ h1, h2, h3, .roster summary {
 
   .team-profile {
     width: 100%;
+  }
+
+  .profile-header {
+    padding: .5rem .75rem;
+  }
+
+  .profile-body {
+    padding: .25rem .75rem 1.5rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .rating-visuals {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

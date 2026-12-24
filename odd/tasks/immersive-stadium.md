@@ -39,7 +39,7 @@ experience that uses the whole browser window, with much larger race buttons.
 
 - [x] T1 Stadium backdrop: background asset, floodlights, camera flashes, team-colour tint, parallax. Route: delegated writer.
 - [x] T2 Field selection: players on the field in perspective, camera zoom, HUD header, team colours. Route: delegated writer.
-- [ ] T3 Scoreboard panel: overlay with `Ficha` / `Plantilla` tabs, close button and Escape, focus handling, mobile sheet. Route: delegated writer.
+- [x] T3 Scoreboard panel: overlay with `Ficha` / `Plantilla` tabs, close button and Escape, focus handling, mobile sheet. Route: delegated writer.
 - [ ] T4 Crowd roar on selection, respecting the music toggle. Route: delegated writer.
 
 Writer trigger: 2+ non-trivial files.
@@ -61,11 +61,14 @@ Writer trigger: 2+ non-trivial files.
 
 - T1 (risk: medium, commit `d7e16b0`): `npx vitest --run` 25 passed, 5 failed (baseline failures
   only); `npm run build` passed. Visual check done together with T2.
-- T2 (risk: medium): `npx vitest --run` 26 passed, 5 failed (baseline only); `npm run build`
+- T2 (risk: medium, commit `181c37c`): `npx vitest --run` 26 passed, 5 failed (baseline only); `npm run build`
   passed. Screenshots at 1366x768, 1920x1080, 1366x650, 1024x768 and 390x844: all 32 races
   visible on desktop, 3 columns without horizontal overflow on mobile. Short windows use three
   rows when that yields bigger sprites.
+- T3 (risk: medium): `npx vitest --run` 29 passed, 5 failed (baseline only); `npm run build`
+  passed. Closing the panel deselects the race, so status, tint, zoom and `aria-pressed` reset
+  together.
 
 ## Next step
 
-T3.
+Medieval fantasy theme.

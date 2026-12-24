@@ -1,6 +1,91 @@
 import { flushPromises, mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from '../src/App.vue'
+
+afterEach(() => vi.unstubAllGlobals())
+
+/** Minimal Web Audio double that records every sound source it creates. */
+function stubAudioContext() {
+  const sources: { start: ReturnType<typeof vi.fn>; stop: ReturnType<typeof vi.fn> }[] = []
+  const node = <T extends object>(properties: T) => ({ ...properties, connect: vi.fn((next: unknown) => next) })
+  const param = () => ({
+    value: 0,
+    setValueAtTime: vi.fn(),
+    exponentialRampToValueAtTime: vi.fn(),
+    setTargetAtTime: vi.fn(),
+    cancelScheduledValues: vi.fn(),
+  })
+  vi.stubGlobal('AudioContext', class {
+    state = 'running'
+    currentTime = 0
+    sampleRate = 100
+    destination = {}
+    createBuffer(_: number, length: number) {
+      const data = new Float32Array(length)
+      return { getChannelData: () => data }
+    }
+    createBufferSource() {
+      const source = node({ start: vi.fn(), stop: vi.fn() })
+      sources.push(source)
+      return source
+    }
+    createBiquadFilter() {
+      return node({ type: '', frequency: param(), Q: param() })
+    }
+    createGain() {
+      return node({ gain: param() })
+    }
+  })
+  return sources
+}
+
+describe('crowd roar', () => {
+  it('cheers on selection and cuts the previous cheer instead of stacking them', async () => {
+    const sources = stubAudioContext()
+    const wrapper = mount(App)
+    await flushPromises()
+    const buttons = wrapper.findAll('.team-button')
+
+    await buttons[0]!.trigger('click')
+    expect(sources).toHaveLength(1)
+    expect(sources[0]!.start).toHaveBeenCalledOnce()
+
+    await buttons[1]!.trigger('click')
+    expect(sources).toHaveLength(2)
+    // Once when it was scheduled, once more when the next cheer replaced it.
+    expect(sources[0]!.stop).toHaveBeenCalledTimes(2)
+  })
+
+  it('stays silent after music is turned off and cheers again once it is back on', async () => {
+    const sources = stubAudioContext()
+    const wrapper = mount(App)
+    await flushPromises()
+    const music = wrapper.get('.soundtrack-button')
+    const button = wrapper.findAll('.team-button')[0]!
+
+    await music.trigger('click')
+    await button.trigger('click')
+    expect(sources).toHaveLength(0)
+
+    await music.trigger('click')
+    await button.trigger('click')
+    expect(sources).toHaveLength(1)
+
+    await music.trigger('click')
+    expect(sources[0]!.stop).toHaveBeenCalledTimes(2)
+  })
+
+  it('still cheers from the selection click when autoplay blocked the music', async () => {
+    const sources = stubAudioContext()
+    vi.mocked(HTMLMediaElement.prototype.play)
+      .mockRejectedValueOnce(new DOMException('Autoplay blocked', 'NotAllowedError'))
+    const wrapper = mount(App)
+    await flushPromises()
+
+    await wrapper.findAll('.team-button')[0]!.trigger('click')
+    expect(sources).toHaveLength(1)
+  })
+})
 
 function pressKey(key: string) {
   document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))

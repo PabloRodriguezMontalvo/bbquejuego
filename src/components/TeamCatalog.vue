@@ -265,7 +265,8 @@ defineExpose({ focusTeam, playerCenter })
 
 .team-button:is(:hover, :focus-visible) .team-image,
 .team-button[aria-pressed="true"] .team-image {
-  z-index: 15;
+  /* Above the neighbours' name plates; it ignores the pointer, so they stay clickable. */
+  z-index: 22;
   scale: 1.18;
   translate: 0 calc(var(--gap) * var(--size) * 1.18 + .2rem);
   filter: brightness(1.12) drop-shadow(0 0 2px #fff3bd) drop-shadow(0 0 10px var(--team-color));
@@ -288,6 +289,7 @@ defineExpose({ focusTeam, playerCenter })
 }
 
 .team-button[aria-pressed="true"] .name-plate {
+  z-index: 25;
   border-color: var(--gold) var(--gold) var(--team-color);
   background: var(--parchment);
   color: var(--ink);

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
+import { playCrowdRoar, stopCrowdRoar } from './audio/crowdRoar'
 import StadiumBackdrop from './components/StadiumBackdrop.vue'
 import TeamCatalog from './components/TeamCatalog.vue'
 import TeamProfile from './components/TeamProfile.vue'
@@ -103,6 +104,8 @@ function withTransition(update: () => Promise<void>) {
 
 function selectTeam(id: string) {
   const request = ++selectionRequest
+  // Called inside the click gesture, so it works even when autoplay blocked the music.
+  if (!muted.value) playCrowdRoar()
   withTransition(() => {
     if (request === selectionRequest) selectedId.value = id
     return nextTick()
@@ -152,6 +155,7 @@ function toggleSoundtrack() {
   }
   muted.value = !muted.value
   if (audio.value) audio.value.muted = muted.value
+  if (muted.value) stopCrowdRoar()
 }
 
 function handleAudioError() {
@@ -169,6 +173,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeydown)
   playRequest++
   audio.value?.pause()
+  stopCrowdRoar()
 })
 </script>
 

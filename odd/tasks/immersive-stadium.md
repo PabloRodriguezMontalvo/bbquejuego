@@ -44,7 +44,7 @@ experience that uses the whole browser window, with much larger race buttons.
 - [x] T1 Stadium backdrop: background asset, fire and crowd animation, team-colour tint, parallax. Reopened for the medieval change and closed again. Route: delegated writer.
 - [x] T2 Field selection: players on the field in perspective, camera zoom, HUD header, team colours. Route: delegated writer.
 - [x] T3 Scoreboard panel: overlay with `Ficha` / `Plantilla` tabs, close button and Escape, focus handling, mobile sheet. Route: delegated writer.
-- [ ] T4 Crowd roar on selection, respecting the music toggle. Route: delegated writer.
+- [x] T4 Crowd roar on selection, respecting the music toggle. Route: delegated writer.
 - [x] T5 Medieval fantasy theme: new artwork, fire effects, and medieval HUD, name plates, panel and tabs. Route: delegated writer.
 
 Writer trigger: 2+ non-trivial files.
@@ -73,12 +73,16 @@ Writer trigger: 2+ non-trivial files.
 - T3 (risk: medium, commit `c48376a`): `npx vitest --run` 29 passed, 5 failed (baseline only); `npm run build`
   passed. Closing the panel deselects the race, so status, tint, zoom and `aria-pressed` reset
   together.
-- T5 and reopened T1 (risk: medium): `npx vitest --run` 29 passed, 5 failed (baseline only);
+- T5 and reopened T1 (risk: medium, commit `d8d138d`): `npx vitest --run` 29 passed, 5 failed (baseline only);
   `npm run build` passed. Browser checks at 1366x768, 1920x1080, 1366x650 and 390x844: torches
   align with the artwork, braziers are not cropped, roster table scrolls inside the mobile
   sheet, Escape returns focus to the race, and reduced motion leaves no running animations,
   zoom or parallax.
+- T4 (risk: medium): `npx vitest --run` 32 passed, 5 failed (baseline only); `npm run build`
+  passed. In the browser a selection click creates one running Web Audio source with no console
+  errors. The sound itself was not listened to.
 
 ## Next step
 
-T4.
+Human review (including how the roar sounds), then the single PR to `develop`. Push, PR and
+merge have not been done.

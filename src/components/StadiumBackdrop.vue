@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import stadium from '../img/stadium.webp'
 import type { TeamColors } from '../data/teamColors'
 
@@ -13,22 +13,49 @@ watch(() => props.colors, (colors) => {
 
 const waveSegments = 10
 // Crowd rows inside the image, as percentages of its height.
-const crowdRows = [{ top: 20.2, height: 8 }, { top: 34.6, height: 9.6 }]
+const crowdRows = [{ top: 20.8, height: 6.6 }, { top: 34.6, height: 7 }]
 
-function randomSpot() {
-  const row = crowdRows[Math.random() < 0.45 ? 0 : 1]!
-  return { left: 1 + Math.random() * 98, top: row.top + Math.random() * row.height }
+function between(minimum: number, maximum: number) {
+  return minimum + Math.random() * (maximum - minimum)
 }
 
-const flashes = ref(Array.from({ length: 18 }, () => ({
-  ...randomSpot(),
-  delay: -Math.random() * 8,
-  duration: 2.5 + Math.random() * 6,
-})))
-
-function moveFlash(index: number) {
-  Object.assign(flashes.value[index]!, randomSpot())
+// Flame positions as percentages of the artwork.
+function fireRow(kind: 'brazier' | 'torch' | 'lantern', top: number, lefts: number[]) {
+  return lefts.map((left) => ({ kind, left, top, delay: -between(0, 3), duration: between(.8, 1.9) }))
 }
+
+const fires = [
+  ...fireRow('brazier', 3.4, [8.7, 90.7]),
+  ...fireRow('torch', 31.7, [.5, 13.8, 17.5, 29.8, 36.8, 47, 52.2, 63.5, 70.3, 82.7, 86.2, 99.3]),
+  ...fireRow('torch', 43.8, [3.7, 45.4, 54.2, 96.2]),
+  ...fireRow('lantern', 25.9, [13, 33.8, 66, 86.7]),
+  ...fireRow('lantern', 40.3, [15.9, 32.8, 67, 84.2]),
+]
+
+// Braziers throw a steady stream of embers; torches only spit a spark now and then.
+const embers = fires.filter((fire) => fire.kind !== 'lantern').flatMap((fire) => Array.from(
+  { length: fire.kind === 'brazier' ? 9 : 1 },
+  () => ({
+    kind: fire.kind,
+    left: fire.left + between(-.5, .5),
+    top: fire.top,
+    drift: between(-1.6, 1.6),
+    delay: -between(0, 9),
+    duration: fire.kind === 'brazier' ? between(1.8, 3.6) : between(5, 11),
+  }),
+))
+
+// Supporters' pennants, which change to the chosen team's colours.
+const pennants = Array.from({ length: 16 }, (_, index) => {
+  const row = crowdRows[index % 2]!
+  return {
+    left: (index + between(.15, .85)) * 100 / 16,
+    top: row.top + between(.5, row.height - 2.5),
+    delay: -between(0, 3),
+    duration: between(1.1, 2.2),
+  }
+})
+const pennantColors = computed<TeamColors>(() => props.colors ?? ['#8f2420', '#2c4a7c'])
 
 function trackPointer(event: PointerEvent) {
   if (event.pointerType !== 'mouse') return
@@ -71,22 +98,44 @@ onBeforeUnmount(() => window.removeEventListener('pointermove', trackPointer))
       <div class="shimmer"></div>
 
       <span
-        v-for="(flash, index) in flashes"
-        :key="index"
-        class="camera-flash"
+        v-for="(pennant, index) in pennants"
+        :key="`pennant-${index}`"
+        class="pennant"
         :style="{
-          left: `${flash.left}%`,
-          top: `${flash.top}%`,
-          animationDelay: `${flash.delay}s`,
-          animationDuration: `${flash.duration}s`,
+          left: `${pennant.left}%`,
+          top: `${pennant.top}%`,
+          '--cloth': pennantColors[index % 4 < 2 ? 0 : 1],
+          '--delay': `${pennant.delay}s`,
+          '--duration': `${pennant.duration}s`,
         }"
-        @animationiteration="moveFlash(index)"
       ></span>
 
-      <span class="light-beam beam-left"></span>
-      <span class="light-beam beam-right"></span>
-      <span class="floodlight floodlight-left"></span>
-      <span class="floodlight floodlight-right"></span>
+      <!-- Fires are drawn after the tint so they keep their own colour. -->
+      <template v-for="(fire, index) in fires" :key="`fire-${index}`">
+        <span
+          class="fire-glow"
+          :class="fire.kind"
+          :style="{ left: `${fire.left}%`, top: `${fire.top}%`, '--delay': `${fire.delay}s`, '--duration': `${fire.duration * 1.6}s` }"
+        ></span>
+        <span
+          class="flame"
+          :class="fire.kind"
+          :style="{ left: `${fire.left}%`, top: `${fire.top}%`, '--delay': `${fire.delay}s`, '--duration': `${fire.duration}s` }"
+        ></span>
+      </template>
+      <span
+        v-for="(ember, index) in embers"
+        :key="`ember-${index}`"
+        class="ember"
+        :class="ember.kind"
+        :style="{
+          left: `${ember.left}%`,
+          top: `${ember.top}%`,
+          '--drift': ember.drift,
+          '--delay': `${ember.delay}s`,
+          '--duration': `${ember.duration}s`,
+        }"
+      ></span>
     </div>
   </div>
 </template>
@@ -97,10 +146,14 @@ onBeforeUnmount(() => window.removeEventListener('pointermove', trackPointer))
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  /* Night sky above the image and pitch stripes below it, for tall screens. */
+  /* Night sky above the image; worn pitch with yard lines below it, for tall screens. */
   background:
-    linear-gradient(#02113c 0 var(--grass-y), transparent var(--grass-y)),
-    repeating-linear-gradient(90deg, #2f6b27 0 4.5rem, #3c7a2b 4.5rem 9rem);
+    linear-gradient(#021437 0 var(--grass-y), transparent var(--grass-y)),
+    repeating-linear-gradient(180deg, transparent 0 4.4rem, rgb(225 222 196 / .4) 4.4rem 4.55rem, transparent 4.55rem 4.6rem),
+    radial-gradient(closest-side, rgb(74 50 24 / .55), transparent) 20% 30% / 7rem 3rem,
+    radial-gradient(closest-side, rgb(74 50 24 / .45), transparent) 70% 80% / 11rem 4rem,
+    repeating-linear-gradient(0deg, rgb(0 0 0 / .08) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, #3b431e 0 4.5rem, #495a22 4.5rem 9rem);
 }
 
 .scene {
@@ -137,6 +190,8 @@ onBeforeUnmount(() => window.removeEventListener('pointermove', trackPointer))
 }
 
 .stand-tint {
+  /* Full colour on the crowd, lighter on the wooden rails and barrier. */
+  mask-image: linear-gradient(transparent, #000 8%, #000 30%, rgb(0 0 0 / .3) 37%, rgb(0 0 0 / .3) 52%, #000 58%, #000 79%, rgb(0 0 0 / .3) 85%, transparent);
   mix-blend-mode: color;
   opacity: 0;
   transition: opacity 700ms ease;
@@ -168,88 +223,110 @@ onBeforeUnmount(() => window.removeEventListener('pointermove', trackPointer))
 }
 
 .shimmer {
-  background: linear-gradient(100deg, transparent 40%, rgb(255 226 170 / .35) 50%, transparent 60%);
+  background: linear-gradient(100deg, transparent 40%, rgb(255 186 110 / .35) 50%, transparent 60%);
   background-size: 300% 100%;
   mix-blend-mode: soft-light;
 }
 
-.camera-flash {
-  width: .9%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  background:
-    linear-gradient(#fff, #fff) center / 100% 18% no-repeat,
-    linear-gradient(#fff, #fff) center / 18% 100% no-repeat,
-    radial-gradient(circle, #fff 0 20%, rgb(190 220 255 / .7) 35%, transparent 70%);
-  opacity: 0;
+.pennant {
+  width: 1.3%;
+  aspect-ratio: 5 / 7;
+  border-left: max(2px, calc(var(--scene-w) * .0014)) solid #2a170c;
 }
 
-.floodlight {
-  top: 6.6%;
-  width: 17%;
-  aspect-ratio: 1;
+.pennant::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  background: var(--cloth);
+  clip-path: polygon(0 0, 100% 8%, 68% 50%, 100% 92%, 0 100%);
+  transform-origin: 0 50%;
+  transition: background-color 700ms ease;
+}
+
+.fire-glow,
+.flame {
   translate: -50% -50%;
-  background: radial-gradient(closest-side, rgb(255 244 205 / .7), rgb(255 214 140 / .25) 40%, transparent);
+}
+
+.fire-glow {
+  width: 5.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 168 62 / .6), rgb(255 104 24 / .22) 48%, transparent);
   mix-blend-mode: screen;
   opacity: .8;
 }
 
-.floodlight-left {
-  left: 9.3%;
+.flame {
+  width: .75%;
+  aspect-ratio: 3 / 4;
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+  background: radial-gradient(75% 65% at 50% 70%, #fff6b8 0 22%, #ffb52e 48%, #e2521a 72%, transparent 100%);
+  transform-origin: 50% 90%;
 }
 
-.floodlight-right {
-  left: 90.5%;
+.fire-glow.brazier {
+  width: 17%;
 }
 
-.light-beam {
-  top: 6.6%;
-  width: 34%;
-  height: 80%;
-  background: linear-gradient(rgb(255 240 200 / .22), transparent 90%);
-  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
-  mix-blend-mode: screen;
-  translate: -50% 0;
-  transform-origin: 50% 0;
+.flame.brazier {
+  width: 2.5%;
 }
 
-.beam-left {
-  left: 9.3%;
-  rotate: -24deg;
+.fire-glow.lantern {
+  width: 3.4%;
 }
 
-.beam-right {
-  left: 90.5%;
-  rotate: 24deg;
+.flame.lantern {
+  width: .6%;
+}
+
+.ember {
+  width: .22%;
+  aspect-ratio: 1;
+  background: #ffc457;
+  box-shadow: 0 0 .25rem #ff7a1f;
+  opacity: 0;
+  --rise: -.05;
+}
+
+.ember.brazier {
+  width: .28%;
+  --rise: -.085;
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .scene {
     scale: 1.025;
+    transform-origin: 50% 0;
     translate: calc(var(--parallax-x, 0) * -12px) calc(var(--parallax-y, 0) * -6px);
     transition: translate 250ms ease-out;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .floodlight {
-    animation: flicker 6s steps(1, end) infinite;
+  .flame {
+    animation: flame var(--duration) steps(2, jump-none) var(--delay) infinite;
   }
 
-  .floodlight-right {
-    animation-delay: -2.7s;
+  .fire-glow {
+    animation: firelight var(--duration) ease-in-out var(--delay) infinite;
   }
 
-  .beam-left {
-    animation: sweep-left 9s ease-in-out infinite alternate;
+  .ember.brazier {
+    animation: ember var(--duration) linear var(--delay) infinite;
   }
 
-  .beam-right {
-    animation: sweep-right 11s ease-in-out infinite alternate;
+  .ember.torch {
+    animation: spark var(--duration) linear var(--delay) infinite;
   }
 
-  .camera-flash {
-    animation: camera-flash linear infinite;
+  .pennant::after {
+    animation: pennant var(--duration) steps(3, jump-none) var(--delay) infinite alternate;
   }
 
   .crowd-wave {
@@ -264,30 +341,45 @@ onBeforeUnmount(() => window.removeEventListener('pointermove', trackPointer))
 @media (prefers-reduced-motion: reduce) {
   .stand-tint,
   .stand-tint span,
-  .stand-glow {
+  .stand-glow,
+  .pennant::after {
     transition: none;
   }
 }
 
-@keyframes flicker {
-  0%, 46%, 50%, 82%, 100% { opacity: .85; }
-  48% { opacity: .45; }
-  60% { opacity: 1; }
-  84% { opacity: .6; }
+@keyframes flame {
+  0%, 100% { transform: scale(1) skewX(0); }
+  13% { transform: scale(.86, 1.2) skewX(5deg); }
+  29% { transform: scale(1.08, .9) skewX(-3deg); }
+  44% { transform: scale(.92, 1.12) skewX(-7deg); }
+  61% { transform: scale(1.12, 1.02) skewX(2deg); }
+  83% { transform: scale(.9, .94) skewX(6deg); }
 }
 
-@keyframes sweep-left {
-  to { rotate: -38deg; }
+@keyframes firelight {
+  0%, 100% { opacity: .8; scale: 1; }
+  17% { opacity: 1; scale: 1.08; }
+  38% { opacity: .62; scale: .94; }
+  55% { opacity: .9; scale: 1.02; }
+  71% { opacity: .68; scale: .97; }
 }
 
-@keyframes sweep-right {
-  to { rotate: 38deg; }
+@keyframes ember {
+  0% { opacity: 0; translate: 0 0; }
+  10% { opacity: 1; }
+  55% { translate: calc(var(--scene-w) * var(--drift) * .006) calc(var(--scene-h) * var(--rise) * .6); }
+  100% { opacity: 0; translate: calc(var(--scene-w) * var(--drift) * .011) calc(var(--scene-h) * var(--rise)); }
 }
 
-@keyframes camera-flash {
-  0%, 92%, 100% { opacity: 0; scale: .4; }
-  94% { opacity: 1; scale: 1.4; }
-  97% { opacity: .2; scale: 1; }
+@keyframes spark {
+  0%, 82% { opacity: 0; translate: 0 0; }
+  84% { opacity: 1; }
+  100% { opacity: 0; translate: calc(var(--scene-w) * var(--drift) * .006) calc(var(--scene-h) * var(--rise)); }
+}
+
+@keyframes pennant {
+  from { transform: skewY(-9deg) scaleX(1); }
+  to { transform: skewY(9deg) scaleX(.78); }
 }
 
 @keyframes crowd-wave {

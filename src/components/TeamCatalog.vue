@@ -231,8 +231,8 @@ defineExpose({ focusTeam, playerCenter })
   width: 120%;
   height: calc(var(--size) * 1.35);
   background:
-    radial-gradient(50% 9% at 50% 93%, rgb(255 249 200 / .9), var(--team-color) 60%, transparent 100%),
-    linear-gradient(rgb(255 249 210 / 0), rgb(255 249 210 / .45) 92%, transparent);
+    radial-gradient(50% 9% at 50% 93%, rgb(255 224 150 / .95), var(--team-color) 60%, transparent 100%),
+    linear-gradient(rgb(255 200 110 / 0), rgb(255 200 110 / .45) 92%, transparent);
   clip-path: polygon(34% 0, 66% 0, 100% 90%, 82% 100%, 18% 100%, 0 90%);
   mix-blend-mode: screen;
   opacity: 0;
@@ -243,16 +243,20 @@ defineExpose({ focusTeam, playerCenter })
   position: relative;
   z-index: 20;
   max-width: calc(100% - .2rem);
-  padding: .05rem .4rem;
-  border: 2px solid #71829f;
-  background: rgb(8 11 26 / .86);
+  padding: .05rem .45rem;
+  border: 2px solid var(--wood-dark);
+  border-inline: 3px solid var(--iron);
+  border-bottom: 3px solid var(--team-color);
+  background: linear-gradient(#6b3d1a, #381e0c);
+  color: #fbeecb;
   font-family: "Rodchenko Condensed", "Arial Narrow", sans-serif;
   font-size: clamp(.85rem, calc(var(--column) * .11), 1.25rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: .02em;
   overflow-wrap: anywhere;
-  box-shadow: 2px 2px 0 rgb(0 0 0 / .5);
+  text-shadow: 1px 1px 0 #000;
+  box-shadow: 0 0 0 1px #9a7038, 2px 3px 0 1px rgb(0 0 0 / .45);
 }
 
 .has-selection .team-button:not([aria-pressed="true"], :hover, :focus-visible) .team-image {
@@ -274,8 +278,8 @@ defineExpose({ focusTeam, playerCenter })
 
 .team-button:is(:hover, :focus-visible) .name-plate {
   z-index: 25;
-  border-color: #ffe083;
-  color: #ffe083;
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .team-button:focus-visible .name-plate {
@@ -284,9 +288,10 @@ defineExpose({ focusTeam, playerCenter })
 }
 
 .team-button[aria-pressed="true"] .name-plate {
-  border-color: #fff3bd;
-  background: #73404b;
-  color: #ffe083;
+  border-color: var(--gold) var(--gold) var(--team-color);
+  background: var(--parchment);
+  color: var(--ink);
+  text-shadow: none;
 }
 
 .team-button[aria-pressed="true"] .name-plate::before {

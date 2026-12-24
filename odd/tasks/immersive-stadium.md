@@ -13,7 +13,11 @@ experience that uses the whole browser window, with much larger race buttons.
 ## Decisions (user)
 
 - Races stand on the field as players, with camera and zoom.
-- Stadium background: AI-generated illustration with animation on top (lights, flashes).
+- Stadium background: AI-generated illustration with animation on top.
+- Accepted change during T3: the stadium is medieval fantasy (Blood Bowl), with wood, coats of
+  arms, banners and torches. Floodlights became fire (braziers, torches, embers), camera
+  flashes became crowd pennants and sparks, and the UI uses CSS-only wood, iron, parchment
+  and heraldry.
 - Profile: scoreboard-style panel over the stadium, roster in its own tab.
 - Effects: stands take the chosen race colours, crowd roar on selection, mouse parallax.
 - Desktop first, must work well on mobile.
@@ -37,10 +41,11 @@ experience that uses the whole browser window, with much larger race buttons.
 
 ## Tasks
 
-- [x] T1 Stadium backdrop: background asset, floodlights, camera flashes, team-colour tint, parallax. Route: delegated writer.
+- [x] T1 Stadium backdrop: background asset, fire and crowd animation, team-colour tint, parallax. Reopened for the medieval change and closed again. Route: delegated writer.
 - [x] T2 Field selection: players on the field in perspective, camera zoom, HUD header, team colours. Route: delegated writer.
 - [x] T3 Scoreboard panel: overlay with `Ficha` / `Plantilla` tabs, close button and Escape, focus handling, mobile sheet. Route: delegated writer.
 - [ ] T4 Crowd roar on selection, respecting the music toggle. Route: delegated writer.
+- [x] T5 Medieval fantasy theme: new artwork, fire effects, and medieval HUD, name plates, panel and tabs. Route: delegated writer.
 
 Writer trigger: 2+ non-trivial files.
 
@@ -65,10 +70,15 @@ Writer trigger: 2+ non-trivial files.
   passed. Screenshots at 1366x768, 1920x1080, 1366x650, 1024x768 and 390x844: all 32 races
   visible on desktop, 3 columns without horizontal overflow on mobile. Short windows use three
   rows when that yields bigger sprites.
-- T3 (risk: medium): `npx vitest --run` 29 passed, 5 failed (baseline only); `npm run build`
+- T3 (risk: medium, commit `c48376a`): `npx vitest --run` 29 passed, 5 failed (baseline only); `npm run build`
   passed. Closing the panel deselects the race, so status, tint, zoom and `aria-pressed` reset
   together.
+- T5 and reopened T1 (risk: medium): `npx vitest --run` 29 passed, 5 failed (baseline only);
+  `npm run build` passed. Browser checks at 1366x768, 1920x1080, 1366x650 and 390x844: torches
+  align with the artwork, braziers are not cropped, roster table scrolls inside the mobile
+  sheet, Escape returns focus to the race, and reduced motion leaves no running animations,
+  zoom or parallax.
 
 ## Next step
 
-Medieval fantasy theme.
+T4.

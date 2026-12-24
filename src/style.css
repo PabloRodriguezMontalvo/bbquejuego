@@ -7,18 +7,31 @@
 }
 
 :root {
-  font-family: "Courier New", monospace;
-  color: #fff9e6;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  color: #fbeecb;
   background: #101528;
   font-synthesis: none;
   line-height: 1.5;
 
+  /* Medieval materials, painted with gradients only. */
+  --wood-dark: #1e0f06;
+  --iron: #5a5c63;
+  --gold: #f4c75c;
+  --parchment: #ead7a4;
+  --parchment-dark: #d9c084;
+  --ink: #2c1a09;
+  --blood: #7c1c17;
+  --planks:
+    repeating-linear-gradient(180deg, transparent 0 1.4rem, rgb(0 0 0 / .45) 1.4rem 1.5rem, rgb(255 214 150 / .08) 1.5rem 1.58rem),
+    repeating-linear-gradient(90deg, rgb(255 214 150 / .04) 0 2px, transparent 2px 11px, rgb(0 0 0 / .1) 11px 14px, transparent 14px 29px),
+    linear-gradient(#4f2c14, #321a0b);
+  --stud: radial-gradient(circle at 38% 38%, #d7d8de 0 14%, var(--iron) 34% 56%, var(--wood-dark) 62% 68%, transparent 70%);
   /* The stadium scene keeps the 3:2 ratio of the artwork and covers the window.
      Overlays and players are placed against these values so they never drift. */
   --scene-w: max(100vw, 150dvh);
   --scene-h: calc(var(--scene-w) / 1.5);
   --scene-left: calc((100vw - var(--scene-w)) / 2);
-  --scene-top: calc(-1 * min((var(--scene-h) - 100dvh) * .3, var(--scene-h) * .035));
+  --scene-top: calc(-1 * min((var(--scene-h) - 100dvh) * .3, var(--scene-h) * .008));
   --grass-y: calc(var(--scene-top) + var(--scene-h) * .49);
 }
 
@@ -73,6 +86,7 @@ h1, h2, h3 {
 }
 
 .hud {
+  container-type: inline-size;
   position: absolute;
   z-index: 30;
   top: .5rem;
@@ -82,11 +96,38 @@ h1, h2, h3 {
   align-items: center;
   gap: .15rem .75rem;
   width: min(38rem, 100vw - 1rem);
-  padding: .4rem .75rem;
-  border: 3px solid #71829f;
-  background: rgb(8 11 26 / .84);
-  box-shadow: 4px 4px 0 #080b16, 0 0 2rem rgb(0 0 0 / .5);
+  padding: .55rem 1rem;
+  border: 3px solid var(--wood-dark);
+  background:
+    var(--stud) top .2rem left .2rem / .6rem .6rem no-repeat,
+    var(--stud) top .2rem right .2rem / .6rem .6rem no-repeat,
+    var(--stud) bottom .2rem left .2rem / .6rem .6rem no-repeat,
+    var(--stud) bottom .2rem right .2rem / .6rem .6rem no-repeat,
+    var(--planks);
+  box-shadow: 0 0 0 3px var(--iron), 0 0 0 5px var(--wood-dark), 0 .6rem 1.5rem rgb(0 0 0 / .6);
   translate: -50% 0;
+}
+
+/* Banners in the chosen team's colours hang from the signboard. */
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 5px);
+  width: 1.8rem;
+  height: 2.8rem;
+  background: linear-gradient(var(--gold) 0 3px, transparent 3px), var(--team-primary, var(--blood));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  pointer-events: none;
+}
+
+.hud::before {
+  left: .75rem;
+}
+
+.hud::after {
+  right: .75rem;
+  background-color: var(--team-secondary, #23406e);
 }
 
 .branding {
@@ -100,10 +141,21 @@ h1, h2, h3 {
 .branding h1 {
   min-width: 0;
   margin: 0;
-  color: #ffe083;
+  color: var(--gold);
   font-size: clamp(1.8rem, 3.2vw, 3rem);
   line-height: 1;
-  text-shadow: 3px 3px 0 #9c3d58;
+  white-space: nowrap;
+  text-shadow: 3px 3px 0 var(--blood), 4px 5px 0 var(--wood-dark);
+}
+
+/* Beside the wide roster panel the signboard is narrow, so its contents stack. */
+@container (max-width: 20rem) {
+  .branding,
+  .soundtrack-button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    justify-content: center;
+  }
 }
 
 .branding a {
@@ -118,36 +170,39 @@ h1, h2, h3 {
 
 .selection-status {
   grid-column: 1 / -1;
-  margin: 0;
-  padding-top: .2rem;
-  border-top: 2px solid #71829f;
-  font-size: .9rem;
+  margin: .15rem 0 0;
+  padding: .1rem .75rem;
+  border: 2px solid var(--wood-dark);
+  background: linear-gradient(90deg, var(--parchment-dark), var(--parchment) 12% 88%, var(--parchment-dark));
+  color: var(--ink);
+  font-size: .95rem;
+  font-weight: 700;
   text-align: center;
 }
 
 .selection-status strong {
-  color: #ffe083;
+  color: var(--blood);
   text-transform: uppercase;
 }
 
 .soundtrack-button {
   justify-self: end;
-  padding: .35rem .6rem;
-  border: 3px solid #71829f;
+  padding: .3rem .7rem;
+  border: 3px solid var(--iron);
   border-radius: 0;
-  background: #202b45;
-  color: #ffe083;
+  background: linear-gradient(#6d4020, #3a200e);
+  color: var(--gold);
   font: inherit;
   font-size: .85rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 4px 4px 0 #080b16;
+  box-shadow: 0 0 0 2px var(--wood-dark), 3px 4px 0 2px rgb(0 0 0 / .45);
 }
 
 .soundtrack-button:hover,
 .soundtrack-button[aria-pressed="true"] {
-  border-color: #ffe083;
-  background: #73404b;
+  border-color: var(--gold);
+  background: linear-gradient(#97291f, #5c130f);
 }
 
 .soundtrack-button:focus-visible {
@@ -158,7 +213,7 @@ h1, h2, h3 {
 .soundtrack-notice {
   grid-column: 1 / -1;
   margin: 0;
-  font-size: .75rem;
+  font-size: .8rem;
   text-align: center;
 }
 
@@ -172,55 +227,80 @@ h1, h2, h3 {
   flex-direction: column;
   width: var(--panel-width);
   min-width: 0;
-  border: 3px solid #71829f;
-  border-top: 8px solid var(--team-primary, #71829f);
-  background: rgb(24 32 56 / .96);
-  box-shadow: -.5rem 0 2rem rgb(0 0 0 / .55);
+  padding: 0 .5rem .5rem .75rem;
+  border-left: 3px solid var(--wood-dark);
+  background:
+    linear-gradient(90deg, transparent 3px, var(--iron) 3px 7px, var(--wood-dark) 7px 9px, transparent 9px),
+    var(--planks);
+  box-shadow: -.5rem 0 2rem rgb(0 0 0 / .65);
 }
 
 .profile-header {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: .75rem;
-  padding: .75rem 1rem;
-  border-bottom: 3px solid var(--team-secondary, #71829f);
+  padding: .75rem .25rem .25rem;
+}
+
+/* Heraldic shield split in the two team colours. */
+.profile-header::before {
+  content: "";
+  flex: none;
+  width: 2.75rem;
+  height: 3.25rem;
+  background:
+    linear-gradient(var(--gold) 0 4px, transparent 4px),
+    linear-gradient(90deg, var(--team-primary, var(--blood)) 50%, var(--team-secondary, #23406e) 50%);
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+  filter: drop-shadow(2px 2px 0 var(--wood-dark));
+}
+
+.profile-header > div {
+  flex: 1;
+  min-width: 0;
 }
 
 .close-button,
 .profile-tabs [role="tab"] {
-  padding: .4rem .8rem;
-  border: 3px solid #71829f;
+  padding: .35rem .8rem;
+  border: 3px solid var(--iron);
   border-radius: 0;
-  background: #202b45;
-  color: #ffe083;
-  font: inherit;
+  background: linear-gradient(#6d4020, #3a200e);
+  color: var(--gold);
   font-family: "Rodchenko Condensed", "Arial Narrow", sans-serif;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 700;
+  letter-spacing: .03em;
   cursor: pointer;
 }
 
 .close-button {
   flex: none;
+  box-shadow: 0 0 0 2px var(--wood-dark);
 }
 
 .profile-tabs {
   display: flex;
-  gap: .25rem;
-  padding: .5rem 1rem 0;
+  gap: .4rem;
+  padding: .5rem .75rem 0;
 }
 
 .profile-tabs [role="tab"] {
   flex: 1;
   border-bottom: 0;
+  border-radius: .9rem .9rem 0 0;
 }
 
 .close-button:hover,
-.profile-tabs [role="tab"]:hover,
+.profile-tabs [role="tab"]:hover {
+  border-color: var(--gold);
+}
+
 .profile-tabs [role="tab"][aria-selected="true"] {
-  border-color: #ffe083;
-  background: #73404b;
+  border-color: var(--wood-dark);
+  border-top: 5px solid var(--team-primary, var(--blood));
+  background: var(--parchment);
+  color: var(--ink);
 }
 
 .close-button:focus-visible,
@@ -234,24 +314,30 @@ h1, h2, h3 {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: .25rem 1rem 1.5rem;
-  border-top: 2px solid #71829f;
+  padding: .25rem .9rem 1.5rem;
+  border: 3px solid var(--wood-dark);
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(122 78 26 / .35)),
+    var(--parchment);
+  color: var(--ink);
+  scrollbar-color: #7a4a1f var(--parchment-dark);
 }
 
 .eyebrow {
-  margin: 0 0 .25rem;
-  color: #ffe083;
-  font-size: .85rem;
+  margin: 0;
+  color: var(--parchment);
+  font-size: .8rem;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: .12em;
   text-transform: uppercase;
 }
 
 .profile-header h2 {
   margin: 0;
-  font-size: clamp(1.5rem, 5vw, 2.2rem);
-  line-height: 1.2;
-  text-shadow: 2px 2px 0 #9c3d58;
+  color: var(--gold);
+  font-size: clamp(1.5rem, 5vw, 2.3rem);
+  line-height: 1.1;
+  text-shadow: 2px 2px 0 var(--wood-dark);
 }
 
 .roster {
@@ -260,16 +346,17 @@ h1, h2, h3 {
 
 [role="tabpanel"]:focus-visible,
 .roster-table-scroll:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--blood);
   outline-offset: -3px;
 }
 
 .roster p {
-  margin: .75rem;
+  margin: .75rem 0;
 }
 
 .roster-table-scroll {
   max-width: 100%;
+  margin-top: .5rem;
   overflow-x: auto;
 }
 
@@ -277,7 +364,8 @@ h1, h2, h3 {
   width: 100%;
   min-width: 62rem;
   border-collapse: collapse;
-  font-size: .8rem;
+  font-size: .85rem;
+  line-height: 1.35;
   text-align: left;
 }
 
@@ -289,11 +377,16 @@ h1, h2, h3 {
 .roster th,
 .roster td {
   padding: .4rem .5rem;
-  border: 1px solid #71829f;
+  border: 1px solid #8d6a38;
 }
 
 .roster thead th {
-  color: #ffe083;
+  background: #4a2813;
+  color: var(--gold);
+}
+
+.roster tbody tr:nth-child(even) {
+  background: rgb(150 105 45 / .18);
 }
 
 .roster .position-header,
@@ -307,9 +400,11 @@ h1, h2, h3 {
 }
 
 .profile-body h3 {
-  margin: 1.2rem 0 .35rem;
-  color: #ffe083;
-  font-size: 1.4rem;
+  margin: 1rem 0 .35rem;
+  border-bottom: 2px solid #8d6a38;
+  color: var(--blood);
+  font-size: 1.5rem;
+  line-height: 1.2;
 }
 
 .profile-content p,
@@ -348,32 +443,32 @@ h1, h2, h3 {
 .chart-grid,
 .chart-axis {
   fill: none;
-  stroke: #8ea4c3;
+  stroke: #8d6a38;
   stroke-width: 1.5;
 }
 
 .chart-boundary {
+  stroke: #5a3a16;
   stroke-width: 2.5;
 }
 
 .chart-value {
-  fill: #ffe083;
-  fill-opacity: .42;
-  stroke: #ffe083;
+  fill: var(--blood);
+  fill-opacity: .4;
+  stroke: var(--blood);
   stroke-width: 3;
   stroke-linejoin: round;
 }
 
 .chart-label {
-  fill: #fff9e6;
-  font-family: "Courier New", monospace;
-  font-size: 17px;
+  fill: var(--ink);
+  font-size: 20px;
   font-weight: 700;
 }
 
 .rating-list {
   margin: .5rem 0 1rem;
-  border-top: 2px solid #71829f;
+  border-top: 2px solid #8d6a38;
 }
 
 .rating-row {
@@ -382,7 +477,7 @@ h1, h2, h3 {
   justify-content: space-between;
   gap: .25rem 1rem;
   padding: .45rem 0;
-  border-bottom: 1px solid #71829f;
+  border-bottom: 1px solid #8d6a38;
 }
 
 .rating-row dt {
@@ -391,7 +486,7 @@ h1, h2, h3 {
 
 .rating-row dd {
   margin: 0;
-  color: #ffe083;
+  color: var(--blood);
   font-weight: 700;
 }
 
@@ -401,9 +496,10 @@ h1, h2, h3 {
 }
 
 .rating-notice {
-  padding: .7rem;
-  border-left: 3px solid #ffe083;
-  background: #202b45;
+  padding: .6rem .7rem;
+  border-left: 4px solid var(--blood);
+  background: rgb(150 105 45 / .22);
+  font-size: .9rem;
 }
 
 :root {
@@ -498,7 +594,12 @@ h1, h2, h3 {
   }
 
   .hud {
-    padding: .3rem .5rem;
+    padding: .35rem .75rem;
+  }
+
+  .hud::before,
+  .hud::after {
+    display: none;
   }
 
   .team-profile {
@@ -506,7 +607,7 @@ h1, h2, h3 {
   }
 
   .profile-header {
-    padding: .5rem .75rem;
+    padding: .5rem .25rem .25rem;
   }
 
   .profile-body {

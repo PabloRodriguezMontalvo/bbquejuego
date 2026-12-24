@@ -58,7 +58,7 @@ const playersPerRow = computed(() => {
   const { width, height, compact } = viewport.value
   if (compact) return 8
   const sceneHeight = Math.max(width, height * 1.5) / 1.5
-  const grass = sceneHeight * .49 - Math.min((sceneHeight - height) * .3, sceneHeight * .035)
+  const grass = sceneHeight * .49 - Math.min((sceneHeight - height) * .3, sceneHeight * .008)
   const spriteSize = (perRow: number) => {
     const pitch = (height - grass - 32) / (Math.ceil(catalog.teams.length / perRow) - 1)
     return Math.min(pitch * 1.22, width / (perRow + .7), 192)

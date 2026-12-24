@@ -78,7 +78,7 @@ Writer trigger: 2+ non-trivial files.
   align with the artwork, braziers are not cropped, roster table scrolls inside the mobile
   sheet, Escape returns focus to the race, and reduced motion leaves no running animations,
   zoom or parallax.
-- T4 (risk: medium): `npx vitest --run` 32 passed, 5 failed (baseline only); `npm run build`
+- T4 (risk: medium, commit `99ae4a2`): `npx vitest --run` 32 passed, 5 failed (baseline only); `npm run build`
   passed. In the browser a selection click creates one running Web Audio source with no console
   errors. The sound itself was not listened to.
 

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import StadiumBackdrop from './components/StadiumBackdrop.vue'
 import TeamCatalog from './components/TeamCatalog.vue'
 import TeamProfile from './components/TeamProfile.vue'
+import { teamColors } from './data/teamColors'
 import source from './data/teams.json'
 import corporateLogo from './img/Logo Horizontal Blanco.svg'
 import soundtrack from './song/Select Your Character.mp3'
@@ -15,6 +17,7 @@ if (!isCatalog(data)) {
 const catalog = data
 const selectedId = ref<string | null>(null)
 const selectedTeam = computed(() => catalog.teams.find((team) => team.id === selectedId.value))
+const selectedColors = computed(() => selectedId.value ? teamColors[selectedId.value] : null)
 const audio = ref<HTMLAudioElement | null>(null)
 const muted = ref(false)
 const playbackState = ref<'starting' | 'playing' | 'blocked' | 'error'>('starting')
@@ -74,6 +77,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <StadiumBackdrop class="page-backdrop" :colors="selectedColors" />
   <main>
     <header>
       <div class="branding">

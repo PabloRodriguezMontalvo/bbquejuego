@@ -12,6 +12,21 @@
   background: #101528;
   font-synthesis: none;
   line-height: 1.5;
+
+  /* The stadium scene keeps the 3:2 ratio of the artwork and covers the window.
+     Overlays and players are placed against these values so they never drift. */
+  --scene-w: max(100vw, 150dvh);
+  --scene-h: calc(var(--scene-w) / 1.5);
+  --scene-left: calc((100vw - var(--scene-w)) / 2);
+  --scene-top: calc(-1 * min((var(--scene-h) - 100dvh) * .3, var(--scene-h) * .035));
+  --grass-y: calc(var(--scene-top) + var(--scene-h) * .49);
+}
+
+@media (max-width: 899px), (max-height: 559px), (orientation: portrait) {
+  :root {
+    --scene-w: max(100vw, 26rem);
+    --scene-top: 3.5rem;
+  }
 }
 
 * {
@@ -23,7 +38,12 @@ body {
   min-width: 0;
 }
 
+.page-backdrop {
+  position: fixed !important;
+}
+
 main {
+  position: relative;
   width: min(100% - 2rem, 90rem);
   margin: 0 auto;
   padding: 2rem 0 3rem;

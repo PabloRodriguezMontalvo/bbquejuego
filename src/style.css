@@ -36,17 +36,30 @@
 body {
   margin: 0;
   min-width: 0;
+  overflow: hidden;
 }
 
-.page-backdrop {
-  position: fixed !important;
-}
-
-main {
+.stadium-app {
   position: relative;
-  width: min(100% - 2rem, 90rem);
-  margin: 0 auto;
-  padding: 2rem 0 3rem;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 h1, h2, h3, p, li, dt, dd {
@@ -58,35 +71,73 @@ h1, h2, h3, .roster summary {
   font-weight: 700;
 }
 
+.hud {
+  position: absolute;
+  z-index: 30;
+  top: .5rem;
+  left: 50%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .15rem .75rem;
+  width: min(38rem, 100vw - 1rem);
+  padding: .4rem .75rem;
+  border: 3px solid #71829f;
+  background: rgb(8 11 26 / .84);
+  box-shadow: 4px 4px 0 #080b16, 0 0 2rem rgb(0 0 0 / .5);
+  translate: -50% 0;
+}
+
 .branding {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: .75rem;
+  gap: 0 .75rem;
 }
 
 .branding h1 {
   min-width: 0;
   margin: 0;
+  color: #ffe083;
+  font-size: clamp(1.8rem, 3.2vw, 3rem);
+  line-height: 1;
+  text-shadow: 3px 3px 0 #9c3d58;
+}
+
+.branding a {
+  display: block;
 }
 
 .corporate-logo {
-  width: min(100%, 12rem);
+  display: block;
+  width: clamp(6.5rem, 10vw, 10rem);
   height: auto;
 }
 
-header > p {
-  margin: .4rem 0;
+.selection-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: .2rem;
+  border-top: 2px solid #71829f;
+  font-size: .9rem;
+  text-align: center;
+}
+
+.selection-status strong {
+  color: #ffe083;
+  text-transform: uppercase;
 }
 
 .soundtrack-button {
-  margin-top: .6rem;
-  padding: .5rem .75rem;
+  justify-self: end;
+  padding: .35rem .6rem;
   border: 3px solid #71829f;
   border-radius: 0;
   background: #202b45;
   color: #ffe083;
   font: inherit;
+  font-size: .85rem;
   font-weight: 700;
   cursor: pointer;
   box-shadow: 4px 4px 0 #080b16;
@@ -104,100 +155,24 @@ header > p {
 }
 
 .soundtrack-notice {
-  font-size: .85rem;
-}
-
-h1 {
-  margin: 0 0 .4rem;
-  color: #ffe083;
-  font-size: clamp(2rem, 8vw, 4rem);
-  letter-spacing: -.05em;
-  text-shadow: 3px 3px 0 #9c3d58;
-}
-
-.section-title {
-  margin: 0 0 1rem;
-  font-size: clamp(1.25rem, 4vw, 1.7rem);
-}
-
-.explorer {
-  display: grid;
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.explorer > * {
-  min-width: 0;
-}
-
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
-  gap: .4rem;
-  padding: .5rem .5rem .6rem;
-}
-
-.team-button {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  padding: .25rem;
-  border: 3px solid #71829f;
-  border-radius: 0;
-  background: #202b45;
-  color: #fff;
-  font: inherit;
-  font-size: .7rem;
-  font-weight: 700;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-  box-shadow: 4px 4px 0 #080b16;
-  scroll-margin: .5rem;
-  transition: background-color 120ms, border-color 120ms;
-}
-
-.team-button:hover {
-  border-color: #ffe083;
-  background: #303e5e;
-}
-
-.team-button:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
-}
-
-.team-button[aria-pressed="true"] {
-  border-color: #ffe083;
-  background: #73404b;
-  box-shadow: inset 0 0 0 2px #fff3bd, 4px 4px 0 #080b16;
-}
-
-.team-button[aria-pressed="true"]::after {
-  content: "✓";
-  position: absolute;
-  top: 0;
-  right: 0;
-  padding: 0 .2rem;
-  background: #73404b;
-}
-
-.selection-status {
-  margin: 1.5rem 0;
-  padding: .8rem 1rem;
-  border-left: 4px solid #ffe083;
-  background: #202b45;
-  line-height: 1.5;
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: .75rem;
+  text-align: center;
 }
 
 .team-profile {
+  position: absolute;
+  z-index: 40;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--panel-width);
+  overflow: auto;
   min-width: 0;
   padding: 1rem;
   border: 3px solid #71829f;
-  background: #182038;
-  box-shadow: 5px 5px 0 #080b16;
+  background: rgb(24 32 56 / .95);
 }
 
 .profile-header {
@@ -383,25 +358,22 @@ h1 {
   background: #202b45;
 }
 
-@media (min-width: 64rem) {
-  .explorer:has(.team-profile) {
-    grid-template-columns: 26rem minmax(0, 1fr);
-  }
+:root {
+  view-transition-name: none;
 }
 
-@media (min-width: 80rem) {
-  .profile-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(19rem, .9fr);
-    gap: 1.5rem;
-    align-items: start;
-  }
+/* Keep the field clickable while named elements are transitioning. */
+::view-transition {
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .team-button {
-    view-transition-name: var(--team-transition);
-    transition: background-color 120ms, border-color 120ms, box-shadow 120ms, transform 120ms;
+  .camera {
+    transition: transform 700ms cubic-bezier(.22, .7, .23, 1);
+  }
+
+  .hud {
+    transition: left 500ms ease, width 500ms ease;
   }
 
   .selection-status {
@@ -443,7 +415,6 @@ h1 {
   }
 
   .soundtrack-button:active,
-  .team-button:active,
   .roster summary:active,
   .branding a:active .corporate-logo {
     transform: translate(2px, 2px);
@@ -467,7 +438,29 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .team-button {
-    transition: none;
+  .camera {
+    transform: none !important;
+  }
+}
+
+/* Small or portrait screens scroll the field and show the profile full screen. */
+@media (max-width: 899px), (max-height: 559px), (orientation: portrait) {
+  .camera {
+    transform: none !important;
+  }
+
+  .hud {
+    padding: .3rem .5rem;
+  }
+
+  .team-profile {
+    width: 100%;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 560px) and (orientation: landscape) {
+  .has-panel .hud {
+    left: calc((100vw - var(--panel-width)) / 2);
+    width: min(38rem, 100vw - var(--panel-width) - 1rem);
   }
 }

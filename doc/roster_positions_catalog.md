@@ -137,7 +137,7 @@ El catálogo general incluye Garrapatos, disponible únicamente en el reglamento
 | Goblin planeador | 1 | 65.000 | 6 / 2 / 3+ / 6+ / 8+ | Escurridizo, Esquivar, Humanoide bala, Planear | A | D, G, S |
 | Goblin fanático (bola con cadena) | 1 | 70.000 | 3 / 7 / 3+ / - / 8+ | Arma secreta, Bola con cadena, El balón ni verlo, Escurridizo | D, S | A, G |
 | Goblin saltarín (pogo) | 1 | 75.000 | 7 / 2 / 3+ / 4+ / 8+ | Escurridizo, Esquivar, Pogo saltarín | A | D, G, S |
-| Troll entrenado | 2 | 115.000 | 4 / 5 / 5+ / 5+ / 10+ | Golpe mortífero, Regeneración, Lanzar compañero, Solitario (4+), Proyectil de vómito, Realmente estúpido, Siempre hambriento | S | A, G, P |
+| Troll entrenado | 2 | 115.000 | 4 / 5 / 5+ / 5+ / 10+ | Golpe mortífero, Regeneración, Lanzar compañero, Proyectil de vómito, Realmente estúpido, Siempre hambriento | S | A, G, P |
 
 ### Halflings
 

@@ -104,8 +104,10 @@ describe('scoreboard panel', () => {
     const { wrapper } = await openProfile()
     const ficha = wrapper.get('#profile-tab-ficha')
     const plantilla = wrapper.get('#profile-tab-plantilla')
+    const recomendado = wrapper.get('#profile-tab-recomendado')
     expect(ficha.attributes('aria-selected')).toBe('true')
     expect(plantilla.attributes('tabindex')).toBe('-1')
+    expect(recomendado.attributes('tabindex')).toBe('-1')
     ;(ficha.element as HTMLButtonElement).focus()
 
     pressKey('ArrowRight')
@@ -114,6 +116,12 @@ describe('scoreboard panel', () => {
     expect(plantilla.attributes('aria-selected')).toBe('true')
     expect(ficha.attributes('tabindex')).toBe('-1')
     expect((wrapper.get('#profile-panel-ficha').element as HTMLElement).style.display).toBe('none')
+
+    pressKey('ArrowRight')
+    await flushPromises()
+    expect(document.activeElement).toBe(recomendado.element)
+    expect(recomendado.attributes('aria-selected')).toBe('true')
+    expect(plantilla.attributes('tabindex')).toBe('-1')
 
     pressKey('ArrowRight')
     await flushPromises()

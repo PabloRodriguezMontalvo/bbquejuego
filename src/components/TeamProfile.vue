@@ -4,6 +4,7 @@ import RatingPentagon from './RatingPentagon.vue'
 import { profileTabs } from './profileTabs'
 import type { ProfileTab } from './profileTabs'
 import { getRoster, rosterData } from '../data/rosters'
+import { getTeamRecommendation, initialBudget } from '../data/teamRecommendations'
 import { teamImageName } from '../data/teamImages'
 import type { Team } from '../types/catalog'
 
@@ -11,11 +12,18 @@ const props = defineProps<{ team: Team; modal?: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 const tab = defineModel<ProfileTab>('tab', { default: 'ficha' })
 const roster = computed(() => getRoster(props.team.name))
+const recommendation = computed(() => getTeamRecommendation(props.team))
+const moneyFormatter = new Intl.NumberFormat('es-ES')
 const animations = import.meta.glob<string>('../img/animations/*.gif', {
   eager: true,
   query: '?url',
   import: 'default',
 })
+
+function formatMoney(value: number): string {
+  const formatted = moneyFormatter.format(value).replace(/^(\d)(\d{3})$/, '$1.$2')
+  return `${formatted} MO`
+}
 const animation = computed(() => {
   const image = animations[`../img/animations/${teamImageName(props.team.id)}.gif`]
   if (!image) throw new Error(`Missing animation for team: ${props.team.id}`)
@@ -181,6 +189,82 @@ defineExpose({ focusClose: () => closeButton.value?.focus() })
         <p id="roster-attributes-legend">
           <strong>Atributos (MV/FU/AG/PS/AR):</strong>
           MV = Movimiento · FU = Fuerza · AG = Agilidad · PS = Pase · AR = Armadura.
+        </p>
+      </div>
+
+      <div
+        v-show="tab === 'recomendado'"
+        id="profile-panel-recomendado"
+        class="roster recommendation"
+        role="tabpanel"
+        aria-labelledby="profile-tab-recomendado"
+        tabindex="0"
+        data-testid="team-recommendation"
+      >
+        <h3>Equipo inicial recomendado</h3>
+        <p>
+          <strong>Presupuesto inicial:</strong> {{ formatMoney(initialBudget) }}.
+          Propuesta orientativa; no incluye estrellas ni incentivos.
+        </p>
+        <p><strong>Jugadores:</strong> {{ recommendation.playerCount }} / 16</p>
+        <div
+          class="recommendation-table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Jugadores recomendados; desplázate horizontalmente si es necesario"
+        >
+          <table>
+            <caption>Plantilla recomendada de {{ team.name }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Posición</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="player in recommendation.players" :key="player.position">
+                <th scope="row">{{ player.position }}</th>
+                <td>{{ player.count }}</td>
+                <td>{{ formatMoney(player.totalCost) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div
+          class="recommendation-table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Costes de segundas oportunidades y Staff; desplázate horizontalmente si es necesario"
+        >
+          <table>
+            <caption>Segundas oportunidades y Staff</caption>
+            <thead>
+              <tr>
+                <th scope="col">Concepto</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="recommendation.rerolls > 0">
+                <th scope="row">Segundas oportunidades (RR)</th>
+                <td>{{ recommendation.rerolls }}</td>
+                <td>{{ formatMoney(recommendation.rerollCost) }}</td>
+              </tr>
+              <tr v-for="item in recommendation.staff" :key="item.label">
+                <th scope="row">{{ item.label }}</th>
+                <td>{{ item.count }}</td>
+                <td>{{ formatMoney(item.totalCost) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Total recomendado:</strong> {{ formatMoney(recommendation.totalCost) }}</p>
+        <p><strong>Tesorería restante:</strong> {{ formatMoney(recommendation.remainingBudget) }}</p>
+        <p class="recommendation-notice">
+          Propuesta editorial basada en los costes y límites de la plantilla; puede ajustarse a las
+          reglas particulares de cada liga.
         </p>
       </div>
     </div>

@@ -294,8 +294,10 @@ h1, h2, h3 {
 
 .profile-tabs [role="tab"] {
   flex: 1;
+  min-width: 0;
   border-bottom: 0;
   border-radius: .9rem .9rem 0 0;
+  line-height: 1.2;
 }
 
 .close-button:hover,
@@ -352,7 +354,8 @@ h1, h2, h3 {
 }
 
 [role="tabpanel"]:focus-visible,
-.roster-table-scroll:focus-visible {
+.roster-table-scroll:focus-visible,
+.recommendation-table-scroll:focus-visible {
   outline: 3px solid var(--blood);
   outline-offset: -3px;
 }
@@ -374,6 +377,47 @@ h1, h2, h3 {
   font-size: .85rem;
   line-height: 1.35;
   text-align: left;
+}
+
+.recommendation-table-scroll {
+  max-width: 100%;
+  margin-top: .5rem;
+  overflow-x: auto;
+}
+
+.recommendation table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  font-size: .85rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.recommendation caption {
+  padding: .5rem;
+  font-weight: 700;
+}
+
+.recommendation th,
+.recommendation td {
+  padding: .4rem .5rem;
+  border: 1px solid #8d6a38;
+}
+
+.recommendation thead th {
+  background: #4a2813;
+  color: var(--gold);
+}
+
+.recommendation tbody tr:nth-child(even) {
+  background: rgb(150 105 45 / .18);
+}
+
+.recommendation-notice {
+  padding: .6rem .7rem;
+  border-left: 4px solid var(--blood);
+  background: rgb(150 105 45 / .22);
 }
 
 .roster caption {

@@ -1,8 +1,10 @@
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import App from '../src/App.vue'
 import RatingPentagon from '../src/components/RatingPentagon.vue'
 import TeamProfile from '../src/components/TeamProfile.vue'
+import * as teamRecommendationData from '../src/data/teamRecommendations'
+import { getTeamRecommendation, initialBudget } from '../src/data/teamRecommendations'
 import source from '../src/data/teams.json'
 import { isCatalog } from '../src/types/catalog'
 import type { RatingAttribute } from '../src/types/catalog'
@@ -51,6 +53,34 @@ describe('editorially complete catalog', () => {
     })
     expect(valid).toHaveLength(32)
     expect(valid.length * expectedKeys.length).toBe(160)
+  })
+
+  it('provides a legal, priced starting roster within budget for every team', () => {
+    const data: unknown = source
+    expect(isCatalog(data)).toBe(true)
+    if (!isCatalog(data)) return
+
+    const invalidRecommendations: string[] = []
+    for (const team of data.teams) {
+      try {
+        const recommendation = getTeamRecommendation(team)
+        expect(recommendation.playerCount, team.name).toBeGreaterThanOrEqual(11)
+        expect(recommendation.playerCount, team.name).toBeLessThanOrEqual(16)
+        expect(recommendation.rerollUnitCost, team.name).toBeGreaterThan(0)
+        expect(recommendation.rerollCost, team.name)
+          .toBe(recommendation.rerolls * recommendation.rerollUnitCost)
+        expect(recommendation.staff.every(({ count }) => count > 0), team.name).toBe(true)
+        expect(recommendation.staff.every(({ unitCost }) => [50_000, 10_000, 5_000].includes(unitCost)), team.name)
+          .toBe(true)
+        expect(recommendation.playerCost + recommendation.rerollCost + recommendation.staffCost, team.name)
+          .toBe(recommendation.totalCost)
+        expect(recommendation.totalCost, team.name).toBeLessThanOrEqual(initialBudget)
+        expect(recommendation.totalCost + recommendation.remainingBudget, team.name).toBe(initialBudget)
+      } catch (error) {
+        invalidRecommendations.push(`${team.name}: ${String(error)}`)
+      }
+    }
+    expect(invalidRecommendations).toEqual([])
   })
 })
 
@@ -195,6 +225,60 @@ describe('profile presentation', () => {
     expect(profile.get('table').text()).toContain('No resuelto')
     expect(profile.get('table').text()).not.toContain('Línea humano')
     expect(profile.text()).toContain(source.teams.find((team) => team.name === 'Gnomos')!.playStyle)
+  })
+
+  it('shows the recommended initial team tab with reroll and staff costs', async () => {
+    const wrapper = mount(App)
+    await wrapper.findAll('.team-button')[0]!.trigger('click')
+    const profile = wrapper.get('[data-testid="team-profile"]')
+
+    expect(profile.findAll('[role="tab"]').map((tab) => tab.text())).toEqual([
+      'Ficha',
+      'Plantilla',
+      'Equipo inicial recomendado',
+    ])
+    const recommendationTab = profile.get('#profile-tab-recomendado')
+    await recommendationTab.trigger('click')
+
+    const panel = profile.get('#profile-panel-recomendado')
+    expect(panel.attributes('role')).toBe('tabpanel')
+    expect(panel.text()).toContain('Presupuesto inicial: 1.000.000 MO')
+    expect(panel.text()).toContain('Segundas oportunidades')
+    expect(panel.text()).toContain('Staff')
+    expect(panel.text()).toContain('Total recomendado')
+    for (const table of panel.findAll('table')) {
+      expect(table.findAll('thead th').map((header) => header.text())).not.toContain('Precio unitario')
+      expect(table.findAll('thead th').map((header) => header.text())).toContain('Subtotal')
+    }
+  })
+
+  it('omits the reroll row when the recommended quantity is zero', async () => {
+    const calculateRecommendation = getTeamRecommendation
+    const recommendationSpy = vi.spyOn(teamRecommendationData, 'getTeamRecommendation')
+    recommendationSpy.mockImplementation((team) => {
+      const recommendation = calculateRecommendation(team)
+      return {
+        ...recommendation,
+        rerolls: 0,
+        rerollCost: 0,
+        totalCost: recommendation.totalCost - recommendation.rerollCost,
+        remainingBudget: recommendation.remainingBudget + recommendation.rerollCost,
+      }
+    })
+
+    try {
+      const wrapper = mount(App)
+      await wrapper.findAll('.team-button')[0]!.trigger('click')
+      const profile = wrapper.get('[data-testid="team-profile"]')
+      await profile.get('#profile-tab-recomendado').trigger('click')
+
+      const panel = profile.get('#profile-panel-recomendado')
+      const rerollRows = panel.findAll('tbody tr')
+        .filter((row) => row.text().includes('Segundas oportunidades (RR)'))
+      expect(rerollRows).toHaveLength(0)
+    } finally {
+      recommendationSpy.mockRestore()
+    }
   })
 
   it('shows a selected team profile with descriptions, labels, scale and notice', async () => {

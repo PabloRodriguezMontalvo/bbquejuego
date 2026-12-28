@@ -517,12 +517,17 @@ function costValue(value: string): number {
   return cost
 }
 
+function isLineman(position: string): boolean {
+  return position.toLowerCase().includes('línea')
+}
+
 export function getTeamRecommendation(team: Team): TeamRecommendation {
   const selection = recommendations[team.id]
   const rerollUnitCost = rerollCosts[team.id]
   if (!selection || rerollUnitCost === undefined) {
     throw new Error(`Missing initial team recommendation: ${team.id}`)
   }
+  const rerollPrice = rerollUnitCost
 
   const roster = getRoster(team.name)
   const players = selection.players.map(({ position, count }): RecommendedPlayerCost => {
@@ -534,41 +539,10 @@ export function getTeamRecommendation(team: Team): TeamRecommendation {
     const unitCost = costValue(rosterPlayer.cost)
     return { position, count, unitCost, totalCost: unitCost * count }
   })
-  const playerCount = players.reduce((total, player) => total + player.count, 0)
-  if (playerCount < 11 || playerCount > 16) {
-    throw new Error(`Invalid recommended roster size for ${team.name}: ${playerCount}`)
-  }
-
   const apothecaryAvailable = !teamsWithoutApothecary.has(team.id)
   if (selection.apothecary && !apothecaryAvailable) {
     throw new Error(`Apothecary is not available for ${team.name}`)
   }
-  const staff: RecommendedStaffCost[] = [
-    {
-      label: 'Apotecario',
-      count: selection.apothecary ? 1 : 0,
-      unitCost: staffCosts.apothecary,
-      totalCost: selection.apothecary ? staffCosts.apothecary : 0,
-    },
-    {
-      label: 'Ayudantes de entrenador',
-      count: selection.assistantCoaches,
-      unitCost: staffCosts.assistantCoach,
-      totalCost: selection.assistantCoaches * staffCosts.assistantCoach,
-    },
-    {
-      label: 'Animadoras',
-      count: selection.cheerleaders,
-      unitCost: staffCosts.cheerleader,
-      totalCost: selection.cheerleaders * staffCosts.cheerleader,
-    },
-    {
-      label: 'Hinchas dedicados',
-      count: selection.dedicatedFans,
-      unitCost: staffCosts.dedicatedFan,
-      totalCost: selection.dedicatedFans * staffCosts.dedicatedFan,
-    },
-  ].filter(({ count }) => count > 0)
   if (selection.rerolls < 0 || selection.rerolls > 8 || !Number.isInteger(selection.rerolls)
     || selection.assistantCoaches < 0 || selection.assistantCoaches > 6 || !Number.isInteger(selection.assistantCoaches)
     || selection.cheerleaders < 0 || selection.cheerleaders > 6 || !Number.isInteger(selection.cheerleaders)
@@ -576,25 +550,133 @@ export function getTeamRecommendation(team: Team): TeamRecommendation {
     throw new Error(`Invalid recommended staff or rerolls for ${team.name}`)
   }
 
-  const playerCost = players.reduce((total, player) => total + player.totalCost, 0)
-  const rerollCost = selection.rerolls * rerollUnitCost
-  const staffCost = staff.reduce((total, item) => total + item.totalCost, 0)
-  const totalCost = playerCost + rerollCost + staffCost
+  const rosterPlayers = new Map(roster.players.map((player) => [player.position, player]))
+  const playerCounts = new Map(players.map(({ position, count }) => [position, count] as const))
+  const preferredPositions = new Map(selection.players.map(({ position }, index) => [position, index] as const))
+  const purchaseCandidates = [...roster.players].sort((left, right) => {
+    const linePriority = Number(isLineman(left.position)) - Number(isLineman(right.position))
+    if (linePriority !== 0) return linePriority
+    const leftPreference = preferredPositions.get(left.position) ?? Number.POSITIVE_INFINITY
+    const rightPreference = preferredPositions.get(right.position) ?? Number.POSITIVE_INFINITY
+    return leftPreference - rightPreference || costValue(left.cost) - costValue(right.cost)
+  })
+
+  let playerCount = players.reduce((total, player) => total + player.count, 0)
+  let playerCost = players.reduce((total, player) => total + player.totalCost, 0)
+  let rerolls = selection.rerolls
+  let totalCost = playerCost + rerolls * rerollUnitCost
+    + (selection.apothecary ? staffCosts.apothecary : 0)
+  if (playerCount < 11 || playerCount > 16) {
+    throw new Error(`Invalid recommended roster size for ${team.name}: ${playerCount}`)
+  }
   if (totalCost > initialBudget) {
     throw new Error(`Recommended team exceeds the initial budget for ${team.name}: ${totalCost}`)
   }
 
+  function addReroll(): boolean {
+    if (rerolls >= 8) return false
+    if (totalCost + rerollPrice <= initialBudget) {
+      rerolls++
+      totalCost += rerollPrice
+      return true
+    }
+
+    const trades = roster.players.flatMap((line) => {
+      const lineCount = playerCounts.get(line.position) ?? 0
+      if (!isLineman(line.position) || lineCount >= Number(line.maximum)) return []
+
+      return [...playerCounts.entries()].flatMap(([position, count]) => {
+        const positional = rosterPlayers.get(position)
+        if (count === 0 || isLineman(position) || !positional) return []
+        const delta = rerollPrice + costValue(line.cost) - costValue(positional.cost)
+        if (totalCost + delta > initialBudget) return []
+        return [{ line, position, positional, delta }]
+      })
+    }).sort((left, right) =>
+      left.delta - right.delta || costValue(right.positional.cost) - costValue(left.positional.cost))
+    const trade = trades[0]
+    if (!trade) return false
+
+    const positionalCount = playerCounts.get(trade.position)!
+    if (positionalCount === 1) playerCounts.delete(trade.position)
+    else playerCounts.set(trade.position, positionalCount - 1)
+    playerCounts.set(trade.line.position, (playerCounts.get(trade.line.position) ?? 0) + 1)
+    playerCost += costValue(trade.line.cost) - costValue(trade.positional.cost)
+    playerCount = [...playerCounts.values()].reduce((total, count) => total + count, 0)
+    rerolls++
+    totalCost += trade.delta
+    return true
+  }
+
+  function addPlayer(): boolean {
+    if (playerCount >= 16) return false
+    const player = purchaseCandidates.find((candidate) =>
+      (playerCounts.get(candidate.position) ?? 0) < Number(candidate.maximum)
+        && totalCost + costValue(candidate.cost) <= initialBudget)
+    if (!player) return false
+
+    playerCounts.set(player.position, (playerCounts.get(player.position) ?? 0) + 1)
+    playerCount++
+    playerCost += costValue(player.cost)
+    totalCost += costValue(player.cost)
+    return true
+  }
+
+  while (true) {
+    if (addReroll()) continue
+    if (addPlayer()) continue
+    break
+  }
+
+  const recommendedPlayers: RecommendedPlayerCost[] = [...playerCounts.entries()].map(([position, count]) => {
+    const rosterPlayer = rosterPlayers.get(position)
+    if (!rosterPlayer) throw new Error(`Unknown recommended position for ${team.name}: ${position}`)
+    const unitCost = costValue(rosterPlayer.cost)
+    return { position, count, unitCost, totalCost: unitCost * count }
+  })
+  const rerollCost = rerolls * rerollPrice
+  const staff: RecommendedStaffCost[] = []
+  if (selection.apothecary) {
+    staff.push({
+      label: 'Apotecario',
+      count: 1,
+      unitCost: staffCosts.apothecary,
+      totalCost: staffCosts.apothecary,
+    })
+  }
+  const optionalStaff = [
+    { label: 'Hinchas dedicados', count: selection.dedicatedFans, unitCost: staffCosts.dedicatedFan },
+    { label: 'Animadoras', count: selection.cheerleaders, unitCost: staffCosts.cheerleader },
+    { label: 'Ayudantes de entrenador', count: selection.assistantCoaches, unitCost: staffCosts.assistantCoach },
+  ]
+  for (const item of optionalStaff) {
+    const count = Math.min(item.count, Math.floor((initialBudget - totalCost) / item.unitCost))
+    if (count <= 0) continue
+    const itemCost = count * item.unitCost
+    staff.push({ ...item, count, totalCost: itemCost })
+    totalCost += itemCost
+  }
+
+  if (playerCount < 11 || playerCount > 16) {
+    throw new Error(`Invalid recommended roster size for ${team.name}: ${playerCount}`)
+  }
+  const staffCost = staff.reduce((total, item) => total + item.totalCost, 0)
+  const finalTotalCost = playerCost + rerollCost + staffCost
+  if (finalTotalCost > initialBudget) {
+    throw new Error(`Recommended team exceeds the initial budget for ${team.name}: ${finalTotalCost}`)
+  }
+
   return {
-    players,
+    players: recommendedPlayers,
     playerCount,
     playerCost,
-    rerolls: selection.rerolls,
-    rerollUnitCost,
+    rerolls,
+    rerollUnitCost: rerollPrice,
     rerollCost,
     staff,
     staffCost,
-    totalCost,
-    remainingBudget: initialBudget - totalCost,
+    totalCost: finalTotalCost,
+    remainingBudget: initialBudget - finalTotalCost,
   }
 }
 

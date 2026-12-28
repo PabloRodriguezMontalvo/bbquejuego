@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import App from '../src/App.vue'
 import RatingPentagon from '../src/components/RatingPentagon.vue'
 import TeamProfile from '../src/components/TeamProfile.vue'
+import { getRoster } from '../src/data/rosters'
 import * as teamRecommendationData from '../src/data/teamRecommendations'
 import { getTeamRecommendation, initialBudget } from '../src/data/teamRecommendations'
 import source from '../src/data/teams.json'
@@ -29,6 +30,14 @@ function text(value: unknown): boolean {
 
 function points(value: string | undefined): number[][] {
   return (value ?? '').trim().split(/\s+/).map((pair) => pair.split(',').map(Number))
+}
+
+function isLineman(position: string): boolean {
+  return position.toLocaleLowerCase().includes('línea')
+}
+
+function costValue(value: string): number {
+  return Number(value.replace(/\./g, ''))
 }
 
 describe('editorially complete catalog', () => {
@@ -76,6 +85,28 @@ describe('editorially complete catalog', () => {
           .toBe(recommendation.totalCost)
         expect(recommendation.totalCost, team.name).toBeLessThanOrEqual(initialBudget)
         expect(recommendation.totalCost + recommendation.remainingBudget, team.name).toBe(initialBudget)
+        const lowPriorityStaffCost = recommendation.staff
+          .filter(({ label }) => label !== 'Apotecario')
+          .reduce((total, item) => total + item.totalCost, 0)
+        const costBeforeLowPriorityStaff = recommendation.totalCost - lowPriorityStaffCost
+        const roster = getRoster(team.name)
+        const selectedCounts = new Map(recommendation.players.map(({ position, count }) => [position, count]))
+        expect(recommendation.players.some(({ position }) => isLineman(position)), team.name).toBe(true)
+        const positionalPlayers = recommendation.players.filter(({ position }) => !isLineman(position))
+        const canTradePositionalForReroll = recommendation.rerolls < 8 && roster.players
+          .filter(({ position, maximum }) => isLineman(position)
+            && (selectedCounts.get(position) ?? 0) < Number(maximum))
+          .some((line) => positionalPlayers.some((positional) =>
+            costBeforeLowPriorityStaff + recommendation.rerollUnitCost
+              + costValue(line.cost) - positional.unitCost <= initialBudget))
+        const canBuyReroll = recommendation.rerolls < 8
+          && costBeforeLowPriorityStaff + recommendation.rerollUnitCost <= initialBudget
+        expect(canBuyReroll || canTradePositionalForReroll, team.name).toBe(false)
+
+        const canBuyPlayer = recommendation.playerCount < 16 && roster.players.some((player) =>
+          (selectedCounts.get(player.position) ?? 0) < Number(player.maximum)
+            && costBeforeLowPriorityStaff + costValue(player.cost) <= initialBudget)
+        if (lowPriorityStaffCost > 0) expect(canBuyPlayer, team.name).toBe(false)
       } catch (error) {
         invalidRecommendations.push(`${team.name}: ${String(error)}`)
       }

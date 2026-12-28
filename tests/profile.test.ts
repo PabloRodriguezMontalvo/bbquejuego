@@ -40,6 +40,13 @@ function costValue(value: string): number {
   return Number(value.replace(/\./g, ''))
 }
 
+const sharedPositionLimits: Readonly<Record<string, { positions: readonly string[]; maximum: number }>> = {
+  'alianza-del-viejo-mundo': { positions: ['Ogro', 'Hombre árbol del bosque de Altern'], maximum: 1 },
+  'elegidos-del-caos': { positions: ['Troll', 'Ogro', 'Minotauro'], maximum: 1 },
+  'habitantes-del-inframundo': { positions: ['Troll', 'Ogro rata'], maximum: 1 },
+  'renegados-del-caos': { positions: ['Troll', 'Ogro', 'Minotauro', 'Ogro rata'], maximum: 3 },
+}
+
 describe('editorially complete catalog', () => {
   it('contains 32 complete team profiles', () => {
     const complete = source.teams.filter((entry) => {
@@ -92,19 +99,30 @@ describe('editorially complete catalog', () => {
         const roster = getRoster(team.name)
         const selectedCounts = new Map(recommendation.players.map(({ position, count }) => [position, count]))
         expect(recommendation.players.some(({ position }) => isLineman(position)), team.name).toBe(true)
-        const positionalPlayers = recommendation.players.filter(({ position }) => !isLineman(position))
-        const canTradePositionalForReroll = recommendation.rerolls < 8 && roster.players
-          .filter(({ position, maximum }) => isLineman(position)
-            && (selectedCounts.get(position) ?? 0) < Number(maximum))
-          .some((line) => positionalPlayers.some((positional) =>
-            costBeforeLowPriorityStaff + recommendation.rerollUnitCost
-              + costValue(line.cost) - positional.unitCost <= initialBudget))
+        const sharedLimit = sharedPositionLimits[team.id]
+        const sharedCount = sharedLimit?.positions.reduce((total, position) =>
+          total + (selectedCounts.get(position) ?? 0), 0) ?? 0
+        if (sharedLimit) expect(sharedCount, team.name).toBeLessThanOrEqual(sharedLimit.maximum)
+        expect(recommendation.rerolls, team.name).toBeGreaterThanOrEqual(2)
+        const costWithTwoRerolls = costBeforeLowPriorityStaff
+          - (recommendation.rerolls - 2) * recommendation.rerollUnitCost
+        const availablePositionals = roster.players.filter(({ position, maximum }) =>
+          !isLineman(position) && (selectedCounts.get(position) ?? 0) < Number(maximum)
+          && (!sharedLimit || !sharedLimit.positions.includes(position) || sharedCount < sharedLimit.maximum))
+        const canBuyPositional = recommendation.playerCount < 16
+          && availablePositionals.some((positional) =>
+            costWithTwoRerolls + costValue(positional.cost) <= initialBudget)
+        const canUpgradeLineman = recommendation.players.filter(({ position }) => isLineman(position))
+          .some((line) => availablePositionals.some((positional) =>
+            costWithTwoRerolls + costValue(positional.cost) - line.unitCost <= initialBudget))
+        expect(canBuyPositional || canUpgradeLineman, team.name).toBe(false)
         const canBuyReroll = recommendation.rerolls < 8
           && costBeforeLowPriorityStaff + recommendation.rerollUnitCost <= initialBudget
-        expect(canBuyReroll || canTradePositionalForReroll, team.name).toBe(false)
+        expect(canBuyReroll, team.name).toBe(false)
 
         const canBuyPlayer = recommendation.playerCount < 16 && roster.players.some((player) =>
           (selectedCounts.get(player.position) ?? 0) < Number(player.maximum)
+            && (!sharedLimit || !sharedLimit.positions.includes(player.position) || sharedCount < sharedLimit.maximum)
             && costBeforeLowPriorityStaff + costValue(player.cost) <= initialBudget)
         if (lowPriorityStaffCost > 0) expect(canBuyPlayer, team.name).toBe(false)
       } catch (error) {

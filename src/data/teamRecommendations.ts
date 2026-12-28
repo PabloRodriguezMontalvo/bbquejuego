@@ -52,6 +52,13 @@ const teamsWithoutApothecary = new Set([
   'reyes-funerarios-de-khemri',
 ])
 
+const sharedPositionLimits: Readonly<Record<string, { positions: readonly string[]; maximum: number }>> = {
+  'alianza-del-viejo-mundo': { positions: ['Ogro', 'Hombre árbol del bosque de Altern'], maximum: 1 },
+  'elegidos-del-caos': { positions: ['Troll', 'Ogro', 'Minotauro'], maximum: 1 },
+  'habitantes-del-inframundo': { positions: ['Troll', 'Ogro rata'], maximum: 1 },
+  'renegados-del-caos': { positions: ['Troll', 'Ogro', 'Minotauro', 'Ogro rata'], maximum: 3 },
+}
+
 interface RecommendationSelection {
   players: { position: string; count: number }[]
   rerolls: number
@@ -563,7 +570,7 @@ export function getTeamRecommendation(team: Team): TeamRecommendation {
 
   let playerCount = players.reduce((total, player) => total + player.count, 0)
   let playerCost = players.reduce((total, player) => total + player.totalCost, 0)
-  let rerolls = selection.rerolls
+  let rerolls = Math.min(selection.rerolls, 2)
   let totalCost = playerCost + rerolls * rerollUnitCost
     + (selection.apothecary ? staffCosts.apothecary : 0)
   if (playerCount < 11 || playerCount > 16) {
@@ -574,44 +581,55 @@ export function getTeamRecommendation(team: Team): TeamRecommendation {
   }
 
   function addReroll(): boolean {
-    if (rerolls >= 8) return false
     if (totalCost + rerollPrice <= initialBudget) {
       rerolls++
       totalCost += rerollPrice
       return true
     }
 
-    const trades = roster.players.flatMap((line) => {
-      const lineCount = playerCounts.get(line.position) ?? 0
-      if (!isLineman(line.position) || lineCount >= Number(line.maximum)) return []
+    const updatedCounts = new Map(playerCounts)
+    let updatedCost = totalCost
+    while (updatedCost + rerollPrice > initialBudget) {
+      const trades = roster.players.flatMap((line) => {
+        if (!isLineman(line.position) || (updatedCounts.get(line.position) ?? 0) >= Number(line.maximum)) return []
+        return [...updatedCounts.entries()].flatMap(([position, count]) => {
+          const positional = rosterPlayers.get(position)
+          if (count === 0 || isLineman(position) || !positional) return []
+          const difference = costValue(line.cost) - costValue(positional.cost)
+          return difference < 0 ? [{ line, position, difference }] : []
+        })
+      }).sort((left, right) => left.difference - right.difference)
+      const trade = trades[0]
+      if (!trade) return false
 
-      return [...playerCounts.entries()].flatMap(([position, count]) => {
-        const positional = rosterPlayers.get(position)
-        if (count === 0 || isLineman(position) || !positional) return []
-        const delta = rerollPrice + costValue(line.cost) - costValue(positional.cost)
-        if (totalCost + delta > initialBudget) return []
-        return [{ line, position, positional, delta }]
-      })
-    }).sort((left, right) =>
-      left.delta - right.delta || costValue(right.positional.cost) - costValue(left.positional.cost))
-    const trade = trades[0]
-    if (!trade) return false
+      const positionalCount = updatedCounts.get(trade.position)!
+      if (positionalCount === 1) updatedCounts.delete(trade.position)
+      else updatedCounts.set(trade.position, positionalCount - 1)
+      updatedCounts.set(trade.line.position, (updatedCounts.get(trade.line.position) ?? 0) + 1)
+      updatedCost += trade.difference
+    }
 
-    const positionalCount = playerCounts.get(trade.position)!
-    if (positionalCount === 1) playerCounts.delete(trade.position)
-    else playerCounts.set(trade.position, positionalCount - 1)
-    playerCounts.set(trade.line.position, (playerCounts.get(trade.line.position) ?? 0) + 1)
-    playerCost += costValue(trade.line.cost) - costValue(trade.positional.cost)
-    playerCount = [...playerCounts.values()].reduce((total, count) => total + count, 0)
+    playerCounts.clear()
+    for (const [position, count] of updatedCounts) playerCounts.set(position, count)
+    playerCost += updatedCost - totalCost
     rerolls++
-    totalCost += trade.delta
+    totalCost = updatedCost + rerollPrice
     return true
   }
 
-  function addPlayer(): boolean {
+  function canAddPosition(position: string, maximum: string): boolean {
+    if ((playerCounts.get(position) ?? 0) >= Number(maximum)) return false
+    const sharedLimit = sharedPositionLimits[team.id]
+    return !sharedLimit || !sharedLimit.positions.includes(position)
+      || sharedLimit.positions.reduce((total, name) => total + (playerCounts.get(name) ?? 0), 0)
+        < sharedLimit.maximum
+  }
+
+  function addPlayer(positionalOnly = false): boolean {
     if (playerCount >= 16) return false
     const player = purchaseCandidates.find((candidate) =>
-      (playerCounts.get(candidate.position) ?? 0) < Number(candidate.maximum)
+      (!positionalOnly || !isLineman(candidate.position))
+        && canAddPosition(candidate.position, candidate.maximum)
         && totalCost + costValue(candidate.cost) <= initialBudget)
     if (!player) return false
 
@@ -622,11 +640,33 @@ export function getTeamRecommendation(team: Team): TeamRecommendation {
     return true
   }
 
-  while (true) {
-    if (addReroll()) continue
-    if (addPlayer()) continue
-    break
+  function upgradeLineman(): boolean {
+    for (const positional of purchaseCandidates) {
+      if (isLineman(positional.position) || !canAddPosition(positional.position, positional.maximum)) continue
+      const line = roster.players.find((player) =>
+        isLineman(player.position) && (playerCounts.get(player.position) ?? 0) > 0
+          && totalCost + costValue(positional.cost) - costValue(player.cost) <= initialBudget)
+      if (!line) continue
+
+      const lineCount = playerCounts.get(line.position)!
+      if (lineCount === 1) playerCounts.delete(line.position)
+      else playerCounts.set(line.position, lineCount - 1)
+      playerCounts.set(positional.position, (playerCounts.get(positional.position) ?? 0) + 1)
+      const difference = costValue(positional.cost) - costValue(line.cost)
+      playerCost += difference
+      totalCost += difference
+      return true
+    }
+    return false
   }
+
+  while (rerolls < 2 && addReroll()) {}
+  while (upgradeLineman() || addPlayer(true)) {}
+  while (rerolls < 8 && totalCost + rerollPrice <= initialBudget) {
+    rerolls++
+    totalCost += rerollPrice
+  }
+  while (addPlayer()) {}
 
   const recommendedPlayers: RecommendedPlayerCost[] = [...playerCounts.entries()].map(([position, count]) => {
     const rosterPlayer = rosterPlayers.get(position)
